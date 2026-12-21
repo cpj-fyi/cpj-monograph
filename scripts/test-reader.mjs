@@ -19,11 +19,11 @@ try {
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `overflow at ${width}`);
         const font = await page.locator('.content > h2').first().evaluate(node => getComputedStyle(node).fontFamily);
-        assert.match(font, /Libre Caslon Display/);
+        assert.match(font, /Source Serif 4/);
         assert.equal(await page.locator('.site-header .site-wordmark').count(), 3);
         assert.equal(await page.locator('.site-header .nav-logo').count(), 0);
         assert.equal(await page.locator('.book-subnav-shape').count(), 6);
-        assert.match(await page.locator('.post-title .chapter-num').evaluate(node => getComputedStyle(node).fontFamily), /Libre Caslon Display/);
+        assert.match(await page.locator('.post-title .chapter-num').evaluate(node => getComputedStyle(node).fontFamily), /Source Serif 4/);
         assert.equal(await page.locator('.chapter-list-link .reader-badge').count(), 1, 'only current sidebar chapter has a shape');
         assert.equal(await page.locator('.chapter-btn .reader-badge').count(), 1, 'only current mobile chapter has a shape');
         assert.equal(await page.locator('.chapter-section-range').textContent(), '13–25');
@@ -49,7 +49,7 @@ try {
         await page.goto(base + path);
         assert.equal(await page.locator('.chapter-list-link.is-current .reader-badge').getAttribute('data-section'), section);
         assert.equal(await page.locator('.chapter-list-link:not(.is-current) .reader-badge').count(), 0);
-        assert.match(await page.locator('.chapter-list-link.is-current .reader-badge').evaluate(node => getComputedStyle(node).fontFamily), /Hanken Grotesk/);
+        assert.match(await page.locator('.chapter-list-link.is-current .reader-badge').evaluate(node => getComputedStyle(node).fontFamily), /Public Sans/);
         await page.screenshot({ path: `dist/previews/refined-${section}.png` });
         await page.setViewportSize({ width: 375, height: 844 });
         await page.reload();

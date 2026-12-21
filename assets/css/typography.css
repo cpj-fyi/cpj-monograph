@@ -1,5 +1,5 @@
 /* Editorial heading rhythm. Faces come from monograph.css: --font-pixel now
-   maps to Libre Caslon Display (the earlier LTL Pixel face was retired). */
+   maps to Source Serif 4 (the earlier LTL Pixel and Libre Caslon faces were retired). */
 
 :root {
     --font-pixel: var(--font-serif);

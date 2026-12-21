@@ -4,7 +4,7 @@ These notes describe the existing post-body behavior in `assets/css/screen.css` 
 
 ## Heading hierarchy
 
-Direct editorial H2s use Libre Caslon Display at 32px with a compact line height and an 8px gap below. H3/H4 use Hanken Grotesk at 14px/13px, semibold, spaced uppercase. Heading margins and line heights live in `typography.css`; preserve the tighter spacing when adjusting fonts. Embedded resource headings retain their independent styles.
+Direct editorial H2s use Source Serif 4 at 32px with a compact line height and an 8px gap below. H3/H4 use Public Sans at 14px/13px, semibold, spaced uppercase. Heading margins and line heights live in `typography.css`; preserve the tighter spacing when adjusting fonts. Embedded resource headings retain their independent styles.
 
 ## Content structure
 

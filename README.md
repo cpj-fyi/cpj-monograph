@@ -1,6 +1,6 @@
 # Monograph
 
-Ghost 6 theme for [cpj.fyi](https://www.cpj.fyi): essays and books by Clay Parker Jones, including the online edition of Hidden Patterns. It succeeds `cpj-theme`, keeping its reader, access guards, search and tests, and replaces the look with the monograph system: true greys and one yellow, Libre Caslon and Hanken Grotesk (self-hosted, SIL OFL), pages ordered by pace from slowest (ink) to fastest (paper), and a footer of four clocks with Clay pedaling across it.
+Ghost 6 theme for [cpj.fyi](https://www.cpj.fyi): essays and books by Clay Parker Jones, including the online edition of Hidden Patterns. It succeeds `cpj-theme`, keeping its reader, access guards, search and tests, and replaces the look with the monograph system: true greys and one yellow, Source Serif 4 and Public Sans (self-hosted variable fonts, SIL OFL), pages ordered by pace from slowest (ink) to fastest (paper), and a footer of four clocks with Clay pedaling across it.
 
 The theme uses Handlebars, plain CSS, and browser JavaScript; production assets need no build step.
 
@@ -147,12 +147,12 @@ chapter headings explicitly participate in that index, including gated pages.
 | Area | Files and behavior |
 | --- | --- |
 | Shared chapter layout | `partials/chapter-reader.hbs`; sidebar title stays visible while its chapter list scrolls |
-| Navigation and scrolling | `assets/css/book-reader.css`, `assets/js/book-reader.js`; measured sticky offsets, Caslon chapter numerals, a filled shape for the current chapter, and section-aware previous/next links |
+| Navigation and scrolling | `assets/css/book-reader.css`, `assets/js/book-reader.js`; measured sticky offsets, Source Serif chapter numerals, a filled shape for the current chapter, and section-aware previous/next links |
 | Previous/next chapters | `partials/chapter-pagination.hbs` supplies a title/URL/tag catalog; JavaScript builds numeric cross-section navigation and replaces matching authored navigation buttons |
-| Heading typography | `assets/css/typography.css`; Caslon Display for direct editorial H2s, Hanken Grotesk for H3/H4, and compact heading spacing; preserves embedded resource headings |
+| Heading typography | `assets/css/typography.css`; Source Serif 4 for direct editorial H2s, Public Sans for H3/H4, and compact heading spacing; preserves embedded resource headings |
 | PatternPulse | `assets/css/pattern-pulse.css`, `assets/js/pattern-pulse.js`; optional expandable research strip and contribution link; see [integration setup](docs/patternpulse.md) |
 
-Interface labels and metadata use Hanken Grotesk. Chapter titles and numerals use Libre Caslon Display.
+Interface labels and metadata use Public Sans. Chapter titles and numerals use Source Serif 4.
 
 The body uses Freight Text Pro with Georgia and Times fallbacks. The theme and preview share `partials/fonts.hbs`, which loads the live site's Adobe Fonts project (`joj4bxo`). Previewing Freight requires an internet connection; the proprietary font files are served by Adobe and are not bundled.
 
@@ -166,4 +166,4 @@ See [AGENTS.md](AGENTS.md) for implementation guidance and [editorial layout not
 
 ## License
 
-The theme package declares MIT. Bundled Libre Caslon Display, Libre Caslon Text and Hanken Grotesk are under the SIL Open Font License 1.1; see `assets/fonts/monograph/`. Other bundled libraries retain their own notices.
+The theme package declares MIT. Bundled Source Serif 4 and Public Sans are under the SIL Open Font License 1.1; see `assets/fonts/monograph/`. Other bundled libraries retain their own notices.
