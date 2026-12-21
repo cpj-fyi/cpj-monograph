@@ -59,8 +59,12 @@ hbs.registerHelper('has', function (o) {
 hbs.registerHelper('foreach', function (items, o) {
     return (items || []).map((item, index) => o.fn(item, { data: { ...o.data, index, first: index === 0, last: index === items.length - 1 } })).join('');
 });
-hbs.registerHelper('get', function (_r, o) {
+hbs.registerHelper('get', function (resource, o) {
     const f = o.hash.filter || '';
+    if (resource === 'pages') {
+        const chapters = ['Shared purpose', 'Clear decision rights', 'Small teams', 'Explicit roles'].map((title, i) => ({ title, url: `/0${i + 1}-chapter/`, custom_excerpt: i % 2 ? '' : 'Why a group needs a reason it can say out loud.' }));
+        return o.fn({ pages: chapters });
+    }
     let items = essays.filter(p => !/featured:true/.test(f) || p.featured);
     const not = f.match(/id:-(\w+)/); if (not) items = items.filter(p => p.id !== not[1]);
     items = items.slice(0, Number(o.hash.limit) || 15);
@@ -90,6 +94,7 @@ export function renderPage(url, origin) {
         case '/': return page('home.hbs', { bodyClass: 'home-template', metaTitle: 'Clay Parker Jones' }, data);
         case '/essays/': return page('tag-essays.hbs', { bodyClass: 'tag-template tag-essays', metaTitle: 'Essays', tag: {} }, data);
         case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Head of Org Design at OpenAI. Twenty years as a founder, consultant and practitioner.', html: '<p>[Two or three sentences on the work at OpenAI, in Clay’s words.]</p>', tags: [] }, data);
+        case '/tag/foundations/': return page('tag-foundations.hbs', { bodyClass: 'tag-template tag-foundations', metaTitle: 'Foundations', tag: { slug: 'foundations', name: 'Foundations', description: 'The patterns every organization rests on, whether it names them or not.' } }, data);
         case '/members-post/': return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: 'Essay', ...essays[0], visibility: 'members', html: sampleHtml.slice(0, 600) }, data);
         default: {
             const essay = essays.find(p => p.url === url.pathname) || essays[0];
@@ -98,7 +103,7 @@ export function renderPage(url, origin) {
     }
 }
 
-const pages = ['/', '/essays/', '/about/', '/members-post/'];
+const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/'];
 export function createPagesServer() {
     return http.createServer((req, res) => {
         const origin = 'http://' + req.headers.host;

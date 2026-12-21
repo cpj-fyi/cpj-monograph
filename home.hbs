@@ -57,24 +57,22 @@
         </div>
     </section>
 
-    <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
-        <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
-            <div class="mono-row-body">
-                {{#get "posts" filter="featured:true+tag:essays" limit="8" order="published_at desc"}}
-                    {{#if posts}}
+    {{#get "posts" filter="featured:true+tag:essays" limit="8" order="published_at desc"}}
+        {{#if posts}}
+            <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
+                <div class="mono-wrap mono-row">
+                    <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
+                    <div class="mono-row-body">
                         <ol class="mono-canon">
                             {{#foreach posts}}
                                 <li><a href="{{url}}"><span class="mono-canon-title">{{title}}</span><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY"}}</time></a></li>
                             {{/foreach}}
                         </ol>
-                    {{else}}
-                        <p class="mono-note">Feature an essay in Ghost to add it to the canon.</p>
-                    {{/if}}
-                {{/get}}
-            </div>
-        </div>
-    </section>
+                    </div>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
 
     <section class="mono-band mono-band-paper" aria-labelledby="mono-latest">
         <div class="mono-wrap mono-row">

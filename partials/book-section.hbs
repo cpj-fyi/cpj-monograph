@@ -1,0 +1,44 @@
+{{!--
+    One section of Hidden Patterns: its mark, its range and its chapters.
+    Called by the tag-<section>.hbs templates with slug, range and (optionally) shape.
+--}}
+<div class="mono-page mono-book-section">
+    <section class="mono-band mono-band-ink">
+        <div class="mono-wrap mono-row">
+            <div class="mono-row-label">
+                {{#if shape}}<span class="mono-mark mono-mark-xl" data-section="{{slug}}" aria-hidden="true"></span>{{/if}}
+                <p class="mono-label">{{@custom.book_title}}{{#if range}}<br>Patterns {{range}}{{/if}}</p>
+            </div>
+            <div class="mono-row-body">
+                <h1 class="mono-display-xl">{{tag.name}}</h1>
+                {{#if tag.description}}<p class="mono-lede">{{tag.description}}</p>{{/if}}
+            </div>
+        </div>
+    </section>
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">{{#if range}}Chapters{{else}}Front and back matter{{/if}}</p>
+            <div class="mono-row-body">
+                {{#get "pages" filter="tag:{{slug}}" limit="50" order="published_at asc"}}
+                    {{#if pages}}
+                        <ol class="mono-chapters">
+                            {{#foreach pages}}
+                                <li>
+                                    <a href="{{url}}">
+                                        <span class="mono-chapter-title">{{title}}</span>
+                                        {{#if custom_excerpt}}<span class="mono-chapter-dek">{{custom_excerpt}}</span>{{/if}}
+                                    </a>
+                                </li>
+                            {{/foreach}}
+                        </ol>
+                    {{else}}
+                        <p class="mono-note">No chapters yet.</p>
+                    {{/if}}
+                {{/get}}
+                {{#unless @member}}
+                    <p class="mono-note mono-owner-note">Chapters open for book owners. <a href="{{@site.url}}/contact/?topic=receipt">Send a receipt</a> or <a href="#/portal/signin">sign in</a>.</p>
+                {{/unless}}
+            </div>
+        </div>
+    </section>
+</div>

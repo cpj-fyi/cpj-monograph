@@ -672,13 +672,14 @@ blockquote.kg-blockquote-alt {
     .mono-row-label { flex-basis: 100%; }
     .mono-books { grid-template-columns: 1fr; }
     .mono-clocks, .mono-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mono-cards, .mono-triad { grid-template-columns: 1fr; gap: 24px; }
+    .mono-triad { grid-template-columns: 1fr; gap: 24px; }
 }
 
 @media (max-width: 640px) {
     .mono-band { padding: 36px 0; }
     .mono-band-ink, .mono-home-hero { padding: 44px 0 40px; }
     .mono-canon { grid-template-columns: 1fr; }
+    .mono-cards { grid-template-columns: 1fr; gap: 24px; }
     .mono-list-item { grid-template-columns: 1fr; gap: 2px; }
     .mono-book-cover { width: 84px; }
     .mono-portrait { flex-basis: 100%; width: 100%; max-width: 320px; }
@@ -714,3 +715,19 @@ blockquote.kg-blockquote-alt {
 .mono-elsewhere { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .mono-footer .mono-elsewhere a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .mono-footer .mono-elsewhere a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+
+/* Book sections */
+.mono-mark-xl { width: 36px; height: 36px; margin-bottom: 14px; color: var(--paper); }
+.mono-mark-xl[data-section="direction"] { width: 44px; }
+.mono-chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); max-width: 860px; }
+.mono-chapters a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.mono-chapter-title { font: 400 24px/1.2 var(--font-display); }
+.mono-chapter-dek { font: 400 15px/1.5 var(--font-ui); color: #333333; max-width: 640px; }
+.mono-chapters a:hover .mono-chapter-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.mono-owner-note { margin-top: 20px; }
+.mono-owner-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: the header is fixed and carries the book subnav, so section pages start below both. */
+@media (max-width: 768px) {
+    .mono-book-section { padding-top: 42px; }
+}
