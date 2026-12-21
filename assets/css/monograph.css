@@ -698,3 +698,10 @@ blockquote.kg-blockquote-alt {
 /* The reader shares the page wrap, so its left edge lines up with the header. */
 .chapter-page > .container { max-width: var(--wrap); padding-left: var(--gutter); padding-right: var(--gutter); }
 .reading-progress-bar { background: var(--ink); }
+
+/* Phones: keep chapter links whole and give the newsletter the full width. */
+@media (max-width: 640px) {
+    .reader-pagination-title { font-size: 19px; }
+    .reader-pagination-title-text { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+    .mono-newsletter { grid-column: 1 / -1; }
+}
