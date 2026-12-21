@@ -32,6 +32,8 @@ try {
         assert.equal(new URL(await page.locator('.reader-pagination [rel="prev"]').getAttribute('href'), base).pathname, '/12-cooperation/');
         assert.equal(new URL(await page.locator('.reader-pagination [rel="next"]').getAttribute('href'), base).pathname, '/14-distributed-management/');
         assert.equal(await page.locator('.kg-button-card').isVisible(), false, 'legacy shortlink removed');
+        const indent = await page.evaluate(() => document.querySelector('.chapter-content .content').getBoundingClientRect().left - document.querySelector('.chapter-content .post-title').getBoundingClientRect().left);
+        assert.ok(Math.abs(indent) < 2, `chapter text lines up with its title at ${width} (off by ${indent}px)`);
         await page.screenshot({ path: `dist/previews/reader-${width}.png` });
         await page.evaluate(() => window.scrollTo(0, 800));
         const positions = await page.evaluate(() => {

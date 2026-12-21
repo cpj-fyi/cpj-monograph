@@ -106,6 +106,13 @@
             </span>
             <span>Views my own</span>
             <span class="mono-spacer"></span>
+            {{#if @site.secondary_navigation}}
+                <nav class="mono-elsewhere" aria-label="Elsewhere">
+                    {{#foreach @site.secondary_navigation}}
+                        <a href="{{url absolute="true"}}">{{label}}</a>
+                    {{/foreach}}
+                </nav>
+            {{/if}}
             <span>&copy; 2006–<span data-clock="year">{{date format="YYYY"}}</span> Clay Parker Jones</span>
         </div>
     </div>

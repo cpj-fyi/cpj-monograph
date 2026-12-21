@@ -18,7 +18,8 @@ function registerPartials(dir) {
 registerPartials(path.join(root, 'partials'));
 hbs.registerHelper('asset', value => '/assets/' + value);
 hbs.registerHelper('url', function () { return this.url || '/'; });
-hbs.registerHelper('post_class', function () { return this.tags.map(tag => 'tag-' + tag.slug).join(' '); });
+// Ghost's post_class always includes "post" (and "page" for pages); mirror it so layout rules are tested.
+hbs.registerHelper('post_class', function () { return ['post', 'page', ...this.tags.map(tag => 'tag-' + tag.slug)].join(' '); });
 hbs.registerHelper('content', function () { return new hbs.SafeString(this.html); });
 hbs.registerHelper('post', function (options) { return options.fn(this); });
 hbs.registerHelper('match', function (a, b, options) { return a === b ? options.fn(this) : options.inverse(this); });

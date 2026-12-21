@@ -2,14 +2,14 @@
 
 {{!--
     Homepage, ordered by pace: slowest content at the top in ink, fastest at
-    the bottom on paper. Each band names its layer in the left column.
+    the bottom on paper. The band colours carry the pace; labels just name the content.
 --}}
 
 <div class="mono-page mono-home">
 
     <section class="mono-band mono-band-ink mono-home-hero">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label">Slowest<br>Decades<span class="mono-tick" aria-hidden="true"></span></p>
+            <p class="mono-label mono-row-label">Organization design<br>Since 2006<span class="mono-tick" aria-hidden="true"></span></p>
             <div class="mono-row-body">
                 <h1 class="mono-display-xl">{{#if @custom.home_headline}}{{@custom.home_headline}}{{else}}Structure, pace, and the work between them.{{/if}}</h1>
                 <p class="mono-lede">{{#if @custom.home_intro}}{{@custom.home_intro}}{{else}}Clay Parker Jones has spent twenty years designing organizations: as a founder, consultant and now Head of Org Design at OpenAI.{{/if}}</p>
@@ -20,7 +20,7 @@
 
     <section class="mono-band mono-band-yellow" aria-labelledby="mono-books">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-books">Slow<br>Years · Books</p>
+            <p class="mono-label mono-row-label" id="mono-books">Books</p>
             <div class="mono-row-body mono-books">
                 <article class="mono-book">
                     <a class="mono-book-cover" href="{{@site.url}}/tag/start-end/" tabindex="-1" aria-hidden="true">
@@ -59,7 +59,7 @@
 
     <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-canon">Steady<br>Seasons · Canon</p>
+            <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
             <div class="mono-row-body">
                 {{#get "posts" filter="featured:true+tag:essays" limit="8" order="published_at desc"}}
                     {{#if posts}}
@@ -78,7 +78,7 @@
 
     <section class="mono-band mono-band-paper" aria-labelledby="mono-latest">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-latest">Fast<br>Weeks · Latest</p>
+            <p class="mono-label mono-row-label" id="mono-latest">Latest essays</p>
             <div class="mono-row-body">
                 {{#get "posts" filter="tag:essays" limit="3" order="published_at desc"}}
                     <div class="mono-cards">

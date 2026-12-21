@@ -42,6 +42,7 @@ const fmt = (iso, f) => {
 };
 hbs.registerHelper('asset', value => '/assets/' + value);
 hbs.registerHelper('img_url', value => value);
+hbs.registerHelper('url', function () { return this.url || '/'; });
 hbs.registerHelper('date', function (...args) { const o = args.pop(); return fmt(this.published_at, o.hash.format || 'MMM D, YYYY'); });
 hbs.registerHelper('reading_time', function () { return this.reading_time + ' min read'; });
 hbs.registerHelper('content', function () { return new hbs.SafeString(this.html || ''); });
@@ -83,7 +84,7 @@ function page(template, ctx, data) {
 
 export function renderPage(url, origin) {
     const member = url.searchParams.get('member') === 'yes' ? { uuid: 'preview' } : null;
-    const data = { site: { url: origin, title: 'Clay Parker Jones', locale: 'en' }, member, custom: JSON.parse(read('package.json')).config.custom };
+    const data = { site: { url: origin, title: 'Clay Parker Jones', locale: 'en', secondary_navigation: [{ label: 'GitHub', url: 'https://github.com/cpj-fyi' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/' }] }, member, custom: JSON.parse(read('package.json')).config.custom };
     for (const k of Object.keys(data.custom)) data.custom[k] = data.custom[k].default;
     switch (url.pathname) {
         case '/': return page('home.hbs', { bodyClass: 'home-template', metaTitle: 'Clay Parker Jones' }, data);

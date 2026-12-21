@@ -469,13 +469,13 @@ blockquote.kg-blockquote-alt {
 .mono-page-hero .post-title { margin: 0; }
 .mono-post-hero .mono-row-label span { display: block; }
 
-.post .post-body,
+.post:not(.chapter-page) .post-body,
 .page:not(.chapter-page) > .post-body {
     max-width: var(--wrap);
     margin: 0 auto;
     padding: 48px var(--gutter) 32px;
 }
-.post .content-wrapper,
+.post:not(.chapter-page) .content-wrapper,
 .page:not(.chapter-page) > .post-body > .content {
     max-width: var(--measure);
     margin-left: calc(var(--label-col) + var(--col-gap));
@@ -483,7 +483,7 @@ blockquote.kg-blockquote-alt {
 .post-feature-image { max-width: var(--wrap); padding: 48px var(--gutter) 0; margin: 0 auto; }
 .post-feature-image img { max-width: calc(var(--measure) + var(--label-col) + var(--col-gap)); }
 
-.post-tags { margin-left: calc(var(--label-col) + var(--col-gap)); font-family: var(--font-ui); }
+.post:not(.chapter-page) .post-tags { margin-left: calc(var(--label-col) + var(--col-gap)); font-family: var(--font-ui); }
 
 .mono-post-subscribe { padding-top: 16px; padding-bottom: 48px; }
 .mono-subscribe {
@@ -510,9 +510,9 @@ blockquote.kg-blockquote-alt {
 .mono-subscribe .mono-note { color: #333333; }
 
 @media (max-width: 1024px) {
-    .post .content-wrapper,
+    .post:not(.chapter-page) .content-wrapper,
     .page:not(.chapter-page) > .post-body > .content,
-    .post-tags { margin-left: 0; }
+    .post:not(.chapter-page) .post-tags { margin-left: 0; }
 }
 
 /* ==========================================================================
@@ -693,7 +693,7 @@ blockquote.kg-blockquote-alt {
 }
 
 /* Tag strip under an essay stays on the reading measure. */
-.post .post-tags { max-width: var(--measure); border-top-color: var(--ink); }
+.post:not(.chapter-page) .post-tags { max-width: var(--measure); border-top-color: var(--ink); }
 
 /* The reader shares the page wrap, so its left edge lines up with the header. */
 .chapter-page > .container { max-width: var(--wrap); padding-left: var(--gutter); padding-right: var(--gutter); }
@@ -708,3 +708,9 @@ blockquote.kg-blockquote-alt {
 
 /* The wordmark is the brand: it stays Caslon even if Ghost's font settings change. */
 .site-wordmark, .mono-footer-wordmark { font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif; }
+.chapter-page .post-header { padding-bottom: 0; margin-bottom: 8px; }
+
+/* Elsewhere: Ghost's secondary navigation (GitHub, LinkedIn…), in the yellow bar. */
+.mono-elsewhere { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.mono-footer .mono-elsewhere a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mono-footer .mono-elsewhere a:hover { color: var(--ink); text-decoration-thickness: 2px; }

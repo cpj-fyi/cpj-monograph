@@ -5,7 +5,7 @@
 <div class="mono-page">
     <section class="mono-band mono-band-ink">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label">Essays<br>Since 2006</p>
+            <p class="mono-label mono-row-label">Since 2006</p>
             <div class="mono-row-body">
                 <h1 class="mono-display-xl">Essays</h1>
                 <p class="mono-lede">{{#if tag.description}}{{tag.description}}{{else}}On how organizations work, and how to design them. Five to ten a year.{{/if}}</p>
@@ -17,7 +17,7 @@
         {{#if posts}}
             <section class="mono-band mono-band-ground" aria-labelledby="mono-essays-canon">
                 <div class="mono-wrap mono-row">
-                    <p class="mono-label mono-row-label" id="mono-essays-canon">Steady<br>The canon</p>
+                    <p class="mono-label mono-row-label" id="mono-essays-canon">The canon</p>
                     <div class="mono-row-body">
                         <ol class="mono-canon">
                             {{#foreach posts}}
@@ -32,7 +32,7 @@
 
     <section class="mono-band mono-band-paper" aria-labelledby="mono-essays-all">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-essays-all">Fast<br>Every essay</p>
+            <p class="mono-label mono-row-label" id="mono-essays-all">Every essay</p>
             <div class="mono-row-body">
                 {{#get "posts" filter="tag:essays" limit="100" order="published_at desc"}}
                     {{#if posts}}
