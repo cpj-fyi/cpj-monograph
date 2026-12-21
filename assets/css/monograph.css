@@ -705,3 +705,6 @@ blockquote.kg-blockquote-alt {
     .reader-pagination-title-text { overflow-wrap: normal; word-break: normal; hyphens: auto; }
     .mono-newsletter { grid-column: 1 / -1; }
 }
+
+/* The wordmark is the brand: it stays Caslon even if Ghost's font settings change. */
+.site-wordmark, .mono-footer-wordmark { font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif; }
