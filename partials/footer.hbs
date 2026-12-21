@@ -1,0 +1,112 @@
+{{!--
+    Footer: four clocks, the index, Clay on a bike, the wordmark.
+    Clocks are filled by assets/js/monograph.js; the moon disc is turned by
+    main.js using the tested calculations in moonphase.js.
+--}}
+<footer class="mono-footer">
+    <div class="mono-wrap mono-footer-top">
+        <div class="mono-row">
+            <p class="mono-label mono-row-label">Time</p>
+            <div class="mono-clocks">
+                <div class="mono-clock">
+                    <p class="mono-label">Today</p>
+                    <p class="mono-clock-big" data-clock="today">{{date format="ddd, MMM D"}}</p>
+                    <p class="mono-clock-small">Brooklyn, New York</p>
+                </div>
+                <div class="mono-clock">
+                    <p class="mono-label">This month</p>
+                    <div class="mono-clock-moon">
+                        <div class="moonphase mono-moon" data-clock="moon" role="img" aria-label="Moon phase">
+                            <div class="moonphase-disc">
+                                <img src="{{asset "images/moonphase-disc.svg"}}" alt="">
+                            </div>
+                            <img class="moonphase-mask" src="{{asset "images/moonphase-mask.svg"}}" alt="">
+                        </div>
+                        <p class="mono-clock-big" data-clock="moon-name">The moon</p>
+                    </div>
+                    <p class="mono-clock-small"><span data-clock="moon-lit">Phase</span></p>
+                </div>
+                <div class="mono-clock">
+                    <p class="mono-label">This year</p>
+                    <p class="mono-clock-big">Week <span data-clock="week">1</span></p>
+                    <p class="mono-clock-small">of 52</p>
+                </div>
+                <div class="mono-clock">
+                    <p class="mono-label">Across decades</p>
+                    <p class="mono-clock-big">Since 2006</p>
+                    <p class="mono-clock-small"><span data-clock="years">20</span> years of writing</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mono-row">
+            <p class="mono-label mono-row-label">Index</p>
+            <div class="mono-index">
+                <nav class="mono-index-col" aria-label="Read">
+                    <p class="mono-label">Read</p>
+                    <a href="{{@site.url}}/essays/">Essays</a>
+                    <a href="{{@site.url}}/#canon">The canon</a>
+                    <a href="{{@site.url}}/rss/">RSS</a>
+                </nav>
+                <nav class="mono-index-col" aria-label="Books">
+                    <p class="mono-label">Books</p>
+                    <a href="{{@site.url}}/tag/start-end/">{{@custom.book_title}}</a>
+                    <a href="{{@site.url}}/tag/start-end/">Online edition</a>
+                    {{#if @member}}
+                        <a href="#/portal/account">Your account</a>
+                    {{else}}
+                        <a href="#/portal/signin">Owner sign-in</a>
+                    {{/if}}
+                    <a href="{{@site.url}}/about/#books">Organizing, Slow and Fast</a>
+                </nav>
+                <nav class="mono-index-col" aria-label="Work">
+                    <p class="mono-label">Work</p>
+                    <a href="{{@site.url}}/work/">Rooms</a>
+                    <a href="{{@site.url}}/talks/">Talks</a>
+                    <a href="{{@site.url}}/about/">About</a>
+                    <a href="{{@site.url}}/contact/">Contact</a>
+                </nav>
+                {{#if @member}}
+                    <div class="mono-index-col mono-newsletter">
+                        <p class="mono-label">Newsletter</p>
+                        <p class="mono-newsletter-note">You're subscribed. Thank you.</p>
+                        <a href="#/portal/account">Manage your subscription</a>
+                    </div>
+                {{else}}
+                    <form class="mono-index-col mono-newsletter" data-members-form="signup">
+                        <label class="mono-label" for="mono-footer-email">Newsletter</label>
+                        <input id="mono-footer-email" data-members-email type="email" autocomplete="email" placeholder="you@company.com" required>
+                        <button type="submit" class="mono-btn mono-btn-yellow">Subscribe</button>
+                        <p class="mono-newsletter-note mono-form-idle">Five to ten essays a year.</p>
+                        <p class="mono-newsletter-note mono-form-success">Check your inbox to confirm.</p>
+                        <p class="mono-newsletter-note mono-form-error">That didn't work. Try again?</p>
+                    </form>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+
+    <div class="mono-ride">
+        {{> "cyclist-ride"}}
+    </div>
+
+    <div class="mono-wrap">
+        <p class="mono-footer-wordmark" aria-hidden="true">Clay Parker Jones</p>
+    </div>
+
+    <div class="mono-footer-bar">
+        <div class="mono-wrap mono-footer-bar-inner">
+            <span class="mono-marks" aria-hidden="true">
+                <span class="mono-mark" data-section="foundations"></span>
+                <span class="mono-mark" data-section="structuring"></span>
+                <span class="mono-mark" data-section="direction"></span>
+                <span class="mono-mark" data-section="practice"></span>
+                <span class="mono-mark" data-section="learning"></span>
+                <span class="mono-mark" data-section="space"></span>
+            </span>
+            <span>Views my own</span>
+            <span class="mono-spacer"></span>
+            <span>&copy; 2006–<span data-clock="year">{{date format="YYYY"}}</span> Clay Parker Jones</span>
+        </div>
+    </div>
+</footer>

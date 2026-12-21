@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules (if you add build tools later)
+node_modules/
+dist/
+
+# Zip files (generated, not source)
+*.zip
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

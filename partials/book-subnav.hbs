@@ -1,0 +1,23 @@
+{{!--
+    Book sub-navigation
+    Shows only when in the book area (book sections, chapters)
+    Displayed via CSS using body classes
+--}}
+
+<div class="book-subnav">
+    <div class="container">
+        <nav class="book-subnav-inner" aria-label="{{@custom.book_title}}">
+            <a class="book-subnav-title" href="{{@site.url}}/tag/start-end/">{{@custom.book_title}}</a>
+            <ul class="book-subnav-list">
+                <li><a href="{{@site.url}}/tag/start-end/" class="book-subnav-link subnav-start-end">Start & End</a></li>
+                <li><a href="{{@site.url}}/tag/foundations/" class="book-subnav-link subnav-foundations" data-section="foundations"><span class="book-subnav-shape" aria-hidden="true"></span>Foundations</a></li>
+                <li><a href="{{@site.url}}/tag/structuring/" class="book-subnav-link subnav-structuring" data-section="structuring"><span class="book-subnav-shape" aria-hidden="true"></span>Structuring</a></li>
+                <li><a href="{{@site.url}}/tag/direction/" class="book-subnav-link subnav-direction" data-section="direction"><span class="book-subnav-shape" aria-hidden="true"></span>Direction</a></li>
+                <li><a href="{{@site.url}}/tag/practice/" class="book-subnav-link subnav-practice" data-section="practice"><span class="book-subnav-shape" aria-hidden="true"></span>Practice</a></li>
+                <li><a href="{{@site.url}}/tag/learning/" class="book-subnav-link subnav-learning" data-section="learning"><span class="book-subnav-shape" aria-hidden="true"></span>Learning</a></li>
+                <li><a href="{{@site.url}}/tag/space/" class="book-subnav-link subnav-space" data-section="space"><span class="book-subnav-shape" aria-hidden="true"></span>Space</a></li>
+                <li><a href="{{@site.url}}/buy/" class="book-subnav-link book-subnav-buy subnav-buy">Buy the book</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>

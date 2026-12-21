@@ -1,0 +1,27 @@
+{{!< default}}
+
+{{!-- Generic post list: the /posts/ collection and any route without its own template. --}}
+
+<div class="mono-page">
+    <section class="mono-band mono-band-ink">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Archive</p>
+            <div class="mono-row-body">
+                <h1 class="mono-display-l">Posts</h1>
+            </div>
+        </div>
+    </section>
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Most recent first</p>
+            <div class="mono-row-body">
+                <div class="mono-list">
+                    {{#foreach posts}}
+                        {{> "mono-row-item"}}
+                    {{/foreach}}
+                </div>
+                {{pagination}}
+            </div>
+        </div>
+    </section>
+</div>

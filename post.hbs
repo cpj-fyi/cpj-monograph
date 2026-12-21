@@ -1,0 +1,101 @@
+{{!< default}}
+
+{{!--
+    Single post template
+    Detects if post is essay or radar and adjusts layout accordingly
+--}}
+
+{{#post}}
+
+
+<article class="post {{post_class}}">
+    <header class="post-header mono-band mono-band-ink mono-post-hero">
+        <div class="mono-wrap mono-row">
+            <div class="mono-label mono-row-label">
+                <span>{{#has tag="essays"}}Essay{{else}}{{#if primary_tag}}{{primary_tag.name}}{{else}}Post{{/if}}{{/has}}<br><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM YYYY"}}</time>{{#if reading_time}} · <span data-reading-time>{{reading_time}}</span>{{/if}}</span>
+            </div>
+            <div class="mono-row-body">
+                <h1 class="post-title mono-display-l">{{title}}</h1>
+                {{#if custom_excerpt}}
+                    <p class="post-excerpt mono-dek">{{custom_excerpt}}</p>
+                {{/if}}
+            </div>
+        </div>
+    </header>
+
+    {{#if feature_image}}
+        <figure class="post-feature-image">
+            <img src="{{feature_image}}" alt="{{title}}">
+            {{#if feature_image_caption}}
+                <figcaption>{{feature_image_caption}}</figcaption>
+            {{/if}}
+        </figure>
+    {{/if}}
+
+    <div class="post-body">
+        <div class="content-wrapper{{#unless @member}}{{#has visibility="paid,members"}} content-gated{{/has}}{{/unless}}">
+            <div class="content" data-pagefind-body>
+                {{content}}
+            </div>
+
+            {{!-- Membership CTA for non-members on paid content --}}
+            {{#unless @member}}
+                {{#has visibility="paid"}}
+                    {{> "membership-cta"}}
+                {{/has}}
+                {{#has visibility="members"}}
+                    {{> "membership-cta"}}
+                {{/has}}
+            {{/unless}}
+        </div>
+
+        {{!-- Tags --}}
+        {{#if tags}}
+            <div class="post-tags ds-meta">
+                {{#foreach tags}}
+                    <a href="{{url}}" class="ds-meta-item">{{name}}</a>
+                {{/foreach}}
+            </div>
+        {{/if}}
+    </div>
+
+    {{> "comments"}}
+
+    {{!-- One yellow surface per screen: gated posts already show the subscriber box. --}}
+    {{#unless @member}}{{#match visibility "public"}}
+        <section class="mono-wrap mono-row mono-post-subscribe" aria-label="Newsletter">
+            <p class="mono-label mono-row-label">Newsletter</p>
+            <div class="mono-row-body">
+                <form class="mono-subscribe" data-members-form="signup">
+                    <p class="mono-display-s">New essays by email, five to ten a year.</p>
+                    <div class="mono-subscribe-fields">
+                        <label class="mono-label" for="mono-post-email">Email</label>
+                        <input id="mono-post-email" data-members-email type="email" autocomplete="email" placeholder="you@company.com" required>
+                        <button type="submit" class="mono-btn">Subscribe</button>
+                    </div>
+                    <p class="mono-note mono-form-idle">No other mail.</p>
+                    <p class="mono-note mono-form-success">Check your inbox to confirm.</p>
+                    <p class="mono-note mono-form-error">That didn't work. Try again?</p>
+                </form>
+            </div>
+        </section>
+    {{/match}}{{/unless}}
+
+    {{#get "posts" filter="id:-{{id}}+tag:essays" limit="3" order="published_at desc"}}
+        {{#if posts}}
+            <section class="mono-band mono-band-ground" aria-labelledby="mono-read-on">
+                <div class="mono-wrap mono-row">
+                    <p class="mono-label mono-row-label" id="mono-read-on">Next<br>Read on</p>
+                    <div class="mono-row-body">
+                        <div class="mono-cards">
+                            {{#foreach posts}}
+                                {{> "mono-card"}}
+                            {{/foreach}}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+</article>
+{{/post}}

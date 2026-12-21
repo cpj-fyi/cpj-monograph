@@ -1,0 +1,65 @@
+{{!< default}}
+
+{{!--
+    About page. Select via Ghost page settings → Template → About.
+    Title and excerpt make the hero; the feature image is the portrait.
+    The page body (written in Ghost) follows, then the books and press bands.
+--}}
+
+{{#post}}
+<article class="page mono-page mono-about {{post_class}}">
+    <header class="mono-band mono-band-ink mono-about-hero">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">About</p>
+            <div class="mono-row-body mono-about-hero-body">
+                <div>
+                    <h1 class="mono-display-l">{{title}}</h1>
+                    {{#if custom_excerpt}}<p class="mono-lede">{{custom_excerpt}}</p>{{/if}}
+                </div>
+                {{#if feature_image}}
+                    <img class="mono-portrait" src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}Portrait of Clay Parker Jones{{/if}}">
+                {{/if}}
+            </div>
+        </div>
+    </header>
+
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Now</p>
+            <div class="mono-row-body post-body">
+                <div class="content mono-prose" data-pagefind-body>
+                    {{content}}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mono-band mono-band-yellow" id="books" aria-labelledby="mono-about-books">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-about-books">Slow<br>Books</p>
+            <div class="mono-row-body mono-books">
+                <div class="mono-book-text">
+                    <h2 class="mono-display-s"><a href="{{@site.url}}/tag/start-end/">{{@custom.book_title}}</a></h2>
+                    <p>{{#if @custom.book_description}}{{@custom.book_description}}{{else}}75 patterns for more human workplaces.{{/if}}</p>
+                </div>
+                <div class="mono-book-text">
+                    <h2 class="mono-display-s">{{#if @custom.book2_title}}{{@custom.book2_title}}{{else}}Organizing, Slow and Fast{{/if}}</h2>
+                    <p>{{#if @custom.book2_line}}{{@custom.book2_line}}{{else}}A framework for organization design.{{/if}} Coming 2028. Publisher enquiries welcome.</p>
+                    <p class="mono-book-links"><a href="{{@site.url}}/contact/">Get in touch</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mono-band mono-band-ground" aria-labelledby="mono-about-press">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-about-press">For press,<br>publishers<br>and boards</p>
+            <div class="mono-row-body mono-triad">
+                <div><h3 class="mono-display-xs">Talks</h3><p>A few a year, on organization design and Hidden Patterns.</p><a href="{{@site.url}}/talks/">See talks</a></div>
+                <div><h3 class="mono-display-xs">Writing</h3><p>Essays since 2006, five to ten a year now.</p><a href="{{@site.url}}/essays/">Read the essays</a></div>
+                <div><h3 class="mono-display-xs">Contact</h3><p>For speaking, writing and book enquiries. Views here are Clay's own.</p><a href="{{@site.url}}/contact/">Get in touch</a></div>
+            </div>
+        </div>
+    </section>
+</article>
+{{/post}}

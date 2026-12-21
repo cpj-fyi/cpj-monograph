@@ -1,0 +1,109 @@
+{
+  "name": "cpj-monograph",
+  "description": "Monograph: the Ghost theme for cpj.fyi, essays and books by Clay Parker Jones",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Clay Parker Jones",
+    "email": "clay@cpj.fyi",
+    "url": "https://cpj.fyi"
+  },
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "ghost-theme"
+  ],
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "xs": 150,
+      "s": 300,
+      "m": 600,
+      "l": 1000,
+      "xl": 2000
+    },
+    "card_assets": true,
+    "custom": {
+      "book_title": {
+        "type": "text",
+        "default": "Hidden Patterns",
+        "description": "The title of your book"
+      },
+      "book_description": {
+        "type": "text",
+        "default": "A book about patterns that shape how we work and live.",
+        "description": "Short description for the book (used in footer and homepage)"
+      },
+      "sidebar_featured_slug": {
+        "type": "text",
+        "default": "",
+        "description": "Slug of a post to feature in the sidebar"
+      },
+      "sidebar_newsletter_heading": {
+        "type": "text",
+        "default": "Stay Updated",
+        "description": "Heading for the newsletter signup in sidebar"
+      },
+      "sidebar_newsletter_text": {
+        "type": "text",
+        "default": "Get new essays and updates delivered to your inbox.",
+        "description": "Description text for newsletter signup"
+      },
+      "sidebar_custom_html": {
+        "type": "text",
+        "default": "",
+        "description": "Custom HTML to display in the sidebar (optional)"
+      },
+      "art_url": {
+        "type": "text",
+        "default": "https://monafor.clay-893.workers.dev",
+        "description": "Base URL of the monafor/art Worker (no trailing slash)."
+      },
+      "patternpulse_url": {
+        "type": "text",
+        "default": "",
+        "description": "PatternPulse base URL. Enable after deploying its public pattern API and reader contribution flow."
+      },
+      "home_headline": {
+        "type": "text",
+        "default": "Structure, pace, and the work between them.",
+        "group": "homepage",
+        "description": "Homepage headline in the ink band"
+      },
+      "home_intro": {
+        "type": "text",
+        "default": "Clay Parker Jones has spent twenty years designing organizations: as a founder, consultant and now Head of Org Design at OpenAI.",
+        "group": "homepage",
+        "description": "One or two sentences under the headline"
+      },
+      "book2_title": {
+        "type": "text",
+        "default": "Organizing, Slow and Fast",
+        "group": "homepage",
+        "description": "Title of the next book"
+      },
+      "book2_line": {
+        "type": "text",
+        "default": "A framework for organization design.",
+        "group": "homepage",
+        "description": "One line about the next book"
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "gscan .",
+    "preview": "node scripts/preview.mjs",
+    "test:reader": "node scripts/test-reader.mjs",
+    "package": "node scripts/package.mjs",
+    "preview:pages": "node scripts/preview-pages.mjs"
+  },
+  "devDependencies": {
+    "gscan": "6.6.1",
+    "handlebars": "4.7.10",
+    "playwright": "1.59.1"
+  }
+}

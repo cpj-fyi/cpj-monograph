@@ -1,0 +1,66 @@
+{{!--
+    Mobile Chapter Navigation
+    Horizontal scrollable row of chapter buttons, shown only on mobile
+    Each section has its own accent color for the active state
+--}}
+
+<nav class="mobile-chapter-nav" aria-label="Chapters">
+    <a class="mobile-book-title" href="{{@site.url}}/tag/start-end/">{{@custom.book_title}}</a>
+    <div class="mobile-chapter-nav-inner">
+        {{#foreach tags}}
+            {{#match slug "start-end"}}
+                {{#get "pages" filter="tag:start-end" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-start-end" aria-label="{{title}}" data-chapter-url="{{url}}">
+                            {{#match @index 0}}Intro{{/match}}
+                            {{#match @index 1}}Patterns{{/match}}
+                            {{#match @index 2}}Goal Index{{/match}}
+                        </a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "foundations"}}
+                {{#get "pages" filter="tag:foundations" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-foundations" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "structuring"}}
+                {{#get "pages" filter="tag:structuring" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-structuring" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "direction"}}
+                {{#get "pages" filter="tag:direction" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-direction" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "learning"}}
+                {{#get "pages" filter="tag:learning" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-learning" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "practice"}}
+                {{#get "pages" filter="tag:practice" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-practice" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+            {{#match slug "space"}}
+                {{#get "pages" filter="tag:space" limit="50" order="published_at asc" as |chapters|}}
+                    {{#foreach chapters}}
+                        <a href="{{url}}" class="chapter-btn chapter-btn-space" aria-label="{{title}}" data-chapter-url="{{url}}"></a>
+                    {{/foreach}}
+                {{/get}}
+            {{/match}}
+        {{/foreach}}
+    </div>
+</nav>

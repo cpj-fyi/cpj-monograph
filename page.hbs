@@ -1,0 +1,46 @@
+{{!< default}}
+
+{{!--
+    Default page template
+    Detects if page is a book chapter (has section tag) and shows chapter layout with sidebar
+    Otherwise shows standard page layout
+--}}
+
+{{#post}}
+    {{!-- Check if this is a book chapter by looking for section tags --}}
+    {{#has tag="start-end, foundations, structuring, direction, learning, practice, space"}}
+        {{> "chapter-reader"}}
+    {{else}}
+        {{!-- Standard page layout --}}
+        <article class="page {{post_class}}">
+            {{#if @page.show_title_and_feature_image}}
+                <header class="post-header mono-band mono-band-ink mono-page-hero">
+                    <div class="mono-wrap mono-row">
+                        <p class="mono-label mono-row-label">{{#if primary_tag}}{{primary_tag.name}}{{else}}Page{{/if}}</p>
+                        <div class="mono-row-body">
+                            <h1 class="post-title mono-display-l">{{title}}</h1>
+                            {{#if custom_excerpt}}
+                                <p class="post-excerpt mono-dek">{{custom_excerpt}}</p>
+                            {{/if}}
+                        </div>
+                    </div>
+                </header>
+
+                {{#if feature_image}}
+                    <figure class="post-feature-image">
+                        <img src="{{feature_image}}" alt="{{title}}">
+                        {{#if feature_image_caption}}
+                            <figcaption>{{feature_image_caption}}</figcaption>
+                        {{/if}}
+                    </figure>
+                {{/if}}
+            {{/if}}
+
+            <div class="post-body">
+                <div class="content" data-pagefind-body>
+                    {{content}}
+                </div>
+            </div>
+        </article>
+    {{/has}}
+{{/post}}

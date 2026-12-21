@@ -1,0 +1,8 @@
+# Ghost redirects.yaml
+# Upload to Ghost Admin → Settings → Labs → Redirects
+- from: ^/new/?$
+  to: /
+  permanent: true
+- from: ^/colophon/?$
+  to: /
+  permanent: true

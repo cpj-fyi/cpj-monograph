@@ -1,0 +1,1223 @@
+/*
+ * /new/ homepage styles
+ * All classes namespaced h2- to avoid collision with existing .home-* styles in screen.css.
+ * Loaded only via <link> in home-2.hbs.
+ */
+
+/* ---------- Local reset (zero specificity, beats theme base, loses to component classes) ---------- */
+:where(.h2-page) {
+  --h2-coral: #FF3252;
+  --h2-radar-bg: #222222;
+  --h2-radar-fg: var(--radar-accent, #FF3252);
+  --h2-page-bg: #F8F8F8;
+  --h2-rule-color: rgba(0, 0, 0, 0.12);
+  --h2-rule: 1px solid var(--h2-rule-color);
+  --h2-tag-separator: #ccc;
+
+  /* Reuse existing site tokens */
+  --h2-max: var(--max-width, 1280px);
+  --h2-col: var(--max-width-content, 720px);
+}
+
+/* ---------- Page wrapper ---------- */
+.h2-page {
+  background: var(--h2-page-bg);
+}
+
+/* ---------- Container ---------- */
+.h2-container {
+  max-width: var(--h2-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6, 24px);
+}
+
+/* ---------- Section-flag eyebrow (used in every module) ---------- */
+.h2-flag {
+  font-family: var(--font-sans, system-ui);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--h2-coral);
+  margin: 0 0 var(--space-3, 12px) 0;
+}
+
+/* ---------- Hairline rule ---------- */
+.h2-rule {
+  border: 0;
+  border-top: var(--h2-rule);
+  margin: 0;
+}
+
+/* Full-bleed modifier: stretches the rule to viewport edges */
+.h2-rule-fullbleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* ---------- Module spacing rhythm ---------- */
+.h2-section {
+  padding: var(--space-16, 4rem) 0;
+}
+
+/* ---------- Pub masthead (centered) ---------- */
+.h2-pubmast {
+  padding: var(--space-12, 3rem) 0 var(--space-10, 2.5rem);
+  text-align: center;
+}
+
+.h2-pubmast-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.h2-pubmast-subhead {
+  margin: var(--space-3, 12px) auto 0;
+  max-width: 36em;
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--color-text-secondary, #666);
+}
+
+@media (max-width: 768px) {
+  .h2-pubmast {
+    padding: var(--space-8, 2rem) 0 var(--space-6, 1.5rem);
+  }
+}
+
+
+/* ---------- Lead story (center column of 3-column top main) ---------- */
+
+/* Lead article: full column width within the grid */
+.h2-lead {
+  min-width: 0;
+}
+
+/* Eyebrow flag — inherits .h2-flag styles, just needs bottom spacing tuned */
+.h2-lead-flag {
+  margin-bottom: var(--space-5, 20px);
+}
+
+/* Headline — Freight Text Pro, sized for column (not full-width) */
+.h2-lead-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-6, 24px) 0;
+}
+
+.h2-lead-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.h2-lead-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--h2-coral);
+  text-underline-offset: 4px;
+}
+
+
+/* 20px gap below lead meta row before lede starts */
+.h2-lead .ds-meta {
+  padding-bottom: 20px;
+}
+
+/* Lede wrap: positions the fade + button overlay */
+.h2-lead-lede-wrap {
+  position: relative;
+}
+
+/* Lede text — body serif, no drop cap, generous leading */
+.h2-lead-lede {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text, #1a1a1a);
+}
+
+/* Strip any Ghost content chrome that bleeds in */
+.h2-lead-lede p {
+  margin: 0 0 1em 0;
+}
+
+.h2-lead-lede p:last-child {
+  margin-bottom: 0;
+}
+
+.h2-lead-lede h2,
+.h2-lead-lede h3,
+.h2-lead-lede h4 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 400;
+  margin: var(--space-6, 24px) 0 var(--space-3, 12px);
+  line-height: 1.2;
+}
+
+/* Gradient fade — transparent at top, page-bg at bottom */
+.h2-lead-lede-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(248, 248, 248, 0) 0%,
+    var(--h2-page-bg, #F8F8F8) 70%,
+    var(--h2-page-bg, #F8F8F8) 100%);
+}
+
+/* "Continue reading →" — coral filled button, left-aligned at bottom of wrap */
+.h2-lead-continue-btn {
+  position: absolute;
+  bottom: var(--space-2, 8px);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3, 12px) var(--space-6, 24px);
+  background: var(--color-accent, #FF3252);
+  color: var(--color-bg-card, #fff);
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+  z-index: 1;
+}
+
+.h2-lead-continue-btn:hover {
+  background: var(--color-accent-hover, #E02545);
+}
+
+.h2-lead-continue-btn:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+/* Empty state */
+.h2-lead-empty {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-text-secondary, #666666);
+  text-align: center;
+  padding: var(--space-16, 4rem) 0;
+  margin: 0;
+}
+
+/* ---------- Topic stripes ---------- */
+.h2-stripe {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.h2-stripe .h2-container {
+  max-width: var(--h2-max);
+}
+
+.h2-stripe-ai { background: #F5EDDB; }
+.h2-stripe-orgdesign { background: #E5E5E5; }
+
+.h2-stripe-h {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: var(--space-6, 24px);
+  margin-bottom: var(--space-4, 14px);
+}
+
+.h2-stripe-h-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.h2-stripe-eyebrow {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans, system-ui);
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.62);
+  margin-bottom: 10px;
+}
+
+.h2-stripe-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--color-text, #1A1A1A);
+}
+
+.h2-stripe-see {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1875rem;
+  color: var(--h2-coral);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.h2-stripe-see:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.h2-stripe-see:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+.h2-stripe-dek {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  color: rgba(26, 26, 26, 0.62);
+  margin: 0 0 var(--space-5, 20px);
+  max-width: 80ch;
+  text-wrap: pretty;
+}
+
+/* Violin rule */
+.h2-violin {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: var(--space-3, 12px);
+  margin-bottom: var(--space-9, 36px);
+}
+
+.h2-violin-svg {
+  display: block;
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+}
+
+.h2-violin-caption {
+  font-family: var(--font-sans, system-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.62);
+  white-space: nowrap;
+}
+
+.h2-violin-caption b {
+  color: var(--color-text, #1A1A1A);
+  font-weight: 400;
+}
+
+.h2-violin-data {
+  /* Hidden data carrier — the JS reads its list items to build the plot. */
+  display: none;
+}
+
+.h2-violin-density {
+  fill: rgba(26, 26, 26, 0.11);
+  stroke: rgba(26, 26, 26, 0.28);
+  stroke-width: 0.75;
+}
+
+.h2-violin-axis {
+  stroke: rgba(26, 26, 26, 0.24);
+  stroke-width: 1;
+}
+
+.h2-violin-tick {
+  stroke: rgba(26, 26, 26, 0.28);
+  stroke-width: 1;
+}
+
+/* Article points remain links, but sit on the density plot's centerline. */
+.h2-violin-dot {
+  cursor: pointer;
+}
+
+.h2-violin-point {
+  fill: rgba(26, 26, 26, 0.62);
+  stroke: rgba(26, 26, 26, 0.72);
+  stroke-width: 0.75;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 100ms ease, fill 100ms ease, stroke 100ms ease;
+}
+
+.h2-violin-point.is-latest {
+  fill: var(--h2-coral);
+  stroke: rgba(26, 26, 26, 0.24);
+}
+
+.h2-violin-dot:hover .h2-violin-point,
+.h2-violin-dot:focus-visible .h2-violin-point {
+  fill: var(--h2-coral);
+  stroke: var(--h2-coral);
+  transform: scale(1.35);
+}
+
+.h2-violin-leader,
+.h2-violin-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 100ms ease;
+}
+
+.h2-violin-dot:hover .h2-violin-leader,
+.h2-violin-dot:hover .h2-violin-tip,
+.h2-violin-dot:focus-visible .h2-violin-leader,
+.h2-violin-dot:focus-visible .h2-violin-tip {
+  opacity: 1;
+}
+
+.h2-violin-leader {
+  stroke: #1A1A1A;
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.h2-violin-tip {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 400;
+  fill: #1A1A1A;
+  letter-spacing: 0;
+}
+
+.h2-violin-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+/* Bump the .h2-violin top margin so the tooltip has room to extend above */
+.h2-violin {
+  margin-top: 32px;
+}
+
+/* Posts grid */
+.h2-stripe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--space-12, 48px);
+  align-items: start;
+}
+
+.h2-stripe-card {
+  display: grid;
+  row-gap: var(--space-3, 12px);
+}
+
+.h2-stripe-card-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.h2-stripe-card-title a {
+  color: var(--color-text, #1A1A1A);
+  text-decoration: none;
+}
+
+.h2-stripe-card-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.h2-stripe-card-excerpt {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--color-text, #1A1A1A);
+  text-wrap: pretty;
+}
+
+.h2-stripe-empty {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  color: rgba(26, 26, 26, 0.62);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .h2-stripe-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-8, 32px);
+    row-gap: var(--space-8, 32px);
+  }
+}
+
+@media (max-width: 600px) {
+  .h2-stripe-grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-8, 32px);
+  }
+
+  .h2-stripe-h {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-2, 8px);
+  }
+
+  .h2-stripe-eyebrow {
+    display: none;  /* hide the rotated eyebrow on mobile — the title carries the meaning */
+  }
+
+  .h2-stripe-see {
+    justify-self: start;
+  }
+
+  .h2-violin-svg {
+    height: 40px;
+  }
+}
+
+/* ---------- Top main (3-column: Radar rail · Lead · Story 2) ---------- */
+
+/* Grid container */
+.h2-topmain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.6fr) minmax(0, 1.4fr);
+  gap: var(--space-8, 2rem);
+  align-items: start;
+}
+
+/* ---------- Radar rail (Option C — Straightforward) ---------- */
+.h2-rail {
+  /* layout — keep whatever grid placement the top-main has set */
+  display: flex;
+  flex-direction: column;
+}
+
+.h2-rail-radar {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border-radius: 2px;
+  padding: 28px 24px 22px;
+}
+
+.h2-rail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans, system-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.h2-rail-livedot {
+  width: 7px;
+  height: 7px;
+  background: var(--h2-coral);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.h2-rail-flag {
+  font: inherit; /* inherits the head's sans 11px uppercase */
+  margin: 0;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.h2-rail-count {
+  margin-left: auto;
+  font-family: var(--font-sans, system-ui);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.h2-rail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.h2-rail-item {
+  display: block;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit;
+  text-decoration: none;
+}
+
+.h2-rail-item:last-of-type {
+  border-bottom: 0;
+}
+
+.h2-rail-item:hover .h2-rail-title {
+  text-decoration: underline;
+  text-decoration-color: var(--h2-coral);
+  text-underline-offset: 3px;
+}
+
+.h2-rail-item:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+.h2-rail-date {
+  display: block;
+  font-family: var(--font-sans, system-ui);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 6px;
+}
+
+.h2-rail-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.h2-rail-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-sans, system-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.h2-rail-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.h2-rail-more:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+.h2-rail-more-arrow {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--h2-coral);
+}
+
+/* ---- Right column: Story 2 + Colophon wrapper ---- */
+
+.h2-rightcol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9, 36px);
+  min-width: 0;
+}
+
+.h2-story2 {
+  min-width: 0;
+}
+
+/* Story 2 flag */
+.h2-story2-flag {
+  margin-bottom: var(--space-4, 16px);
+}
+
+/* Headline — serif, smaller than lead */
+.h2-story2-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.375rem, 1.8vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-4, 16px) 0;
+}
+
+.h2-story2-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.h2-story2-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--h2-coral);
+  text-underline-offset: 4px;
+}
+
+/* Deck — tighter than lead's */
+.h2-story2-deck {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-4, 16px) 0;
+}
+
+/* Hairline separator below story 2 meta */
+.h2-story2-rule {
+  margin-top: var(--space-6, 24px);
+}
+
+/* ---- Responsive: ≤1024px → 2-col (Lead spans, Story 2 + Rail side by side below) ---- */
+@media (max-width: 1024px) {
+  .h2-topmain {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+    grid-template-rows: auto auto;
+  }
+
+  /* Radar rail: full row at top */
+  .h2-rail-radar {
+    grid-column: 1 / -1;
+    /* Horizontal scrolling list of items on tablet */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Lead: spans left column on second row */
+  .h2-lead {
+    grid-column: 1;
+  }
+
+  /* Right column (Story 2 + Colophon): right column on second row */
+  .h2-rightcol {
+    grid-column: 2;
+  }
+}
+
+/* ---- Responsive: ≤768px → single column ---- */
+@media (max-width: 768px) {
+  .h2-topmain {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .h2-rail-radar {
+    grid-column: auto;
+    /* Restore normal block layout for mobile */
+    display: block;
+    order: 3; /* Lead essay and Story 2 come first on mobile */
+  }
+
+  .h2-lead {
+    grid-column: auto;
+    order: 1;
+  }
+
+  .h2-lead-lede {
+    max-height: 28rem;
+    overflow: hidden;
+  }
+
+  .h2-rightcol {
+    grid-column: auto;
+    order: 2;
+  }
+}
+
+/* ---------- Hidden Patterns module ---------- */
+
+.h2-book {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-12, 3rem);
+  align-items: start;
+}
+
+/* Cover column */
+.h2-book-cover-wrap {
+  max-width: 360px;
+}
+
+.h2-book-cover {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Copy column */
+.h2-book-copy {
+  min-width: 0;
+}
+
+.h2-book-flag {
+  margin-bottom: var(--space-4, 16px);
+}
+
+.h2-book-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-5, 20px) 0;
+}
+
+.h2-book-deck {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-8, 32px) 0;
+}
+
+/* Monocle-style endorsement block */
+.h2-book-pullquote {
+  border-left: 4px solid var(--h2-coral);
+  padding: var(--space-4, 16px) var(--space-6, 24px);
+  margin: 0 0 var(--space-8, 32px) 0;
+}
+
+.h2-book-pullquote p {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.375rem;
+  line-height: 1.4;
+  color: var(--color-text, #1a1a1a);
+  margin: 0 0 var(--space-3, 12px) 0;
+}
+
+.h2-book-pullquote-cite {
+  display: block;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-secondary, #666666);
+}
+
+/* CTA row */
+.h2-book-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5, 20px);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6, 24px);
+}
+
+.h2-btn {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.h2-btn-primary {
+  display: inline-block;
+  background: var(--color-accent, var(--h2-coral));
+  color: var(--color-bg-card, #fff);
+  padding: var(--space-3, 12px) var(--space-6, 24px);
+  border-radius: 3px;
+}
+
+.h2-btn-primary:hover {
+  background: var(--color-accent-hover, #E02545);
+  color: var(--color-bg-card, #fff);
+}
+
+.h2-btn-primary:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+.h2-btn-text {
+  color: var(--h2-coral);
+  background: transparent;
+  padding: var(--space-3, 12px) 0;
+  border-bottom: 1px solid transparent;
+}
+
+.h2-btn-text:hover {
+  border-bottom-color: var(--h2-coral);
+}
+
+.h2-btn-text:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+/* Responsive: single column at ≤768px */
+@media (max-width: 768px) {
+  .h2-book {
+    grid-template-columns: 1fr;
+    gap: var(--space-8, 32px);
+  }
+
+  .h2-book-cover-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .h2-book-cover {
+    max-width: 240px;
+  }
+
+  .h2-book-title {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .h2-book-deck {
+    font-size: 1.125rem;
+  }
+
+  .h2-book-pullquote p {
+    font-size: 1.1875rem;
+  }
+}
+
+/* ---------- Focus states ---------- */
+.h2-lead-title a:focus-visible,
+.h2-stripe-card-title a:focus-visible,
+.h2-story2-title a:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 2px;
+}
+
+.h2-talks-cta:focus-visible {
+  outline: 2px solid var(--color-bg-card, #fff);
+  outline-offset: 3px;
+}
+
+/* ---------- Talks promo ---------- */
+
+/* Full-bleed hero band */
+.h2-talks {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: clamp(420px, 50vh, 640px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--space-20, 5rem) 0;
+}
+
+/* Background layer: image + overlay, clipped to section bounds */
+.h2-talks-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Hero photo: covers the full band */
+.h2-talks-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  z-index: 0;
+}
+
+/* Dark gradient scrim for text legibility */
+.h2-talks-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.70) 100%);
+  z-index: 1;
+}
+
+/* Content layer: sits above image + overlay */
+.h2-talks-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--h2-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6, 24px);
+  text-align: center;
+  color: var(--color-bg-card, #fff);
+  width: 100%;
+}
+
+/* Eyebrow flag — coral on dark background */
+.h2-talks-flag {
+  color: var(--h2-coral);
+  margin-bottom: var(--space-5, 20px);
+}
+
+/* Large serif title */
+.h2-talks-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-bg-card, #fff);
+  margin: 0 0 var(--space-6, 24px) 0;
+}
+
+/* Italic deck: slightly subordinated */
+.h2-talks-deck {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 32em;
+  margin: 0 auto var(--space-10, 40px);
+}
+
+/* Button row: centered flex */
+.h2-talks-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6, 24px);
+  flex-wrap: wrap;
+}
+
+/* Primary CTA: coral fill reads well on dark image — keep as-is from h2-btn-primary */
+
+/* Responsive: ≤768px */
+@media (max-width: 768px) {
+  .h2-talks {
+    min-height: clamp(360px, 70vh, 500px);
+    padding: var(--space-16, 4rem) 0;
+  }
+
+  .h2-talks-actions {
+    flex-direction: column;
+    gap: var(--space-4, 16px);
+  }
+}
+
+/* ---------- Colophon ---------- */
+.h2-colophon {
+  padding: 24px 22px 22px;
+  border: 1px solid rgba(26, 26, 26, 0.78);
+}
+
+.h2-colophon-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.h2-colophon-name {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.05;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.h2-colophon-role {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-text, #1A1A1A);
+  margin: 6px 0 0;
+  text-wrap: pretty;
+}
+
+.h2-colophon-role em {
+  font-style: normal;
+}
+
+/* Facts: simple 2-col grid with hairline rows */
+.h2-colophon-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  border-top: 1px solid rgba(26, 26, 26, 0.18);
+}
+
+.h2-colophon-facts dt,
+.h2-colophon-facts dd {
+  margin: 0;
+  padding: 9px 0 8px;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.18);
+  font-family: var(--font-sans, system-ui);
+  font-size: 0.71875rem;  /* ~11.5px */
+  line-height: 1.25;
+}
+
+.h2-colophon-facts dt {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.62);
+}
+
+.h2-colophon-facts dd {
+  color: var(--color-text, #1A1A1A);
+  font-weight: 400;
+}
+
+.h2-colophon-facts dd em {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.84375rem;  /* ~13.5px */
+  letter-spacing: 0;
+}
+
+.h2-colophon-sep {
+  color: rgba(26, 26, 26, 0.18);
+  margin: 0 6px;
+}
+
+.h2-colophon-nowrap {
+  white-space: nowrap;
+}
+
+/* Social strip — one bounded box, 6 cells */
+.h2-colophon-socials {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid rgba(26, 26, 26, 0.78);
+}
+
+.h2-colophon-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  color: var(--color-text, #1A1A1A);
+  text-decoration: none;
+  border-right: 1px solid rgba(26, 26, 26, 0.78);
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.h2-colophon-socials a:last-child {
+  border-right: 0;
+}
+
+.h2-colophon-socials a:hover {
+  background: var(--color-text, #1A1A1A);
+  color: var(--h2-page-bg, #F8F8F8);
+}
+
+.h2-colophon-socials a:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: -2px;
+}
+
+.h2-colophon-socials svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* Subscribe */
+.h2-colophon-subscribe-wrap {
+  display: grid;
+  row-gap: 10px;
+}
+
+.h2-colophon-subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  background: var(--h2-coral);
+  color: var(--color-bg-card, #fff);
+  text-decoration: none;
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  transition: background 120ms ease;
+}
+
+.h2-colophon-subscribe:hover {
+  background: var(--color-accent-hover, #E02545);
+}
+
+.h2-colophon-subscribe:focus-visible {
+  outline: 2px solid var(--h2-coral);
+  outline-offset: 3px;
+}
+
+.h2-colophon-subscribe-arrow {
+  transition: transform 200ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.h2-colophon-subscribe:hover .h2-colophon-subscribe-arrow {
+  transform: translateX(3px);
+}
+
+.h2-colophon-sub-meta {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-sans, system-ui);
+  font-size: 0.65625rem;  /* ~10.5px */
+  font-weight: 400;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.62);
+}
+
+.h2-colophon-sub-meta b {
+  color: var(--color-text, #1A1A1A);
+  font-weight: 400;
+}

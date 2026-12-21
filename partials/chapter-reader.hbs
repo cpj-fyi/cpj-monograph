@@ -1,0 +1,150 @@
+{{!-- Mobile chapter nav - horizontal scrollable buttons --}}
+{{> "mobile-chapter-nav"}}
+
+<article class="page chapter-page {{post_class}}"{{#if access}} data-pattern-pulse-url="{{@custom.patternpulse_url}}"{{#if @member}} data-pattern-pulse-can-contribute="true"{{/if}}{{/if}}>
+    <div class="container">
+        <div class="chapter-layout">
+            {{!-- Chapter sidebar --}}
+            <aside class="chapter-sidebar">
+                <div class="chapter-sidebar-header">
+                    <a class="chapter-section-label" href="{{@site.url}}/tag/start-end/">{{@custom.book_title}}</a>
+                    {{!-- Find section tag by iterating through all tags --}}
+                    {{#foreach tags}}
+                        {{#match slug "start-end"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/start-end/">Start & End</a></h2>{{/match}}
+                        {{#match slug "foundations"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/foundations/">Foundations</a></h2>{{/match}}
+                        {{#match slug "structuring"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/structuring/">Structuring</a></h2>{{/match}}
+                        {{#match slug "direction"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/direction/">Direction</a></h2>{{/match}}
+                        {{#match slug "learning"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/learning/">Learning</a></h2>{{/match}}
+                        {{#match slug "practice"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/practice/">Practice</a></h2>{{/match}}
+                        {{#match slug "space"}}<h2 class="chapter-section-name"><a href="{{@site.url}}/tag/space/">Space</a></h2>{{/match}}
+                    {{/foreach}}
+                </div>
+
+                {{!-- List chapters in this section - check each section tag --}}
+                <nav class="chapter-list-nav">
+                    {{#foreach tags}}
+                        {{#match slug "start-end"}}
+                            {{#get "pages" filter="tag:start-end" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "foundations"}}
+                            {{#get "pages" filter="tag:foundations" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "structuring"}}
+                            {{#get "pages" filter="tag:structuring" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "direction"}}
+                            {{#get "pages" filter="tag:direction" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "learning"}}
+                            {{#get "pages" filter="tag:learning" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "practice"}}
+                            {{#get "pages" filter="tag:practice" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                        {{#match slug "space"}}
+                            {{#get "pages" filter="tag:space" limit="50" order="published_at asc" as |chapters|}}
+                                <ul class="chapter-list">
+                                    {{#foreach chapters}}
+                                        <li class="chapter-list-item">
+                                            <a href="{{url}}" class="chapter-list-link ">{{title}}</a>
+                                        </li>
+                                    {{/foreach}}
+                                </ul>
+                            {{/get}}
+                        {{/match}}
+                    {{/foreach}}
+                </nav>
+            </aside>
+
+            {{!-- Chapter content --}}
+            <div class="chapter-content">
+                <header class="post-header">
+                    <h1 class="post-title" data-pagefind-body data-pagefind-meta="title">{{title}}</h1>
+                    {{#if custom_excerpt}}
+                        <p class="post-excerpt">{{custom_excerpt}}</p>
+                    {{/if}}
+                </header>
+
+                {{#if feature_image}}
+                    <figure class="post-feature-image">
+                        <img src="{{feature_image}}" alt="{{title}}">
+                        {{#if feature_image_caption}}
+                            <figcaption>{{feature_image_caption}}</figcaption>
+                        {{/if}}
+                    </figure>
+                {{/if}}
+
+                <div class="post-body">
+                    <div class="content-wrapper">
+                        <div class="content" data-pagefind-body>
+                            {{content}}
+                        </div>
+
+                        {{> "chapter-pagination"}}
+
+                        {{#unless @member}}
+                            <aside class="membership-cta mono-unlock" aria-label="Unlock the online edition">
+                                <p class="mono-label">Online edition · for owners</p>
+                                <h2 class="mono-unlock-title">Own the book? The rest is yours.</h2>
+                                <p>Send a receipt for {{@custom.book_title}}, from any shop, and Clay will unlock your account. Then sign in with the magic link and every chapter opens.</p>
+                                <div class="membership-cta-buttons">
+                                    <a href="{{@site.url}}/contact/?topic=receipt" class="btn btn-primary">Send a receipt</a>
+                                    <a href="#/portal/signin" class="btn btn-secondary">Sign in</a>
+                                    <a href="{{@site.url}}/buy/" class="mono-unlock-buy">Buy the book</a>
+                                </div>
+                            </aside>
+                        {{/unless}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>

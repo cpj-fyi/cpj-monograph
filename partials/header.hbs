@@ -1,0 +1,108 @@
+<header class="site-header">
+    <div class="header-main">
+        <div class="container">
+            <div class="header-inner">
+                {{!-- Mobile: Wordmark on left --}}
+                <a href="{{@site.url}}" class="mobile-logo" aria-label="Home"><span class="site-wordmark">Clay Parker Jones</span></a>
+
+                {{!-- Desktop nav --}}
+                <nav class="site-nav" id="site-nav">
+                    <a href="{{@site.url}}" class="nav-home" aria-label="Home"><span class="site-wordmark">Clay Parker Jones</span></a>
+                    <ul class="nav-list">
+                        <li><a href="{{@site.url}}/essays/" class="nav-essays">Essays</a></li>
+                        <li><a href="{{@site.url}}/tag/start-end/" class="nav-book">Books</a></li>
+                        <li><a href="{{@site.url}}/work/" class="nav-work">Work</a></li>
+                        <li><a href="{{@site.url}}/about/" class="nav-about">About</a></li>
+                    </ul>
+
+                    {{!-- Mobile menu content --}}
+                    <div class="mobile-menu-content">
+                        {{!-- Wordmark at top of mobile menu --}}
+                        <a href="{{@site.url}}" class="mobile-menu-logo" aria-label="Home"><span class="site-wordmark">Clay Parker Jones</span></a>
+
+                        <div class="mobile-menu-nav">
+                            <a href="{{@site.url}}/essays/" class="mobile-nav-item">
+                                <span class="mobile-nav-title">Essays</span>
+                                <span class="mobile-nav-desc">Five to ten a year, on how organizations work.</span>
+                            </a>
+                            <a href="{{@site.url}}/tag/start-end/" class="mobile-nav-item">
+                                <span class="mobile-nav-title">Books</span>
+                                <span class="mobile-nav-desc">Hidden Patterns, and Organizing, Slow and Fast.</span>
+                            </a>
+                            <a href="{{@site.url}}/work/" class="mobile-nav-item">
+                                <span class="mobile-nav-title">Work</span>
+                                <span class="mobile-nav-desc">Rooms, talks, and things Clay has made.</span>
+                            </a>
+                            <a href="{{@site.url}}/about/" class="mobile-nav-item">
+                                <span class="mobile-nav-title">About</span>
+                                <span class="mobile-nav-desc">Bio, portraits, and how to get in touch.</span>
+                            </a>
+                        </div>
+
+                        <div class="mobile-menu-footer">
+                            <div class="mobile-datetime">
+                                <span class="mobile-date"></span>
+                                <span class="mobile-time"></span>
+                            </div>
+                            <div class="mobile-moonphase">
+                                <div class="moonphase">
+                                    <div class="moonphase-disc moonphase-disc-mobile">
+                                        <img src="{{asset 'images/moonphase-disc.svg'}}" alt="">
+                                    </div>
+                                    <img class="moonphase-mask" src="{{asset 'images/moonphase-mask.svg'}}" alt="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mobile-menu-actions">
+                            {{#if @member}}
+                                <a href="#/portal/account" class="mobile-menu-link">Account</a>
+                            {{else}}
+                                <a href="#/portal/signin" class="mobile-menu-link">Sign in</a>
+                                <a href="#/portal/signup" class="mobile-menu-link mobile-menu-link-primary">Subscribe</a>
+                            {{/if}}
+                        </div>
+                    </div>
+                </nav>
+
+                {{!-- Desktop actions --}}
+                <div class="header-actions">
+                    <button type="button" class="header-search-trigger" id="search-trigger" aria-label="Search">
+                        <svg class="header-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span class="header-search-shortcut" aria-hidden="true">⌘K</span>
+                    </button>
+                    <div class="header-datetime" id="header-datetime">
+                        <span class="header-date"></span>
+                        <span class="header-time"></span>
+                    </div>
+                    <div class="header-moonphase" id="header-moonphase" title="Current moon phase">
+                        <div class="moonphase">
+                            <div class="moonphase-disc" id="moonphase-disc">
+                                <img src="{{asset 'images/moonphase-disc.svg'}}" alt="">
+                            </div>
+                            <img class="moonphase-mask" src="{{asset 'images/moonphase-mask.svg'}}" alt="">
+                        </div>
+                    </div>
+
+                    {{#if @member}}
+                        <a href="#/portal/account" class="header-link">Account</a>
+                    {{else}}
+                        <a href="#/portal/signin" class="header-link">Sign in</a>
+                        <a href="#/portal/signup" class="header-link header-link-primary">Subscribe</a>
+                    {{/if}}
+
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                        <span class="icon-menu">{{> "icons/menu"}}</span>
+                        <span class="icon-close">{{> "icons/close"}}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{!-- Book sub-navigation - only shows in book area --}}
+    {{> "book-subnav"}}
+</header>
