@@ -716,3 +716,125 @@ blockquote.kg-blockquote-alt {
 @media (max-width: 768px) {
     .mono-book-section { padding-top: 42px; }
 }
+
+/* ==========================================================================
+   Buy page (custom-buy.hbs)
+   ========================================================================== */
+
+.mono-btn-ghost { background: transparent; border-color: rgba(255, 255, 255, .6); color: var(--paper); }
+.mono-btn-ghost:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.mono-buy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
+
+.mono-buy-hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; }
+.mono-buy-hero .mono-lede { font-size: 19px; max-width: 560px; }
+.mono-buy-cover { display: block; width: 100%; height: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+
+.mono-buy-intro { margin: 20px 0 0; max-width: 680px; font: 400 19px/1.6 var(--font-text); }
+
+.mono-buy-families {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 48px;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--rule);
+}
+.mono-buy-family {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 24px 28px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+.mono-buy-family:hover { background: var(--ground); }
+.mono-buy-family .mono-label { color: var(--muted); }
+.mono-buy-family-desc { font: 400 15px/1.5 var(--font-ui); color: #333333; }
+.mono-mark-l { width: 28px; height: 28px; margin-bottom: 6px; color: var(--ink); }
+.mono-mark-l[data-section="direction"] { width: 34px; }
+
+.mono-buy-pull {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: 900px;
+    font: 400 clamp(26px, 3vw, 36px)/1.3 var(--font-display);
+    color: var(--paper);
+}
+
+.mono-buy-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+.mono-buy-index-group .mono-label { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.mono-buy-index ol { list-style: none; margin: 0; padding: 0; }
+.mono-buy-index li {
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font: 400 16px/1.35 var(--font-text);
+}
+.mono-buy-num { flex: 0 0 22px; font: 500 12px/1.9 var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.mono-buy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 36px; }
+.mono-buy-cell { padding: 22px 0 28px; border-top: 1px solid var(--ink); }
+.mono-buy-cell h3 { margin: 10px 0 10px; }
+.mono-buy-cell p:last-child { margin: 0; max-width: 520px; font: 400 15px/1.55 var(--font-ui); color: #333333; }
+
+.mono-buy-praise { columns: 2; column-gap: 32px; }
+.mono-buy-quote {
+    break-inside: avoid;
+    margin: 0 0 32px;
+    padding: 20px 0 0;
+    border: 0;
+    border-top: 1px solid var(--ink);
+}
+.mono-buy-quote p { margin: 0; font: 400 19px/1.5 var(--font-text); }
+.mono-buy-quote footer { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
+.mono-buy-quote cite { font: 600 14px/1.4 var(--font-ui); font-style: normal; color: var(--ink); }
+
+.mono-buy-order { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px; align-items: start; }
+.mono-buy-order-cover { width: 100%; height: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.mono-buy-shops {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 28px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+}
+.mono-buy-shops a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 16px 0 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .3);
+    font: 600 16px/1.2 var(--font-ui);
+    color: var(--ink);
+    text-decoration: none;
+}
+.mono-buy-shops li:nth-child(3n + 2) a, .mono-buy-shops li:nth-child(3n) a { padding-left: 16px; border-left: 1px solid rgba(0, 0, 0, .3); }
+.mono-buy-shops a:hover { background: rgba(0, 0, 0, .06); }
+.mono-buy-owner { margin: 24px 0 0; font: 400 15px/1.5 var(--font-ui); }
+.mono-buy-owner a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+@media (max-width: 1024px) {
+    .mono-buy-families, .mono-buy-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mono-buy-hero-body { grid-template-columns: minmax(0, 1fr) 220px; gap: 36px; }
+}
+@media (max-width: 640px) {
+    .mono-buy-hero-body { grid-template-columns: 1fr; }
+    .mono-buy-cover { width: 180px; order: -1; }
+    .mono-buy-families, .mono-buy-index, .mono-buy-grid { grid-template-columns: 1fr; }
+    .mono-buy-praise { columns: 1; }
+    .mono-buy-order { grid-template-columns: 1fr; }
+    .mono-buy-order-cover { width: 110px; }
+    .mono-buy-shops { grid-template-columns: 1fr 1fr; }
+    .mono-buy-shops li a { padding-left: 0 !important; border-left: 0 !important; }
+    .mono-buy-shops li:nth-child(2n) a { padding-left: 16px !important; border-left: 1px solid rgba(0, 0, 0, .3) !important; }
+}
+@media (max-width: 768px) {
+    .mono-buy { padding-top: 42px; }
+}

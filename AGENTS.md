@@ -4,6 +4,7 @@ This is **Monograph**, the Ghost 6 theme for cpj.fyi (successor to cpj-theme), b
 
 ## Where changes belong
 
+- `custom-buy.hbs` is the Hidden Patterns buy page, styled by the "Buy page" block at the end of monograph.css; retailer clicks are counted by `main.js` via `.mono-buy-shops a`.
 - `assets/css/monograph.css` is the design system: six colours (ink #111, paper #FFF, ground #F2F2F2, muted #555, rule #C8C8C8, yellow #FFD400), self-hosted Source Serif 4 and Public Sans (variable; optical size follows font size), pace bands (`.mono-band-ink/-yellow/-ground/-paper`) and components. It loads last and remaps the inherited tokens. Yellow is a surface with ink text, once per screen (plus the book bar); never yellow text on light. Marks are filled, ink on light.
 - `home.hbs` is the homepage (routes.yaml `/: home`); `index.hbs` is the generic list. `custom-about.hbs` and `custom-work.hbs` are selectable page templates. The footer (`partials/footer.hbs`) holds the four clocks (`assets/js/monograph.js`) and the pedaling cyclist (`partials/cyclist-ride.hbs`, `assets/js/cyclist.js`).
 - `default.hbs` includes shared styles and scripts. Keep their order intentional: base styles, scoped feature styles, then Ghost head/foot hooks.

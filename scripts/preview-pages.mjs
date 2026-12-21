@@ -95,6 +95,7 @@ export function renderPage(url, origin) {
         case '/essays/': return page('tag-essays.hbs', { bodyClass: 'tag-template tag-essays', metaTitle: 'Essays', tag: {} }, data);
         case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Head of Org Design at OpenAI. Twenty years as a founder, consultant and practitioner.', html: '<p>[Two or three sentences on the work at OpenAI, in Clay’s words.]</p>', tags: [] }, data);
         case '/tag/foundations/': return page('tag-foundations.hbs', { bodyClass: 'tag-template tag-foundations', metaTitle: 'Foundations', tag: { slug: 'foundations', name: 'Foundations', description: 'The patterns every organization rests on, whether it names them or not.' } }, data);
+        case '/buy/': return page('custom-buy.hbs', { bodyClass: 'page-template page-template-custom-buy', metaTitle: 'Buy' }, data);
         case '/members-post/': return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: 'Essay', ...essays[0], visibility: 'members', html: sampleHtml.slice(0, 600) }, data);
         default: {
             const essay = essays.find(p => p.url === url.pathname) || essays[0];
@@ -103,7 +104,7 @@ export function renderPage(url, origin) {
     }
 }
 
-const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/'];
+const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/'];
 export function createPagesServer() {
     return http.createServer((req, res) => {
         const origin = 'http://' + req.headers.host;

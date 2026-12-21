@@ -967,7 +967,7 @@
         }
 
         var links = [];
-        var orderButtons = document.querySelectorAll('#bp-order .bp-order-buttons a[target="_blank"]');
+        var orderButtons = document.querySelectorAll('.mono-buy-shops a[target="_blank"]');
         var bookButtons = document.querySelectorAll('.book-buttons a[target="_blank"]');
         for (var i = 0; i < orderButtons.length; i++) links.push(orderButtons[i]);
         for (var j = 0; j < bookButtons.length; j++) links.push(bookButtons[j]);
