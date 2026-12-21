@@ -77,11 +77,12 @@ for (const channel of ['og', 'twitter']) {
 }
 
 for (const post of [{feature_image: 'https://images.test/feature.jpg'}, {feature_image: 'https://images.test/feature.jpg', og_image: 'https://images.test/override.jpg', twitter_image: 'https://images.test/x.jpg'}]) {
-    test('feature image posts keep Ghost social metadata and editor overrides', () => {
+    test('a feature image is not a share image: the card or the editor override wins', () => {
         const result = render({post});
-        assert.deepEqual(result.calls, ['']);
-        assert.deepEqual(result.values('og:image'), [post.og_image || post.feature_image]);
-        assert.deepEqual(result.values('twitter:image'), [post.twitter_image || post.feature_image]);
+        assert.deepEqual(result.calls, ['social_data']);
+        assert.deepEqual(result.values('og:image'), [post.og_image || art + '/autonomy.png']);
+        assert.deepEqual(result.values('twitter:image'), [post.twitter_image || art + '/autonomy.png']);
+        assert.ok(!result.html.includes('feature.jpg'));
     });
 }
 

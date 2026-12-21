@@ -19,17 +19,17 @@
     {{!-- One owner for social metadata: multiple og:image tags can become a
          collage in Messages. Replace only Ghost's social tags when supplying
          generated artwork; retain canonical, JSON-LD, feeds and integrations. --}}
+    {{!-- The share card comes from the art worker for every post and page,
+         feature image or not: a feature image is an in-page picture (a portrait,
+         a photo) and rarely crops well to 1200x630. Per-post Facebook/X card
+         images set in Ghost still win. --}}
     {{#is "post,page"}}
         {{#post}}
-            {{#if feature_image}}
-                {{ghost_head}}
+            {{#if @custom.art_url}}
+                {{> "post-social-meta"}}
+                {{ghost_head exclude="social_data"}}
             {{else}}
-                {{#if @custom.art_url}}
-                    {{> "post-social-meta"}}
-                    {{ghost_head exclude="social_data"}}
-                {{else}}
-                    {{ghost_head}}
-                {{/if}}
+                {{ghost_head}}
             {{/if}}
         {{/post}}
     {{else}}

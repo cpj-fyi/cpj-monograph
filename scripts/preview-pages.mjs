@@ -48,7 +48,7 @@ hbs.registerHelper('reading_time', function () { return this.reading_time + ' mi
 hbs.registerHelper('content', function () { return new hbs.SafeString(this.html || ''); });
 hbs.registerHelper('post', function (o) { return o.fn(this); });
 hbs.registerHelper('pagination', () => '');
-hbs.registerHelper('plural', (n, o) => String(n));
+hbs.registerHelper('plural', (n, o) => (n === 1 ? o.hash.singular : o.hash.plural || '').replace('%', n));
 hbs.registerHelper('match', function (a, b, o) { return a === b ? o.fn(this) : o.inverse(this); });
 hbs.registerHelper('is', function (...args) { const o = args.pop(); return o.inverse(this); });
 hbs.registerHelper('has', function (o) {
@@ -96,6 +96,7 @@ export function renderPage(url, origin) {
         case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Head of Org Design at OpenAI. Twenty years as a founder, consultant and practitioner.', html: '<p>[Two or three sentences on the work at OpenAI, in Clay’s words.]</p>', tags: [] }, data);
         case '/tag/foundations/': return page('tag-foundations.hbs', { bodyClass: 'tag-template tag-foundations', metaTitle: 'Foundations', tag: { slug: 'foundations', name: 'Foundations', description: 'The patterns every organization rests on, whether it names them or not.' } }, data);
         case '/buy/': return page('custom-buy.hbs', { bodyClass: 'page-template page-template-custom-buy', metaTitle: 'Buy' }, data);
+        case '/tag/radar/': return page('tag-radar.hbs', { bodyClass: 'tag-template tag-radar', metaTitle: 'Radar', tag: { slug: 'radar', name: 'Radar' }, posts: essays, pagination: { total: essays.length } }, data);
         case '/members-post/': return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: 'Essay', ...essays[0], visibility: 'members', html: sampleHtml.slice(0, 600) }, data);
         default: {
             const essay = essays.find(p => p.url === url.pathname) || essays[0];
@@ -104,7 +105,7 @@ export function renderPage(url, origin) {
     }
 }
 
-const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/'];
+const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/', '/tag/radar/'];
 export function createPagesServer() {
     return http.createServer((req, res) => {
         const origin = 'http://' + req.headers.host;

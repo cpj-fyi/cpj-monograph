@@ -442,7 +442,7 @@ body.tag-start-end .nav-book,
 body.page-template .nav-book,
 body.tag-essays .nav-essays,
 body.tag-five-things .nav-five-things,
-body.tag-radar .nav-radar {
+body.radar-dark-retired .nav-radar {
     color: var(--color-text);
     border-bottom-color: var(--color-text);
 }
@@ -2086,135 +2086,135 @@ body.page-template-custom-buy .site-main {
     margin-bottom: var(--space-4);
 }
 
-/* Radar page dark mode (body class applied) */
-body.tag-radar {
+/* Radar dark mode, retired with the series: these selectors no longer match. */
+body.radar-dark-retired {
     background: #222222;
     color: #ffffff;
 }
 
-body.tag-radar .site-header {
+body.radar-dark-retired .site-header {
     background: #222222;
 }
 
-body.tag-radar .header-main {
+body.radar-dark-retired .header-main {
     border-bottom-color: rgba(255, 255, 255, 0.5);
 }
 
-body.tag-radar .nav-list a {
+body.radar-dark-retired .nav-list a {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .nav-list a:hover {
+body.radar-dark-retired .nav-list a:hover {
     color: #ffffff;
     border-bottom-color: #ffffff;
 }
 
-body.tag-radar .nav-radar {
+body.radar-dark-retired .nav-radar {
     color: #ffffff;
     border-bottom-color: var(--radar-accent);
 }
 
-body.tag-radar .header-link {
+body.radar-dark-retired .header-link {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .header-link:hover {
+body.radar-dark-retired .header-link:hover {
     color: #ffffff;
 }
 
-body.tag-radar .header-link-primary {
+body.radar-dark-retired .header-link-primary {
     color: var(--radar-accent);
 }
 
-body.tag-radar .site-wordmark {
+body.radar-dark-retired .site-wordmark {
     color: #ffffff;
 }
 
-body.tag-radar .menu-toggle {
+body.radar-dark-retired .menu-toggle {
     color: #ffffff;
 }
 
-body.tag-radar .site-nav {
+body.radar-dark-retired .site-nav {
     background: #222222;
 }
 
-body.tag-radar .mobile-nav-item {
+body.radar-dark-retired .mobile-nav-item {
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .mobile-nav-title {
+body.radar-dark-retired .mobile-nav-title {
     color: #ffffff;
 }
 
-body.tag-radar .mobile-nav-desc {
+body.radar-dark-retired .mobile-nav-desc {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .mobile-menu-footer {
+body.radar-dark-retired .mobile-menu-footer {
     background: #222222;
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .mobile-datetime {
+body.radar-dark-retired .mobile-datetime {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .mobile-menu-actions {
+body.radar-dark-retired .mobile-menu-actions {
     background: #222222;
 }
 
-body.tag-radar .mobile-menu-link {
+body.radar-dark-retired .mobile-menu-link {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .mobile-menu-link-primary {
+body.radar-dark-retired .mobile-menu-link-primary {
     color: var(--radar-accent);
 }
 
-body.tag-radar .header-datetime {
+body.radar-dark-retired .header-datetime {
     color: rgba(255, 255, 255, 0.7);
 }
 
 
 /* Radar dark mode - blockquotes and pull quotes */
-body.tag-radar blockquote,
-body.tag-radar .kg-blockquote-alt {
+body.radar-dark-retired blockquote,
+body.radar-dark-retired .kg-blockquote-alt {
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.9);
 }
 
-body.tag-radar .kg-callout-card {
+body.radar-dark-retired .kg-callout-card {
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.9);
 }
 
-body.tag-radar .kg-callout-emoji {
+body.radar-dark-retired .kg-callout-emoji {
     background: transparent;
 }
 
-body.tag-radar .kg-callout-card code {
+body.radar-dark-retired .kg-callout-card code {
     background: rgba(255, 255, 255, 0.15);
     color: rgba(255, 255, 255, 0.9);
 }
 
-body.tag-radar .kg-file-card-container {
+body.radar-dark-retired .kg-file-card-container {
     background: rgba(255, 255, 255, 0.08);
     color: #222222;
 }
 
-body.tag-radar .kg-file-card-container:hover {
+body.radar-dark-retired .kg-file-card-container:hover {
     color: #222222;
 }
 
-body.tag-radar .kg-file-card-title,
-body.tag-radar .kg-file-card-filename,
-body.tag-radar .kg-file-card-filesize {
+body.radar-dark-retired .kg-file-card-title,
+body.radar-dark-retired .kg-file-card-filename,
+body.radar-dark-retired .kg-file-card-filesize {
     color: #222222;
 }
 
-body.tag-radar .kg-file-card-container:hover .kg-file-card-title,
-body.tag-radar .kg-file-card-container:hover .kg-file-card-filename,
-body.tag-radar .kg-file-card-container:hover .kg-file-card-filesize {
+body.radar-dark-retired .kg-file-card-container:hover .kg-file-card-title,
+body.radar-dark-retired .kg-file-card-container:hover .kg-file-card-filename,
+body.radar-dark-retired .kg-file-card-container:hover .kg-file-card-filesize {
     color: #222222;
 }
 
@@ -2313,50 +2313,50 @@ body.tag-radar .kg-file-card-container:hover .kg-file-card-filesize {
 }
 
 /* Radar archive header styling */
-body.tag-radar .archive-header {
+body.radar-dark-retired .archive-header {
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .archive-title {
+body.radar-dark-retired .archive-title {
     color: #ffffff;
 }
 
-body.tag-radar .archive-description {
+body.radar-dark-retired .archive-description {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .archive-count {
+body.radar-dark-retired .archive-count {
     color: rgba(255, 255, 255, 0.5);
 }
 
 /* Radar post card dark mode */
-body.tag-radar .post-card-text-only {
+body.radar-dark-retired .post-card-text-only {
     border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
-body.tag-radar .post-card-title a {
+body.radar-dark-retired .post-card-title a {
     color: #ffffff;
 }
 
-body.tag-radar .post-card-title a:hover {
+body.radar-dark-retired .post-card-title a:hover {
     color: var(--radar-accent);
 }
 
-body.tag-radar .post-card-excerpt {
+body.radar-dark-retired .post-card-excerpt {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .ds-meta-item {
+body.radar-dark-retired .ds-meta-item {
     border-color: rgba(255, 255, 255, 0.3);
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .ds-meta-item:hover {
+body.radar-dark-retired .ds-meta-item:hover {
     background: #ffffff;
     color: #222222;
 }
 
-body.tag-radar .post-comments {
+body.radar-dark-retired .post-comments {
     background: #1a1a1a;
     border-top-color: rgba(255, 255, 255, 0.3);
 }
@@ -2381,108 +2381,108 @@ body.tag-radar .post-comments {
     }
 }
 
-body.tag-radar .archive-description {
+body.radar-dark-retired .archive-description {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .post-card-radar {
+body.radar-dark-retired .post-card-radar {
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .post-card-title a {
+body.radar-dark-retired .post-card-title a {
     color: #ffffff;
 }
 
-body.tag-radar .post-card-title a:hover {
+body.radar-dark-retired .post-card-title a:hover {
     color: var(--radar-accent);
 }
 
-body.tag-radar .post-card-excerpt {
+body.radar-dark-retired .post-card-excerpt {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .radar-date {
+body.radar-dark-retired .radar-date {
     color: var(--radar-accent);
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .post-tag {
+body.radar-dark-retired .post-tag {
     color: var(--radar-accent);
 }
 
-body.tag-radar .content a {
+body.radar-dark-retired .content a {
     color: var(--radar-accent);
 }
 
-body.tag-radar .content a:hover {
+body.radar-dark-retired .content a:hover {
     color: #ffffff;
 }
 
-body.tag-radar .content hr {
+body.radar-dark-retired .content hr {
     border-top-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Sidebar in dark mode */
-body.tag-radar .sidebar-widget {
+body.radar-dark-retired .sidebar-widget {
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .sidebar-widget-title {
+body.radar-dark-retired .sidebar-widget-title {
     color: rgba(255, 255, 255, 0.7);
     border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-body.tag-radar .newsletter-text {
+body.radar-dark-retired .newsletter-text {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .newsletter-input {
+body.radar-dark-retired .newsletter-input {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.2);
     color: #ffffff;
 }
 
-body.tag-radar .newsletter-input::placeholder {
+body.radar-dark-retired .newsletter-input::placeholder {
     color: rgba(255, 255, 255, 0.5);
 }
 
-body.tag-radar .sidebar-recent-list li {
+body.radar-dark-retired .sidebar-recent-list li {
     border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
-body.tag-radar .sidebar-recent-list a {
+body.radar-dark-retired .sidebar-recent-list a {
     color: #ffffff;
 }
 
-body.tag-radar .sidebar-recent-list a:hover {
+body.radar-dark-retired .sidebar-recent-list a:hover {
     color: var(--radar-accent);
 }
 
-body.tag-radar .sidebar-recent-date {
+body.radar-dark-retired .sidebar-recent-date {
     color: rgba(255, 255, 255, 0.5);
 }
 
-body.tag-radar .post-card-title a {
+body.radar-dark-retired .post-card-title a {
     color: #ffffff;
 }
 
-body.tag-radar .post-card-excerpt {
+body.radar-dark-retired .post-card-excerpt {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .site-footer {
+body.radar-dark-retired .site-footer {
     background: #1a1a1a;
     color: rgba(255, 255, 255, 0.8);
 }
 
-body.tag-radar .footer-nav a,
-body.tag-radar .footer-bottom a {
+body.radar-dark-retired .footer-nav a,
+body.radar-dark-retired .footer-bottom a {
     color: rgba(255, 255, 255, 0.7);
 }
 
-body.tag-radar .footer-nav a:hover,
-body.tag-radar .footer-bottom a:hover {
+body.radar-dark-retired .footer-nav a:hover,
+body.radar-dark-retired .footer-bottom a:hover {
     color: #ffffff;
 }
 
@@ -3759,33 +3759,33 @@ body.tag-five-things:not(.post-template) .footer-bottom a:hover {
     object-fit: cover;
 }
 
-body.tag-radar .content .kg-bookmark-container {
+body.radar-dark-retired .content .kg-bookmark-container {
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.3);
     color: #ffffff;
 }
 
-body.tag-radar .content .kg-bookmark-container:hover {
+body.radar-dark-retired .content .kg-bookmark-container:hover {
     border-color: var(--radar-accent);
 }
 
-body.tag-radar .content .kg-bookmark-title {
+body.radar-dark-retired .content .kg-bookmark-title {
     color: #ffffff;
 }
 
-body.tag-radar .content .kg-bookmark-container:hover .kg-bookmark-title {
+body.radar-dark-retired .content .kg-bookmark-container:hover .kg-bookmark-title {
     color: var(--radar-accent);
 }
 
-body.tag-radar .content .kg-bookmark-description {
+body.radar-dark-retired .content .kg-bookmark-description {
     color: rgba(255, 255, 255, 0.72);
 }
 
-body.tag-radar .content .kg-bookmark-metadata {
+body.radar-dark-retired .content .kg-bookmark-metadata {
     color: rgba(255, 255, 255, 0.58);
 }
 
-body.tag-radar .content .kg-bookmark-thumbnail {
+body.radar-dark-retired .content .kg-bookmark-thumbnail {
     border-left-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -3808,7 +3808,7 @@ body.tag-radar .content .kg-bookmark-thumbnail {
         border-left: 0;
     }
 
-    body.tag-radar .content .kg-bookmark-thumbnail {
+    body.radar-dark-retired .content .kg-bookmark-thumbnail {
         border-top-color: rgba(255, 255, 255, 0.3);
         border-left: 0;
     }
@@ -4381,7 +4381,7 @@ body.tag-radar .content .kg-bookmark-thumbnail {
         line-height: 1.6;
     }
 
-    body.tag-radar .sidenote {
+    body.radar-dark-retired .sidenote {
         color: #ffffff;
     }
 }
@@ -4505,7 +4505,7 @@ body.tag-radar .content .kg-bookmark-thumbnail {
    consistently across all card variants (essays, radar, etc.). */
 .post-card-overlay .ds-meta-item,
 .tag-radar .post-card-overlay .ds-meta-item,
-body.tag-radar .post-card-overlay .ds-meta-item,
+body.radar-dark-retired .post-card-overlay .ds-meta-item,
 .home-radar-section .post-card-overlay .ds-meta-item,
 .radar-dark .post-card-overlay .ds-meta-item,
 .post-card-radar .post-card-overlay .ds-meta-item {
@@ -4515,7 +4515,7 @@ body.tag-radar .post-card-overlay .ds-meta-item,
 }
 .post-card-overlay .ds-meta-item:hover,
 .tag-radar .post-card-overlay .ds-meta-item:hover,
-body.tag-radar .post-card-overlay .ds-meta-item:hover,
+body.radar-dark-retired .post-card-overlay .ds-meta-item:hover,
 .home-radar-section .post-card-overlay .ds-meta-item:hover,
 .radar-dark .post-card-overlay .ds-meta-item:hover,
 .post-card-radar .post-card-overlay .ds-meta-item:hover {

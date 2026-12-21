@@ -3,8 +3,7 @@
 {{!--
     Custom template for the Talks page (page slug: talks).
     Renders the page body content first, then a feed of all posts
-    tagged "speaking" using the same post-card-essay layout as the
-    Essays archive.
+    tagged "speaking" as a dated list (no card art).
     Select via Ghost page settings → Template → Talks.
 --}}
 
@@ -57,9 +56,9 @@
     <div class="container talks-feed-container">
         {{#get "posts" filter="tag:speaking" limit="100" include="tags,authors" order="published_at desc"}}
             {{#if posts}}
-                <div class="essays-grid">
+                <div class="mono-list">
                     {{#foreach posts}}
-                        {{> "post-card-essay"}}
+                        {{> "mono-row-item"}}
                     {{/foreach}}
                 </div>
             {{else}}

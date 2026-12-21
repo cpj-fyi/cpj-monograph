@@ -1,43 +1,4 @@
 {{!< default}}
 
-{{!--
-    Five Things archive template
-    A collection for "Five Things" posts
-    Uses {{#get}} to fetch all posts with five-things tag
---}}
-
-<header class="archive-header">
-    <div class="container">
-        <h1 class="archive-title">Five Things</h1>
-        {{#if tag.description}}
-            <p class="archive-description">{{tag.description}}</p>
-        {{else}}
-            <p class="archive-description">Quick lists of five.</p>
-        {{/if}}
-        {{#get "posts" filter="tag:five-things" limit="100"}}
-            <div class="archive-count">{{plural posts.length empty="No posts" singular="% post" plural="% posts"}}</div>
-        {{/get}}
-    </div>
-</header>
-
-<div class="container">
-    <div class="essays-layout">
-        <div class="essays-main">
-            {{#get "posts" filter="tag:five-things" limit="100" include="tags,authors"}}
-                {{#if posts}}
-                    <div class="essays-grid">
-                        {{#foreach posts}}
-                            {{> "post-card-essay" skip_tag="five-things"}}
-                        {{/foreach}}
-                    </div>
-                {{else}}
-                    <p>No posts yet.</p>
-                {{/if}}
-            {{/get}}
-        </div>
-
-        <aside class="sidebar">
-            {{> "sidebar"}}
-        </aside>
-    </div>
-</div>
+{{!-- Five Things ended in 2026; the archive stays readable. --}}
+{{> "mono-archive" label="Five Things · archive" heading=tag.name dek="A recurring list of five things worth your attention. The series has ended; these stay up as a record."}}

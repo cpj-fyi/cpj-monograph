@@ -37,26 +37,6 @@
         "default": "A book about patterns that shape how we work and live.",
         "description": "Short description for the book (used in footer and homepage)"
       },
-      "sidebar_featured_slug": {
-        "type": "text",
-        "default": "",
-        "description": "Slug of a post to feature in the sidebar"
-      },
-      "sidebar_newsletter_heading": {
-        "type": "text",
-        "default": "Stay Updated",
-        "description": "Heading for the newsletter signup in sidebar"
-      },
-      "sidebar_newsletter_text": {
-        "type": "text",
-        "default": "Get new essays and updates delivered to your inbox.",
-        "description": "Description text for newsletter signup"
-      },
-      "sidebar_custom_html": {
-        "type": "text",
-        "default": "",
-        "description": "Custom HTML to display in the sidebar (optional)"
-      },
       "art_url": {
         "type": "text",
         "default": "https://monafor.clay-893.workers.dev",

@@ -1,0 +1,33 @@
+{{!--
+    A plain archive in the monograph system: ink title band, then a dated list.
+    Used by tag.hbs, author.hbs and the retired series (Radar, Five Things, Speaking).
+    No card art: the generated images are share cards, not thumbnails.
+--}}
+<div class="mono-page">
+    <section class="mono-band mono-band-ink">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">{{label}}</p>
+            <div class="mono-row-body">
+                <h1 class="mono-display-l">{{heading}}</h1>
+                {{#if dek}}<p class="mono-lede">{{dek}}</p>{{/if}}
+            </div>
+        </div>
+    </section>
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">{{plural pagination.total empty="Nothing yet" singular="% post" plural="% posts"}}</p>
+            <div class="mono-row-body">
+                {{#if posts}}
+                    <div class="mono-list">
+                        {{#foreach posts}}
+                            {{> "mono-row-item"}}
+                        {{/foreach}}
+                    </div>
+                    {{pagination}}
+                {{else}}
+                    <p class="mono-note">Nothing here yet.</p>
+                {{/if}}
+            </div>
+        </div>
+    </section>
+</div>

@@ -90,19 +90,16 @@ The source of truth is `config.custom` in [package.json](package.json). These se
 | Setting | Purpose |
 | --- | --- |
 | `book_title`, `book_author`, `book_description` | Book identity and description |
-| `sidebar_featured_slug` | Featured sidebar content |
-| `sidebar_newsletter_heading`, `sidebar_newsletter_text` | Newsletter widget copy |
-| `sidebar_custom_html` | Optional sidebar HTML |
 | `footer_tagline` | Footer copy |
 | `art_url` | Base URL for generated post artwork |
-| `subscriber_count` | Fallback subscriber count |
 | `patternpulse_url` | Deployed PatternPulse HTTPS origin; blank disables the integration |
 
 ## Social previews
 
-`default.hbs` leaves social metadata to Ghost for posts/pages with feature images,
-home and archive pages, and installations without `art_url`. For posts/pages
-without a feature image, `partials/post-social-meta.hbs` supplies one OG image and
+`default.hbs` leaves social metadata to Ghost for home and archive pages, and for
+installations without `art_url`. For every post and page (feature image or not:
+feature images are in-page pictures, not share cards),
+`partials/post-social-meta.hbs` supplies one OG image and
 one Twitter image: the explicit per-channel social image when set, otherwise the
 generated `art_url/<slug>.png`. Social titles and descriptions retain editor
 overrides. Only generated images are declared as 1200 × 630.
