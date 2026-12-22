@@ -9,7 +9,7 @@ The theme uses Handlebars, plain CSS, and browser JavaScript; production assets 
 1. `npm run package`, then upload `dist/cpj-monograph-2.2.0.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
 2. Upload `routes.yaml` (Settings → Labs → Routes). The homepage now uses `home.hbs`.
 3. Pages: set the About page's template to **About** and a `/work/` page (Rooms) to **Work**. Their excerpt is the hero line, the feature image is the portrait or screenshot.
-4. Feature the essays that make up the canon. The homepage and Essays index list featured essays.
+4. Edit the ordered canon in scripts/reading.json and run npm run editorial. Both the homepage and Essays index use that list.
 5. Homepage copy and the next book live under Design → Homepage settings.
 
 Radar and Five Things leave the navigation but their routes and templates still work, so old links resolve.
@@ -181,4 +181,8 @@ Upload the theme ZIP to Ghost. Existing routes and redirects stay put. Check the
 
 For new essays, link to a chapter or hd-pt.com/13 in the prose. The theme adds a note at the first reference and builds a numbered list below the essay. For a server-rendered list or a different selection, add internal Ghost tags such as #pattern-13. A set of pattern tags replaces the entire curated list on that post. Inline chapter links still get notes.
 
-The archive index in scripts/essay-patterns.json maps a published slug to pattern numbers and short verbatim text anchors. Run node scripts/patterns.mjs after editing it, then run npm test and package the theme. A changed passage loses its note if its anchor disappears, but the listed chapter stays. No post body, publication timestamp or subscriber email is involved.
+The archive index in scripts/essay-patterns.json maps a published slug to pattern numbers and short verbatim text anchors. For a lateral link, supply anchor, kind (In practice, Early thinking or Counterpoint) and a short public note. Run npm run editorial after editing either JSON file, then npm test and npm run validate before packaging. The generator also builds chapter links from this index. Ghost tag overrides apply to the essay only, so mirror deliberate changes in the index to keep both directions aligned. A changed passage loses its note if its anchor disappears, but the listed chapter stays. No post body, publication timestamp or subscriber email is involved.
+
+## Essay curation
+
+In scripts/reading.json, canon sets the order, selected includes the company cases and experiment groups those cases in their own section. Essays absent from both lists stay in Everything and search. The chronological archive currently handles 200 posts. Each essays entry has three read slugs. Ghost returns them oldest first using live titles and excerpts. The role-clarity retrospective intentionally links the older template. New essays default to three canon picks until assigned. Update static titles and dates here after renaming essays. Set minutes if the Ghost card estimate includes embedded markup (use proseWords on the original article content at 275 words per minute). Rebuild and commit generated partials with their inputs.

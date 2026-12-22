@@ -57,34 +57,20 @@
         </div>
     </section>
 
-    {{#get "posts" filter="featured:true+tag:essays" limit="8" order="published_at desc"}}
-        {{#if posts}}
-            <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
-                <div class="mono-wrap mono-row">
-                    <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
-                    <div class="mono-row-body">
-                        <ol class="mono-canon">
-                            {{#foreach posts}}
-                                <li><a href="{{url}}"><span class="mono-canon-title">{{title}}</span><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY"}}</time></a></li>
-                            {{/foreach}}
-                        </ol>
-                    </div>
-                </div>
-            </section>
-        {{/if}}
-    {{/get}}
+    <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
+            <div class="mono-row-body">
+                {{> "canon"}}
+            </div>
+        </div>
+    </section>
 
     <section class="mono-band mono-band-paper" aria-labelledby="mono-latest">
         <div class="mono-wrap mono-row">
             <p class="mono-label mono-row-label" id="mono-latest">Latest essays</p>
             <div class="mono-row-body">
-                {{#get "posts" filter="tag:essays" limit="3" order="published_at desc"}}
-                    <div class="mono-cards">
-                        {{#foreach posts}}
-                            {{> "mono-card"}}
-                        {{/foreach}}
-                    </div>
-                {{/get}}
+                {{> "latest"}}
                 <p class="mono-more"><a href="{{@site.url}}/essays/">All essays</a></p>
             </div>
         </div>

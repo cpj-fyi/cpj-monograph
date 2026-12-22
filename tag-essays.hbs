@@ -9,30 +9,25 @@
             <div class="mono-row-body">
                 <h1 class="mono-display-xl">Essays</h1>
                 <p class="mono-lede">{{#if tag.description}}{{tag.description}}{{else}}On how organizations work, and how to design them. Five to ten a year.{{/if}}</p>
+                <p class="mono-hero-links"><a href="#canon">The canon</a> · <a href="#selected">Selected writing</a> · <a href="#running-the-experiment">Running the Experiment</a> · <a href="#everything">Everything</a></p>
             </div>
         </div>
     </section>
 
-    {{#get "posts" filter="featured:true+tag:essays" limit="8" order="published_at desc"}}
-        {{#if posts}}
-            <section class="mono-band mono-band-ground" aria-labelledby="mono-essays-canon">
-                <div class="mono-wrap mono-row">
-                    <p class="mono-label mono-row-label" id="mono-essays-canon">The canon</p>
-                    <div class="mono-row-body">
-                        <ol class="mono-canon">
-                            {{#foreach posts}}
-                                <li><a href="{{url}}"><span class="mono-canon-title">{{title}}</span><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY"}}</time></a></li>
-                            {{/foreach}}
-                        </ol>
-                    </div>
-                </div>
-            </section>
-        {{/if}}
-    {{/get}}
-
-    <section class="mono-band mono-band-paper" aria-labelledby="mono-essays-all">
+    <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label" id="mono-essays-all">Every essay</p>
+            <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
+            <div class="mono-row-body">
+                {{> "canon"}}
+            </div>
+        </div>
+    </section>
+
+    {{> "collections"}}
+
+    <section id="everything" class="mono-band mono-band-paper" aria-labelledby="mono-essays-all">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-essays-all">Everything</p>
             <div class="mono-row-body">
                 {{#get "posts" filter="tag:essays" limit="100" order="published_at desc"}}
                     {{#if posts}}
@@ -40,6 +35,11 @@
                             {{#foreach posts}}
                                 {{> "mono-row-item"}}
                             {{/foreach}}
+                            {{#if pagination.next}}
+                                {{#get "posts" filter="tag:essays" page="2" limit="100" order="published_at desc"}}
+                                    {{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}
+                                {{/get}}
+                            {{/if}}
                         </div>
                     {{else}}
                         <p class="mono-note">No essays published yet.</p>

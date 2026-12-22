@@ -1,0 +1,882 @@
+{
+  "canon": [
+    "the-purpose-of-hierarchy-is-autonomy",
+    "two-camps",
+    "pace-layers-for-organization",
+    "the-end-of-role-clarity",
+    "why-nothing-gets-done-around-here",
+    "ownership-symmetry"
+  ],
+  "experiment": [
+    "scheduling-at-undercurrent",
+    "open-undercurrent",
+    "augusts-starter-governance-kernel",
+    "managing-augusts-finances",
+    "bonuses-at-august",
+    "ownership-symmetry"
+  ],
+  "selected": [
+    "when-it-starts-feeling-like-a-video-game",
+    "super-performance",
+    "high-quality-mission-necessary-but-not-sufficient",
+    "emergent-learning-development-guide-to-how-and-why",
+    "why-does-darpa-work",
+    "centralization-for-marketers",
+    "less-strategy-more-structure",
+    "rethinking-dynamism",
+    "competitive-intensity-business-models-and-distributed-authority",
+    "the-trouble-with-innovation",
+    "cooperation-discord",
+    "small-experiments-with-radical-intent",
+    "change-activism",
+    "peeling-carrots",
+    "managing-augusts-finances",
+    "bonuses-at-august",
+    "augusts-starter-governance-kernel",
+    "type-2-organizations",
+    "open-undercurrent",
+    "clarity-hurts",
+    "scheduling-at-undercurrent",
+    "organizing-even-over-org-design",
+    "flattening",
+    "objection-criteria-strategy-reviews",
+    "communicating-intent",
+    "the-cooks-economist-functional-publishing-models",
+    "strategy-and-systems",
+    "building-people",
+    "collaboration-engagement"
+  ],
+  "essays": {
+    "36": {
+      "title": "Creating power",
+      "date": "2006-07-18",
+      "read": [
+        "collaboration-engagement",
+        "ownership-symmetry",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "the-purpose-of-hierarchy-is-autonomy": {
+      "title": "The purpose of hierarchy is autonomy",
+      "date": "2026-11-11",
+      "read": [
+        "flattening",
+        "pace-layers-for-organization",
+        "two-camps"
+      ],
+      "minutes": 12
+    },
+    "two-camps": {
+      "title": "Two Camps",
+      "date": "2026-08-16",
+      "read": [
+        "organizing-even-over-org-design",
+        "cooperation-discord",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 13
+    },
+    "the-end-of-role-clarity": {
+      "title": "The End of Role Clarity",
+      "date": "2026-02-22",
+      "read": [
+        "clarity-hurts",
+        "role-based-team-structure",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 10
+    },
+    "when-it-starts-feeling-like-a-video-game": {
+      "title": "When It Starts Feeling Like a Video Game",
+      "date": "2026-02-08",
+      "read": [
+        "building-people",
+        "emergent-learning-development-guide-to-how-and-why",
+        "the-end-of-role-clarity"
+      ]
+    },
+    "super-performance": {
+      "title": "Super Performance",
+      "date": "2025-07-16",
+      "read": [
+        "strategy-and-systems",
+        "why-does-darpa-work",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ],
+      "minutes": 10
+    },
+    "high-quality-mission-necessary-but-not-sufficient": {
+      "title": "High-quality mission: necessary but not sufficient",
+      "date": "2024-04-16",
+      "read": [
+        "communicating-intent",
+        "centralization-for-marketers",
+        "why-nothing-gets-done-around-here"
+      ],
+      "minutes": 4
+    },
+    "why-nothing-gets-done-around-here": {
+      "title": "Why Nothing Gets Done Around Here",
+      "date": "2023-11-26",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "augusts-starter-governance-kernel",
+        "why-does-darpa-work"
+      ],
+      "minutes": 8
+    },
+    "reimagining-the-marketing-organization-in-the-age-of-generative-ai": {
+      "title": "Reimagining the marketing organization in the age of generative AI",
+      "date": "2023-08-02",
+      "read": [
+        "centralization-for-marketers",
+        "when-it-starts-feeling-like-a-video-game",
+        "the-end-of-role-clarity"
+      ],
+      "minutes": 10
+    },
+    "how-your-org-structure-is-leaving-millions-on-the-table": {
+      "title": "How your org structure is leaving millions on the table",
+      "date": "2023-04-20",
+      "read": [
+        "scheduling-at-undercurrent",
+        "less-strategy-more-structure",
+        "why-nothing-gets-done-around-here"
+      ],
+      "minutes": 6
+    },
+    "emergent-learning-development-guide-to-how-and-why": {
+      "title": "Emergent Learning & Development: Guide to How and Why",
+      "date": "2023-02-23",
+      "read": [
+        "building-people",
+        "open-undercurrent",
+        "small-experiments-with-radical-intent"
+      ],
+      "minutes": 4
+    },
+    "undercurrent-story-forms": {
+      "title": "Undercurrent Story Forms",
+      "date": "2023-01-18",
+      "read": [
+        "collaboration-engagement",
+        "communicating-intent",
+        "building-people"
+      ],
+      "minutes": 3
+    },
+    "why-does-darpa-work": {
+      "title": "Why Does DARPA Work?",
+      "date": "2023-01-17",
+      "read": [
+        "ownership-symmetry",
+        "cooperation-discord",
+        "why-nothing-gets-done-around-here"
+      ],
+      "minutes": 2
+    },
+    "disruption-is-on-decline": {
+      "title": "Disruption is on Decline",
+      "date": "2023-01-05",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "the-trouble-with-innovation",
+        "small-experiments-with-radical-intent"
+      ],
+      "minutes": 2
+    },
+    "state-of-teaming-most-are-bad-some-are-really-really-good": {
+      "title": "The State of Teaming: Most are bad. Some are really, really good",
+      "date": "2023-01-04",
+      "read": [
+        "building-people",
+        "emergent-learning-development-guide-to-how-and-why",
+        "super-performance"
+      ],
+      "minutes": 1
+    },
+    "centralization-for-marketers": {
+      "title": "Centralization (For Marketers)",
+      "date": "2022-11-30",
+      "read": [
+        "less-strategy-more-structure",
+        "competitive-intensity-business-models-and-distributed-authority",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ],
+      "minutes": 4
+    },
+    "pace-layers-for-organization": {
+      "title": "Pace Layers for Organization",
+      "date": "2022-04-26",
+      "read": [
+        "organizing-even-over-org-design",
+        "rethinking-dynamism",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 3
+    },
+    "role-based-team-structure": {
+      "title": "Role-Based Team Structure",
+      "date": "2021-01-06",
+      "read": [
+        "clarity-hurts",
+        "the-end-of-role-clarity",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ]
+    },
+    "less-strategy-more-structure": {
+      "title": "Less Strategy, More Structure",
+      "date": "2020-02-25",
+      "read": [
+        "organizing-even-over-org-design",
+        "pace-layers-for-organization",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 4
+    },
+    "rethinking-dynamism": {
+      "title": "Rethinking Dynamism",
+      "date": "2020-01-02",
+      "read": [
+        "competitive-intensity-business-models-and-distributed-authority",
+        "pace-layers-for-organization",
+        "two-camps"
+      ],
+      "minutes": 1
+    },
+    "onward": {
+      "title": "Onward!",
+      "date": "2019-08-29",
+      "read": [
+        "ownership-symmetry",
+        "rethinking-dynamism",
+        "pace-layers-for-organization"
+      ]
+    },
+    "competitive-intensity-business-models-and-distributed-authority": {
+      "title": "Competitive Intensity, Business Models, and Distributed Authority",
+      "date": "2019-04-02",
+      "read": [
+        "type-2-organizations",
+        "centralization-for-marketers",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "marvin-weisbord-responsive-org": {
+      "title": "Assessing Performance in Responsive Orgs",
+      "date": "2019-02-21",
+      "read": [
+        "strategy-and-systems",
+        "emergent-learning-development-guide-to-how-and-why",
+        "super-performance"
+      ]
+    },
+    "the-trouble-with-innovation": {
+      "title": "The Trouble With Innovation",
+      "date": "2018-11-27",
+      "read": [
+        "small-experiments-with-radical-intent",
+        "change-activism",
+        "why-does-darpa-work"
+      ]
+    },
+    "cooperation-discord": {
+      "title": "Cooperation & Discord",
+      "date": "2017-06-06",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "augusts-starter-governance-kernel",
+        "two-camps"
+      ]
+    },
+    "small-experiments-with-radical-intent": {
+      "title": "Small Experiments With Radical Intent",
+      "date": "2017-03-27",
+      "read": [
+        "type-2-organizations",
+        "the-trouble-with-innovation",
+        "change-activism"
+      ]
+    },
+    "change-activism": {
+      "title": "Change Activism",
+      "date": "2017-03-21",
+      "read": [
+        "peeling-carrots",
+        "small-experiments-with-radical-intent",
+        "emergent-learning-development-guide-to-how-and-why"
+      ],
+      "minutes": 1
+    },
+    "peeling-carrots": {
+      "title": "Peeling Carrots",
+      "date": "2017-03-15",
+      "read": [
+        "change-activism",
+        "augusts-starter-governance-kernel",
+        "two-camps"
+      ]
+    },
+    "managing-augusts-finances": {
+      "title": "Managing August’s Finances",
+      "date": "2017-02-16",
+      "read": [
+        "open-undercurrent",
+        "bonuses-at-august",
+        "ownership-symmetry"
+      ],
+      "minutes": 3
+    },
+    "bonuses-at-august": {
+      "title": "Bonuses At August",
+      "date": "2017-02-01",
+      "read": [
+        "managing-augusts-finances",
+        "ownership-symmetry",
+        "augusts-starter-governance-kernel"
+      ],
+      "minutes": 5
+    },
+    "ownership-symmetry": {
+      "title": "Ownership & Symmetry",
+      "date": "2017-01-11",
+      "read": [
+        "augusts-starter-governance-kernel",
+        "managing-augusts-finances",
+        "bonuses-at-august"
+      ]
+    },
+    "augusts-starter-governance-kernel": {
+      "title": "August's Starter Governance Kernel",
+      "date": "2016-04-21",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "ownership-symmetry",
+        "why-nothing-gets-done-around-here"
+      ]
+    },
+    "type-2-organizations": {
+      "title": "Type 2 Organizations",
+      "date": "2016-04-14",
+      "read": [
+        "small-experiments-with-radical-intent",
+        "competitive-intensity-business-models-and-distributed-authority",
+        "why-nothing-gets-done-around-here"
+      ],
+      "minutes": 2
+    },
+    "augusts-specific-public-benefit": {
+      "title": "August’s Specific Public Benefit",
+      "date": "2016-04-12",
+      "read": [
+        "augusts-starter-governance-kernel",
+        "ownership-symmetry",
+        "super-performance"
+      ]
+    },
+    "the-new-model-for-scaling-a-company": {
+      "title": "The New Model for Scaling a Company",
+      "date": "2015-10-08",
+      "read": [
+        "organizing-even-over-org-design",
+        "open-undercurrent",
+        "less-strategy-more-structure"
+      ],
+      "minutes": 8
+    },
+    "amazon-achievement": {
+      "title": "Amazon & Achievement",
+      "date": "2015-09-30",
+      "read": [
+        "open-undercurrent",
+        "why-does-darpa-work",
+        "super-performance"
+      ],
+      "minutes": 5
+    },
+    "the-main-objective-legitimacy": {
+      "title": "The Main Objective: Legitimacy",
+      "date": "2015-09-26",
+      "read": [
+        "organizing-even-over-org-design",
+        "change-activism",
+        "peeling-carrots"
+      ]
+    },
+    "open-undercurrent": {
+      "title": "Open Undercurrent",
+      "date": "2015-06-12",
+      "read": [
+        "managing-augusts-finances",
+        "ownership-symmetry",
+        "why-does-darpa-work"
+      ],
+      "minutes": 5
+    },
+    "the-organization-is-broken": {
+      "title": "The Organization Is Broken",
+      "date": "2015-05-19",
+      "read": [
+        "organizing-even-over-org-design",
+        "two-camps",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 13
+    },
+    "clarity-hurts": {
+      "title": "Clarity Hurts",
+      "date": "2015-02-23",
+      "read": [
+        "organizing-even-over-org-design",
+        "the-end-of-role-clarity",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "show-up-whole": {
+      "title": "Show Up Whole",
+      "date": "2015-02-05",
+      "read": [
+        "building-people",
+        "clarity-hurts",
+        "the-end-of-role-clarity"
+      ]
+    },
+    "scheduling-at-undercurrent": {
+      "title": "Scheduling at Undercurrent",
+      "date": "2015-02-04",
+      "read": [
+        "managing-augusts-finances",
+        "pace-layers-for-organization",
+        "the-end-of-role-clarity"
+      ]
+    },
+    "organizing-even-over-org-design": {
+      "title": "Organizing Even Over Org Design",
+      "date": "2014-12-04",
+      "read": [
+        "clarity-hurts",
+        "pace-layers-for-organization",
+        "two-camps"
+      ]
+    },
+    "21-rules-for-lab-development": {
+      "title": "21 Rules for Lab Development",
+      "date": "2014-11-09",
+      "read": [
+        "small-experiments-with-radical-intent",
+        "the-trouble-with-innovation",
+        "why-does-darpa-work"
+      ]
+    },
+    "flattening": {
+      "title": "Flattening",
+      "date": "2014-11-02",
+      "read": [
+        "competitive-intensity-business-models-and-distributed-authority",
+        "centralization-for-marketers",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ],
+      "minutes": 2
+    },
+    "nine-to-one": {
+      "title": "Nine to One",
+      "date": "2014-10-20",
+      "read": [
+        "less-strategy-more-structure",
+        "centralization-for-marketers",
+        "pace-layers-for-organization"
+      ]
+    },
+    "new-governance-models": {
+      "title": "New Governance Models",
+      "date": "2014-08-29",
+      "read": [
+        "ownership-symmetry",
+        "augusts-starter-governance-kernel",
+        "two-camps"
+      ],
+      "minutes": 1
+    },
+    "accountants-retail-employees-look-out": {
+      "title": "Accountants & Retail Employees: Look Out",
+      "date": "2014-03-31",
+      "read": [
+        "building-people",
+        "when-it-starts-feeling-like-a-video-game",
+        "the-end-of-role-clarity"
+      ],
+      "minutes": 1
+    },
+    "join-the-revolution": {
+      "title": "Join the Revolution",
+      "date": "2014-03-28",
+      "read": [
+        "change-activism",
+        "peeling-carrots",
+        "organizing-even-over-org-design"
+      ]
+    },
+    "four-holacracy-misses": {
+      "title": "Four Holacracy Misses",
+      "date": "2014-03-27",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "augusts-starter-governance-kernel",
+        "cooperation-discord"
+      ]
+    },
+    "four-holacracy-keepers": {
+      "title": "Four Holacracy Keepers",
+      "date": "2014-03-25",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "augusts-starter-governance-kernel",
+        "why-nothing-gets-done-around-here"
+      ]
+    },
+    "core-protocols": {
+      "title": "Core Protocols",
+      "date": "2014-02-17",
+      "read": [
+        "objection-criteria-strategy-reviews",
+        "augusts-starter-governance-kernel",
+        "cooperation-discord"
+      ]
+    },
+    "worse-is-better": {
+      "title": "Worse Is Better",
+      "date": "2014-02-08",
+      "read": [
+        "small-experiments-with-radical-intent",
+        "type-2-organizations",
+        "the-trouble-with-innovation"
+      ]
+    },
+    "the-undercurrent-skills-maturity-matrix": {
+      "title": "The Undercurrent Skills Maturity Matrix",
+      "date": "2013-11-12",
+      "read": [
+        "building-people",
+        "clarity-hurts",
+        "emergent-learning-development-guide-to-how-and-why"
+      ],
+      "minutes": 1
+    },
+    "complex-brands-and-businesses": {
+      "title": "Complex Good",
+      "date": "2013-08-31",
+      "read": [
+        "strategy-and-systems",
+        "the-cooks-economist-functional-publishing-models",
+        "less-strategy-more-structure"
+      ],
+      "minutes": 2
+    },
+    "forty-business-tips": {
+      "title": "Forty Business Tips",
+      "date": "2013-08-19",
+      "read": [
+        "scheduling-at-undercurrent",
+        "open-undercurrent",
+        "augusts-starter-governance-kernel"
+      ]
+    },
+    "objection-criteria-strategy-reviews": {
+      "title": "Objection Criteria & Strategy Reviews",
+      "date": "2013-06-27",
+      "read": [
+        "cooperation-discord",
+        "augusts-starter-governance-kernel",
+        "why-nothing-gets-done-around-here"
+      ]
+    },
+    "communicating-intent": {
+      "title": "Communicating Intent",
+      "date": "2013-06-21",
+      "read": [
+        "type-2-organizations",
+        "high-quality-mission-necessary-but-not-sufficient",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "on-resolution-and-parameterization": {
+      "title": "On Resolution & Parameterization",
+      "date": "2013-03-25",
+      "read": [
+        "strategy-and-systems",
+        "pace-layers-for-organization",
+        "super-performance"
+      ]
+    },
+    "airlines-got-it-bad": {
+      "title": "Aviation: Not Easy",
+      "date": "2013-03-05",
+      "read": [
+        "scheduling-at-undercurrent",
+        "emergent-learning-development-guide-to-how-and-why",
+        "pace-layers-for-organization"
+      ]
+    },
+    "the-awesome-science-of-cheetos": {
+      "title": "The Awesome Science of Cheetos",
+      "date": "2013-02-23",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "small-experiments-with-radical-intent",
+        "emergent-learning-development-guide-to-how-and-why"
+      ]
+    },
+    "commanders-intent": {
+      "title": "Commander's Intent",
+      "date": "2013-02-13",
+      "read": [
+        "communicating-intent",
+        "high-quality-mission-necessary-but-not-sufficient",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "the-cooks-economist-functional-publishing-models": {
+      "title": "The Cook’s Economist: Functional Publishing Models",
+      "date": "2012-04-27",
+      "read": [
+        "collaboration-engagement",
+        "small-experiments-with-radical-intent",
+        "the-trouble-with-innovation"
+      ],
+      "minutes": 4
+    },
+    "redefining-the-competitive-set": {
+      "title": "Redefining the Competitive Set",
+      "date": "2011-11-30",
+      "read": [
+        "strategy-and-systems",
+        "competitive-intensity-business-models-and-distributed-authority",
+        "centralization-for-marketers"
+      ]
+    },
+    "strategy-and-systems": {
+      "title": "On Systems & Strategy",
+      "date": "2011-11-22",
+      "read": [
+        "communicating-intent",
+        "less-strategy-more-structure",
+        "super-performance"
+      ],
+      "minutes": 8
+    },
+    "integrating-loyalty": {
+      "title": "Integrating Loyalty",
+      "date": "2011-08-29",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "competitive-intensity-business-models-and-distributed-authority",
+        "centralization-for-marketers"
+      ],
+      "minutes": 15
+    },
+    "building-people": {
+      "title": "Building People",
+      "date": "2011-07-14",
+      "read": [
+        "scheduling-at-undercurrent",
+        "emergent-learning-development-guide-to-how-and-why",
+        "when-it-starts-feeling-like-a-video-game"
+      ],
+      "minutes": 6
+    },
+    "issue-trees": {
+      "title": "Write Issue Trees",
+      "date": "2011-02-14",
+      "read": [
+        "strategy-and-systems",
+        "communicating-intent",
+        "why-nothing-gets-done-around-here"
+      ],
+      "minutes": 1
+    },
+    "krakatoa-and-institutional-anxiety": {
+      "title": "Krakatoa and Institutional Anxiety",
+      "date": "2010-11-08",
+      "read": [
+        "organizing-even-over-org-design",
+        "change-activism",
+        "rethinking-dynamism"
+      ],
+      "minutes": 2
+    },
+    "some-thoughts-on-social-stuff-and-b2b-marketing": {
+      "title": "The Social Web and B2B Marketing",
+      "date": "2009-03-13",
+      "read": [
+        "collaboration-engagement",
+        "the-cooks-economist-functional-publishing-models",
+        "centralization-for-marketers"
+      ]
+    },
+    "on-super-users-and-self-selecting-networks": {
+      "title": "On Super-Users and Self-Selecting Networks",
+      "date": "2009-03-12",
+      "read": [
+        "collaboration-engagement",
+        "open-undercurrent",
+        "change-activism"
+      ]
+    },
+    "narrative-suspense-and-your-boring-site": {
+      "title": "Narrative Suspense and Your Boring Site",
+      "date": "2009-03-03",
+      "read": [
+        "collaboration-engagement",
+        "the-cooks-economist-functional-publishing-models",
+        "when-it-starts-feeling-like-a-video-game"
+      ]
+    },
+    "enough-brand-jabber-already": {
+      "title": "Enough Brand-Jabber Already",
+      "date": "2008-08-26",
+      "read": [
+        "collaboration-engagement",
+        "high-quality-mission-necessary-but-not-sufficient",
+        "centralization-for-marketers"
+      ]
+    },
+    "knowing-the-tools": {
+      "title": "Knowing the Tools",
+      "date": "2008-04-25",
+      "read": [
+        "building-people",
+        "emergent-learning-development-guide-to-how-and-why",
+        "when-it-starts-feeling-like-a-video-game"
+      ]
+    },
+    "living-your-life-online": {
+      "title": "Living Your Life Online",
+      "date": "2008-04-18",
+      "read": [
+        "collaboration-engagement",
+        "open-undercurrent",
+        "when-it-starts-feeling-like-a-video-game"
+      ]
+    },
+    "on-interfaces": {
+      "title": "On Interfaces",
+      "date": "2008-03-31",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "the-trouble-with-innovation",
+        "when-it-starts-feeling-like-a-video-game"
+      ],
+      "minutes": 2
+    },
+    "on-doing-digital": {
+      "title": "On doing digital",
+      "date": "2008-02-01",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "small-experiments-with-radical-intent",
+        "the-trouble-with-innovation"
+      ]
+    },
+    "on-stickiness": {
+      "title": "On Stickiness",
+      "date": "2007-07-31",
+      "read": [
+        "collaboration-engagement",
+        "the-cooks-economist-functional-publishing-models",
+        "super-performance"
+      ]
+    },
+    "finding-and-distributing-meaning": {
+      "title": "Finding and distributing meaning",
+      "date": "2007-06-27",
+      "read": [
+        "collaboration-engagement",
+        "communicating-intent",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ]
+    },
+    "the-success-of-the-nike-brand-a-history": {
+      "title": "The Success of the Nike Brand, a History",
+      "date": "2006-12-18",
+      "read": [
+        "collaboration-engagement",
+        "competitive-intensity-business-models-and-distributed-authority",
+        "centralization-for-marketers"
+      ],
+      "minutes": 5
+    },
+    "uniqlo": {
+      "title": "UNIQLO",
+      "date": "2006-12-04",
+      "read": [
+        "the-cooks-economist-functional-publishing-models",
+        "centralization-for-marketers",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ]
+    },
+    "identity-brands-and-marketing-30": {
+      "title": "Identity, Brands and the Next Generation",
+      "date": "2006-07-24",
+      "read": [
+        "collaboration-engagement",
+        "cooperation-discord",
+        "high-quality-mission-necessary-but-not-sufficient"
+      ],
+      "minutes": 3
+    },
+    "collaboration-engagement": {
+      "title": "Collaboration & Engagement",
+      "date": "2006-07-20",
+      "read": [
+        "open-undercurrent",
+        "change-activism",
+        "when-it-starts-feeling-like-a-video-game"
+      ]
+    },
+    "initially-on-identity": {
+      "title": "Initially, on identity",
+      "date": "2006-07-01",
+      "read": [
+        "collaboration-engagement",
+        "clarity-hurts",
+        "the-end-of-role-clarity"
+      ]
+    },
+    "this-is-not-an-ad": {
+      "title": "This is not an ad",
+      "date": "2006-07-01",
+      "read": [
+        "collaboration-engagement",
+        "communicating-intent",
+        "ownership-symmetry"
+      ]
+    },
+    "seduction-power-and-cool-2": {
+      "title": "Seduction, Power, and \"Cool\"",
+      "date": "2006-06-30",
+      "read": [
+        "collaboration-engagement",
+        "ownership-symmetry",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "seduction-power-and-cool": {
+      "title": "Seduction, Power, and \"Cool\"",
+      "date": "2006-06-30",
+      "read": [
+        "collaboration-engagement",
+        "ownership-symmetry",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    },
+    "first-post": {
+      "title": "First Post",
+      "date": "2006-06-26",
+      "read": [
+        "collaboration-engagement",
+        "organizing-even-over-org-design",
+        "the-purpose-of-hierarchy-is-autonomy"
+      ]
+    }
+  }
+}

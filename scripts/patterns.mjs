@@ -18,9 +18,9 @@ chapters.forEach(({url},i) => {
     lookup[n] = {url,name};
     rows.push(`        {{#has tag="${tag}"}}${row(n)}{{/has}}`);
 });
-function row(n, attrs='') {
+function row(n, attrs='', note='') {
     const {name,url} = lookup[n];
-    return `<a href="{{@site.url}}${url}" class="mono-list-item"${attrs}><span class="mono-label">${String(n).padStart(2,'0')}</span><span class="mono-list-title">${name.replaceAll('&','&amp;')}</span></a>`;
+    return `<a href="{{@site.url}}${url}" class="mono-list-item"${attrs}><span class="mono-label">${String(n).padStart(2,'0')}</span><span class="mono-list-title">${name.replaceAll('&','&amp;')}${note}</span></a>`;
 }
 function section(items) {
     return `<section class="mono-band mono-band-ground mono-patterns">
@@ -37,10 +37,12 @@ const archive = JSON.parse(readFileSync('scripts/essay-patterns.json'));
 const sections = Object.entries(archive).map(([slug, refs]) => {
     assert.match(slug,/^[a-z0-9-]+$/);
     assert.ok(Object.keys(refs).length);
-    const links = Object.entries(refs).map(([n, phrase]) => {
+    const links = Object.entries(refs).map(([n, ref]) => {
+        const phrase = typeof ref === 'string' ? ref : ref.anchor;
+        const note = ref.kind ? '<br><span class="mono-note">'+(ref.kind+' · '+ref.note).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</span>' : '';
         assert.ok(lookup[n] && phrase.trim());
         const safe = phrase.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-        return '        ' + row(n, ` data-pattern="${n}" data-anchor="${safe}"`);
+        return '        ' + row(n, ` data-pattern="${n}"${ref.kind ? ' data-kind="'+ref.kind+'"' : ''} data-anchor="${safe}"`, note);
     });
     return `{{#match slug "${slug}"}}
 ${section(links)}

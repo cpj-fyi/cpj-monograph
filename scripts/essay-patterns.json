@@ -17,7 +17,12 @@
     "67": "across those boundaries"
   },
   "when-it-starts-feeling-like-a-video-game": {
-    "43": "team charter tool"
+    "43": "team charter tool",
+    "61": {
+      "anchor": "the feeling of flow can be a lie",
+      "kind": "Counterpoint",
+      "note": "Flow can make a pointless task feel productive."
+    }
   },
   "super-performance": {
     "46": "ship, observe, learn"
@@ -36,12 +41,41 @@
     "13": "series of multidisciplinary teams"
   },
   "emergent-learning-development-guide-to-how-and-why": {
+    "4": {
+      "anchor": "helped plan the change",
+      "kind": "In practice",
+      "note": "Production recovered faster when workers helped plan the change."
+    },
     "62": "cycle of try, measure, iterate"
   },
   "why-does-darpa-work": {
-    "32": "transparency vs. opacity"
+    "3": {
+      "anchor": "doesn’t have any power besides advising",
+      "kind": "In practice",
+      "note": "The council can challenge a program. Only the director can kill it."
+    },
+    "32": {
+      "anchor": "transparency vs. opacity",
+      "kind": "Counterpoint",
+      "note": "DARPA limits what it shares while keeping responsibility clear."
+    },
+    "38": {
+      "anchor": "a room full of people who you cannot bullshit",
+      "kind": "In practice",
+      "note": "Technical critics work together to improve a proposal."
+    }
   },
   "centralization-for-marketers": {
+    "22": {
+      "anchor": "their reviews, career paths, compensation",
+      "kind": "Counterpoint",
+      "note": "The functional team still controls pay and promotion."
+    },
+    "25": {
+      "anchor": "Short-term incentives that are shared equally",
+      "kind": "Early thinking",
+      "note": "Half the reward follows the business a specialist serves."
+    },
     "43": "team charters"
   },
   "pace-layers-for-organization": {
@@ -58,23 +92,88 @@
   "onward": {
     "11": "pace layers describing how organizations learn"
   },
+  "the-trouble-with-innovation": {
+    "10": {
+      "anchor": "consent even over consensus",
+      "kind": "In practice",
+      "note": "Objections have to meet an agreed test, like exceeding the budget."
+    },
+    "62": {
+      "anchor": "almost none of them were being tested",
+      "kind": "Counterpoint",
+      "note": "A whole book of ideas had barely made it in front of customers."
+    }
+  },
   "cooperation-discord": {
-    "12": "Cooperation is contrasted"
+    "12": "Cooperation is contrasted",
+    "38": {
+      "anchor": "solve points of discord through active adjustment of policy",
+      "kind": "In practice",
+      "note": "Disagreement gives two groups a reason to change a policy."
+    }
   },
   "small-experiments-with-radical-intent": {
     "10": "how consent processes",
     "62": "Small experiments with radical intent"
   },
+  "change-activism": {
+    "58": {
+      "anchor": "invite their peers to try the practices",
+      "kind": "In practice",
+      "note": "Teams that try a change recruit the next team to try it."
+    }
+  },
   "managing-augusts-finances": {
-    "32": "open and editable by anyone"
+    "32": "open and editable by anyone",
+    "50": {
+      "anchor": "open and editable by anyone on our team",
+      "kind": "In practice",
+      "note": "Everyone at August could edit the live forecast."
+    }
   },
   "bonuses-at-august": {
     "25": "Incents good team behavior"
   },
+  "ownership-symmetry": {
+    "2": {
+      "anchor": "constitution that limits the power of owners",
+      "kind": "In practice",
+      "note": "The proposed constitution would limit what even the owners could decide."
+    },
+    "3": {
+      "anchor": "reserved 50% of shares",
+      "kind": "In practice",
+      "note": "Shared ownership gave founders and employees a stake in the same risks."
+    }
+  },
   "augusts-starter-governance-kernel": {
     "2": "Governance is recorded as either",
     "26": "Everything else is up to your best judgement",
+    "27": {
+      "anchor": "if you have data that suggests a change is necessary",
+      "kind": "In practice",
+      "note": "Anyone could challenge a rule with evidence from the work."
+    },
     "65": "every four weeks"
+  },
+  "type-2-organizations": {
+    "10": {
+      "anchor": "two-way doors",
+      "kind": "Early thinking",
+      "note": "How hard a decision is to undo helps determine how much agreement it needs."
+    },
+    "27": {
+      "anchor": "realtime, active control over the present",
+      "kind": "In practice",
+      "note": "Smaller decisions let teams change course as they learn."
+    }
+  },
+  "augusts-specific-public-benefit": {
+    "1": {
+      "anchor": "Make a significant contribution to human productivity growth",
+      "kind": "In practice",
+      "note": "August proposed a specific public benefit and a way to measure it."
+    }
   },
   "the-new-model-for-scaling-a-company": {
     "2": "replace Tyranny with Rule of Law",
@@ -95,12 +194,89 @@
     "7": "showing up at work as your whole self"
   },
   "scheduling-at-undercurrent": {
-    "65": "standardize the timing"
+    "23": {
+      "anchor": "exclusive ownership of the document",
+      "kind": "In practice",
+      "note": "One role took responsibility for the document that defined the offer."
+    },
+    "65": "standardize the timing",
+    "66": {
+      "anchor": "reviews, project postmortems, and knowledge sharing",
+      "kind": "In practice",
+      "note": "Undercurrent set aside time each trimester to review completed projects."
+    },
+    "67": {
+      "anchor": "work will begin on standard start dates and not before",
+      "kind": "In practice",
+      "note": "Clients could start work only on agreed dates."
+    }
+  },
+  "organizing-even-over-org-design": {
+    "8": {
+      "anchor": "Teams over roles over souls",
+      "kind": "In practice",
+      "note": "The team, the role and the person are three separate things."
+    },
+    "9": {
+      "anchor": "Disposability over permanence",
+      "kind": "Early thinking",
+      "note": "What would it take to make an organization’s parts disposable?"
+    },
+    "29": {
+      "anchor": "Legitimacy over perfection",
+      "kind": "In practice",
+      "note": "Five trade-offs guided decisions, including legitimacy over perfection."
+    }
+  },
+  "21-rules-for-lab-development": {
+    "9": {
+      "anchor": "Plan for the end of the lab effort",
+      "kind": "Early thinking",
+      "note": "What should survive when the lab closes?"
+    }
+  },
+  "flattening": {
+    "4": {
+      "anchor": "more control, more oversight",
+      "kind": "Counterpoint",
+      "note": "Removing a layer can give the CEO more control."
+    }
+  },
+  "join-the-revolution": {
+    "11": {
+      "anchor": "it moves more slowly",
+      "kind": "Early thinking",
+      "note": "A career, a passion and a purpose can change at different speeds."
+    }
+  },
+  "four-holacracy-misses": {
+    "27": {
+      "anchor": "no clear process for incorporating those adaptations",
+      "kind": "Counterpoint",
+      "note": "A team can change its own rules even when the wider system struggles to learn from it."
+    }
   },
   "four-holacracy-keepers": {
     "2": "Rule of Law",
+    "27": {
+      "anchor": "Monthly, local reorganization based on sensed data",
+      "kind": "In practice",
+      "note": "Teams could reorganize each month using what they’d learned."
+    },
     "30": "Integrative Decision-Making",
-    "56": "Better meeting facilitation"
+    "56": "Better meeting facilitation",
+    "65": {
+      "anchor": "it can be changed next month",
+      "kind": "In practice",
+      "note": "Knowing when you can reverse a change makes it easier to try."
+    }
+  },
+  "core-protocols": {
+    "2": {
+      "anchor": "really hard to change over time",
+      "kind": "In practice",
+      "note": "How do you amend the rules everyone has agreed to follow?"
+    }
   },
   "forty-business-tips": {
     "46": "releasing something new on a regular basis",
@@ -108,9 +284,19 @@
   },
   "objection-criteria-strategy-reviews": {
     "10": "voice objections to the proposal",
-    "30": "Integrated Decision Making"
+    "30": "Integrated Decision Making",
+    "38": {
+      "anchor": "Incorporate suggestions until the objections go away",
+      "kind": "In practice",
+      "note": "An objection can improve a proposal before anyone acts on it."
+    }
   },
   "communicating-intent": {
+    "27": {
+      "anchor": "authority to implement them at their discretion",
+      "kind": "In practice",
+      "note": "Local commanders need the authority to act when the plan breaks down."
+    },
     "29": "a nugget of communicable strategy"
   },
   "commanders-intent": {
@@ -118,5 +304,33 @@
   },
   "the-cooks-economist-functional-publishing-models": {
     "62": "more experimentation"
+  },
+  "strategy-and-systems": {
+    "62": {
+      "anchor": "agree to qualification schemes",
+      "kind": "Early thinking",
+      "note": "Agree on what counts as success before you try something hard to measure."
+    }
+  },
+  "on-super-users-and-self-selecting-networks": {
+    "31": {
+      "anchor": "talk to the super-users",
+      "kind": "Early thinking",
+      "note": "Who knows enough to advise you before you build?"
+    }
+  },
+  "on-doing-digital": {
+    "62": {
+      "anchor": "creating 10 options",
+      "kind": "Early thinking",
+      "note": "Should you test one idea or launch ten and see which sticks?"
+    }
+  },
+  "collaboration-engagement": {
+    "50": {
+      "anchor": "presentations using ideas that his readers helped generate",
+      "kind": "Early thinking",
+      "note": "Readers helped shape presentations while the slides were still being written."
+    }
   }
 }

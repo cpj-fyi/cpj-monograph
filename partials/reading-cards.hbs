@@ -1,0 +1,14 @@
+{{#if posts}}
+    <section class="mono-band mono-band-ground" aria-labelledby="mono-read-on">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-read-on">Read on</p>
+            <div class="mono-row-body">
+                <div class="mono-cards">
+                    {{#foreach posts}}
+                        {{> "mono-card"}}
+                    {{/foreach}}
+                </div>
+            </div>
+        </div>
+    </section>
+{{/if}}

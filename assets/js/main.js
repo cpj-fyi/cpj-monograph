@@ -442,7 +442,8 @@
             note.patternAnchor = para;
             const a = document.createElement('a');
             a.href = patterns[n].url;
-            a.textContent = 'Pattern ' + n + ' · ' + patterns[n].name;
+            const kind = band?.querySelector('[data-pattern="' + n + '"]')?.dataset.kind;
+            a.textContent = (kind ? kind + ' · ' : '') + 'Pattern ' + n + ' · ' + patterns[n].name;
             note.append(a);
             // Keep lists valid and preserve the author’s footnote association.
             let after = para;

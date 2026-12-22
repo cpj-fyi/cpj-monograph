@@ -44,3 +44,39 @@ test('cards and post headers share prose estimates for chart-heavy essays',()=>{
     assert.equal(time({slug:'the-end-of-role-clarity'}),'10 min');
     assert.equal(time({slug:'other'}),'58 min');
 });
+
+const reading=JSON.parse(readFileSync('scripts/reading.json'));
+const partial=name=>hbs.compile(readFileSync('partials/'+name+'.hbs','utf8'));
+test('latest omits the ordered canon and archive collections retain all selections',()=>{
+    const slugs=html=>[...html.matchAll(/href="\/essays\/([^/]+)\//g)].map(m=>m[1]);
+    assert.deepEqual(slugs(partial('canon')({})),reading.canon);
+    assert.deepEqual(new Set(slugs(partial('collections')({}))),new Set([...reading.selected,...reading.experiment]));
+    assert.ok(readFileSync('partials/latest.hbs','utf8').includes('slug:-['+reading.canon.join(',')+']'));
+});
+test('read on makes one query with three hand-picked destinations and no self link',()=>{
+    const query=partial('read-on');
+    hbs.registerHelper('get',(resource,o)=>o.hash.filter);
+    for(const [slug,{read}] of Object.entries(reading.essays)){
+        assert.equal(query({slug}).trim(),'tag:essays+slug:['+read.join(',')+']');
+        assert.equal(new Set(read.concat(slug)).size,4);
+    }
+    assert.match(query({slug:'a-new-essay'}),/tag:essays\+slug:\[/);
+});
+test('each mapped chapter links back to the right essays and preserves the type',()=>{
+    const refs=JSON.parse(readFileSync('scripts/essay-patterns.json'));
+    const chapters=JSON.parse(readFileSync('scripts/fixtures/chapters.json')).slice(3);
+    const back=partial('chapter-essays');
+    for(const [index,c] of chapters.entries()){
+        const html=back({slug:c.url.slice(1,-1)});
+        const linked=Object.keys(refs).filter(s=>refs[s][index+1]);
+        assert.equal(html.split('<a ').length-1,linked.length);
+        for(const slug of linked){
+            assert.ok(html.includes('href="/essays/'+slug+'/"'));
+            const ref=refs[slug][index+1];
+            if(ref.kind){
+                assert.ok(html.includes(ref.kind+' · '+ref.note));
+                assert.ok(render({slug,tags:['essays']}).includes('data-kind="'+ref.kind+'"'));
+            }
+        }
+    }
+});
