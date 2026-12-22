@@ -1,0 +1,10 @@
+{{#if posts}}
+<section id="making-notes" class="mono-band mono-band-paper">
+    <div class="mono-wrap mono-row">
+        <h2 class="mono-label mono-row-label">Making notes</h2>
+        <div class="mono-row-body mono-list">
+            {{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}
+        </div>
+    </div>
+</section>
+{{/if}}

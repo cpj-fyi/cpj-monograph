@@ -17,7 +17,7 @@
             <div class="mono-row-body">
                 <div class="mono-list">
                     {{#foreach posts}}
-                        {{> "mono-row-item"}}
+                        {{#has tag="#notes-rooms"}}{{else}}{{> "mono-row-item"}}{{/has}}
                     {{/foreach}}
                 </div>
                 {{pagination}}

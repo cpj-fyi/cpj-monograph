@@ -39,5 +39,15 @@
             </div>
         </div>
     </section>
+    {{!-- Rooms lives at /work/. Future project pages use their own slug. --}}
+    {{#match slug "work"}}
+        {{#get "posts" filter="tag:hash-notes-rooms" limit="100" order="published_at desc"}}
+            {{> "making-notes"}}
+        {{/get}}
+    {{else}}
+        {{#get "posts" filter="tag:hash-notes-{{slug}}" limit="100" order="published_at desc"}}
+            {{> "making-notes"}}
+        {{/get}}
+    {{/match}}
 </article>
 {{/post}}

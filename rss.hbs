@@ -7,7 +7,7 @@
     <atom:link href="{{@site.url}}/rss/" rel="self" type="application/rss+xml"/>
     <language>{{@site.locale}}</language>
     <lastBuildDate>{{date format="ddd, DD MMM YYYY HH:mm:ss ZZ"}}</lastBuildDate>
-    {{#get "posts" limit="50" include="tags,authors"}}
+    {{#get "posts" filter="tag:-hash-notes-rooms" limit="50" include="tags,authors"}}
         {{#foreach posts}}
     <item>
         <title><![CDATA[{{title}}]]></title>
