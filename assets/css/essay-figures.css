@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Essay figures
+   --------------------------------------------------------------------------
+   Essay graphics are Ghost HTML cards. Each card carries its own <style>
+   block with hard-coded colours and system type. This sheet re-skins them in
+   the monograph system without editing the posts: selectors are prefixed with
+   .content so they outrank the card's own rules.
+
+   Colour carries the argument, not the category:
+     yellow  making (important projects, diagnosing, scoping, hiring)
+     grey    coordinating (status, future-work meetings, silo meetings,
+             rework, switching)
+     hatch   not working (breaks, log-ins, tool problems)
+   Traditional structures read in grey, multidisciplinary ones in yellow.
+
+   Covered cards: cpj-orgchart, cpj-mgr, cpj-doer, cpj-multi, cpj-cal,
+   cpj-calt, cpj-stats, cpj-network, cpj-time, cpj-pv, cpj-mc, cpj-compare.
+   Keep the .cpj-no-count wrapper on every card so reading time ignores it.
+   ========================================================================== */
+
+/* ── Frame: Ground panel, numbered label, ink rule ── */
+.content {
+    counter-reset: essay-fig;
+}
+
+.content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)) {
+    counter-increment: essay-fig;
+    margin: 40px 0;
+    padding: 18px 22px 24px;
+    background: var(--ground);
+}
+
+.content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare))::before {
+    content: "Fig. " counter(essay-fig);
+    display: block;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+    font: 700 11px/1 var(--font-ui);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.content :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare) {
+    font-family: var(--font-ui);
+    color: var(--ink);
+    background: transparent;
+    padding-bottom: 0;
+}
+
+.content :is(.cpj-stats-table, .cpj-time-table, .cpj-compare-table)::before {
+    background: var(--ground);
+}
+
+/* Labels above tile grids */
+.content :is(.cpj-mgr-label, .cpj-doer-label, .cpj-multi-label, .cpj-mc-eyebrow) {
+    color: var(--muted);
+    font-family: var(--font-ui);
+}
+
+/* Numbers set in the text face, lining figures */
+.content :is(.cpj-stats-cell, .cpj-time-cell, .cpj-pv-cell, .cpj-mc-stat-mean, .cpj-compare-primary) {
+    font-family: var(--font-text);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--ink);
+}
+
+.content :is(.cpj-stats-cell, .cpj-pv-cell, .cpj-compare-primary) { font-weight: 500; }
+.content .cpj-time-cell { font-weight: 600; }
+
+/* The theme's paragraph size must not reach card text set as <p> */
+.content p.cpj-mc-eyebrow { font-size: 11px; line-height: 1.2; letter-spacing: 0.14em; margin: 0 0 8px; }
+.content p.cpj-mc-desc { font: 400 14px/1.5 var(--font-ui); color: var(--muted); margin: 0 0 18px; }
+
+/* ── Ink replaces the old red ── */
+.content :is(.cpj-orgchart-cmo, .cpj-network-cmo, .cpj-stats-rowlabel, .cpj-time-rowlabel, .cpj-compare-rowlabel) {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* main.js marks multidisciplinary row labels with .is-multi */
+.content :is(.cpj-stats-rowlabel, .cpj-time-rowlabel, .cpj-compare-rowlabel).is-multi {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.content .cpj-orgchart-cell:hover { background: var(--ground); }
+.content .cpj-pv-count { color: var(--ink); }
+.content :is(.cpj-compare-detail, .cpj-mc-control span, .cpj-mc-stat-meta, .cpj-mc-chart-title, .cpj-mc-axis, .cpj-mc-pool) { color: var(--muted); }
+
+/* ── Activity tiles and calendars: three tones ── */
+.content :is(.cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt) [data-cat] {
+    background-image: none;
+    color: var(--ink);
+}
+
+.content :is(.cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt) :is([data-cat="ip1"], [data-cat="ip2"], [data-cat="ip3"], [data-cat="ip4"], [data-cat="diagnosing"], [data-cat="scoping"], [data-cat="recruiting"]) {
+    background-color: var(--yellow);
+}
+
+.content :is(.cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt) :is([data-cat="ip1"], [data-cat="ip2"], [data-cat="ip3"], [data-cat="ip4"]) {
+    font-weight: 700;
+}
+
+.content :is(.cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt) :is([data-cat="meeting"], [data-cat="status"], [data-cat="silomtgs"], [data-cat="silo"], [data-cat="switching"]) {
+    background-color: var(--rule);
+}
+
+.content :is(.cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt) :is([data-cat="break"], [data-cat="login"], [data-cat="computer"]) {
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--rule) 4px 5px);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    color: var(--muted);
+}
+
+.content :is(.cpj-mgr-cell, .cpj-doer-cell, .cpj-multi-cell) {
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* Calendar grid: ground gutters, muted day and time labels */
+.content :is(.cpj-cal-grid, .cpj-calt-grid) {
+    background: var(--ground);
+    border-color: var(--ground);
+}
+
+.content :is(.cpj-cal-corner, .cpj-calt-corner, .cpj-cal-day, .cpj-calt-day, .cpj-cal-time, .cpj-calt-time) {
+    background: var(--ground);
+    color: var(--muted);
+}
+
+.content :is(.cpj-cal-cell, .cpj-calt-cell):not([data-cat]) {
+    background: var(--paper);
+}
+
+.content :is(.cpj-cal-legend-swatch, .cpj-calt-legend-swatch) {
+    border-color: var(--rule);
+}
+
+.content :is(.cpj-cal-legend-row, .cpj-calt-legend-row) {
+    color: var(--ink);
+    order: 2;
+}
+
+/* Legend grouped by tone: making, coordinating, not working */
+.content :is(.cpj-cal-legend-row, .cpj-calt-legend-row):has(:is([data-cat="ip1"], [data-cat="ip2"], [data-cat="ip3"], [data-cat="ip4"], [data-cat="diagnosing"], [data-cat="scoping"], [data-cat="recruiting"])) { order: 1; }
+.content :is(.cpj-cal-legend-row, .cpj-calt-legend-row):has(:is([data-cat="break"], [data-cat="login"], [data-cat="computer"])) { order: 3; }
+
+/* ── Monte Carlo: traditional in grey, multidisciplinary in yellow ── */
+.content .cpj-mc-svg rect[fill="#FF3252"] { fill: #9A9A9A; fill-opacity: 0.7; }
+.content .cpj-mc-svg rect[fill="#8438F2"] { fill: var(--yellow); fill-opacity: 0.85; }
+.content .cpj-mc-svg line[stroke="#FF3252"] { stroke: var(--muted); }
+.content .cpj-mc-svg line[stroke="#8438F2"] { stroke: var(--ink); }
+.content .cpj-mc-legend-swatch.trad { background: #9A9A9A; }
+.content .cpj-mc-legend-swatch.multi { background: var(--yellow); }
+.content .cpj-mc-stat[data-team="trad"] { border-left-color: #9A9A9A; }
+.content .cpj-mc-stat[data-team="multi"] { border-left-color: var(--yellow); }
+.content .cpj-mc-stat[data-team] .cpj-mc-stat-mean { color: var(--ink); }
+.content .cpj-mc-button:hover { background: var(--yellow); color: var(--ink); }
+.content .cpj-mc-control input:focus { outline-color: var(--ink); }
+
+@media (max-width: 640px) {
+    .content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)) {
+        margin: 32px -16px;
+        padding: 16px 16px 20px;
+    }
+}

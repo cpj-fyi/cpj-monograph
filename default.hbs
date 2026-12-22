@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{asset "css/pattern-pulse.css"}}">
     {{!-- The monograph design system: tokens, type and components. Load last. --}}
     <link rel="stylesheet" href="{{asset "css/monograph.css"}}">
+    {{#is "post, page"}}<link rel="stylesheet" href="{{asset "css/essay-figures.css"}}">{{/is}}
 
     {{!-- One owner for social metadata: multiple og:image tags can become a
          collage in Messages. Replace only Ghost's social tags when supplying

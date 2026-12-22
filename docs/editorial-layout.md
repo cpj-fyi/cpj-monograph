@@ -57,6 +57,18 @@ Preserve this ordering: associate each section's references while all footnote s
 
 `initReadingTimeRecalc()` updates `[data-reading-time]` on post pages at 275 words per minute. It clones the post body and removes `.cpj-no-count` descendants before counting. Wrap charts, data tiles, and other substantial non-prose embeds in `.cpj-no-count` when they should not inflate reading time. This affects the post-page count; it does not add reading-time overlays to cards.
 
+## Essay figures
+
+Essay graphics are Ghost HTML cards (`cpj-orgchart`, `cpj-mgr`, `cpj-doer`, `cpj-multi`, `cpj-cal`, `cpj-calt`, `cpj-stats`, `cpj-network`, `cpj-time`, `cpj-pv`, `cpj-mc`, `cpj-compare`), each with its own `<style>` block. `assets/css/essay-figures.css`, loaded on posts and pages, re-skins them in the monograph system without editing the posts. Its selectors start with `.content` so they outrank the cards' own rules.
+
+- Each covered card sits on a Ground panel with an automatic "Fig. N" label and an ink rule.
+- Colour carries the argument. Activity tiles and calendars map `data-cat` to three tones: yellow for making (`ip1`–`ip4`, `diagnosing`, `scoping`, `recruiting`), rule grey for coordinating (`meeting`, `status`, `silomtgs`, `silo`, `switching`), and a hatch on paper for not working (`break`, `login`, `computer`). Calendar legends are reordered by tone.
+- Traditional structures are ink or grey. Multidisciplinary ones are yellow. `initEssayFigures()` in `main.js` adds `.is-multi` to any `*-rowlabel` cell whose text contains "multi".
+- The Monte Carlo chart's bars and mean lines are recoloured through attribute selectors on the fills its script writes.
+- Numbers use the text face with lining figures; labels use the UI face.
+
+A new card gets the same treatment when it reuses these class names and `data-cat` values. Keep the `.cpj-no-count` wrapper on it. Cards in other essays with other class names (for example `cpj-curve`, `cpj-heat`, `cpj-kerala`) are not covered yet.
+
 ## Native chapter resources
 
 Resource cards use `.hp-native-resource` and `data-hp-native-resource`. Their fonts and container rules are deliberately independent of editorial heading overrides. Keep their content in Ghost HTML cards so access controls remain intact. Removing duplicate resource code injection should preserve Paperdeck and unrelated scripts or styles.

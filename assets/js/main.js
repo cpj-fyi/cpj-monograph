@@ -22,6 +22,7 @@
         initSubscriberCount();
         initRetailerTracking();
         initPostExtras();   // footnotes + sidenotes + math, in order
+        initEssayFigures();
         initEverything();
         document.querySelector('[data-open-search]')?.addEventListener('click', e => {
             const trigger = document.getElementById('search-trigger');
@@ -1062,6 +1063,16 @@
         });
     }
 
+
+    /**
+     * Essay figure cards label each structure in a *-rowlabel cell. Marks the
+     * multidisciplinary rows so essay-figures.css can set them in yellow.
+     */
+    function initEssayFigures() {
+        document.querySelectorAll('.content .cpj-no-count [class$="-rowlabel"]').forEach(function (el) {
+            if (/multi/i.test(el.textContent)) el.classList.add('is-multi');
+        });
+    }
 
     // Count original prose before math rendering or sidenote duplication.
     function proseWords(root) {
