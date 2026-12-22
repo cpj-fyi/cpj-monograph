@@ -390,18 +390,53 @@
         const patterns = window.cpjPatterns;
         if (!patterns) return;
         const byPath = new Map(Object.entries(patterns).map(([n, p]) => [p.url, n]));
-        const seen = new Set();
-        body.querySelectorAll('.content p a[href]').forEach(link => {
-            if (link.closest('aside,figure,.kg-card')) return;
+        const content = body.querySelector('.content');
+        if (!content) return;
+        const anchors = new Map();
+        // Prefer the author's actual link over the editorial excerpt.
+        content.querySelectorAll('a[href]').forEach(link => {
+            if (link.closest('figure,.kg-bookmark-card,.sidenote-ref')) return;
             let url;
             try { url = new URL(link.href); } catch { return; }
             const path = url.pathname.replace(/\/?$/, '/');
             const short = url.hostname === 'hd-pt.com' && path.match(/^\/(\d{1,2})\/$/);
             const n = short ? String(Number(short[1])) :
-                [location.hostname, 'cpj.fyi', 'www.cpj.fyi'].includes(url.hostname) && byPath.get(path);
-            if (!patterns[n] || seen.has(n)) return;
-            seen.add(n);
-            const para = link.closest('p');
+                [location.hostname,'cpj.fyi','www.cpj.fyi'].includes(url.hostname) && byPath.get(path);
+            if (patterns[n] && !anchors.has(n)) anchors.set(n, link);
+        });
+        const normalize = text => text.toLowerCase().replace(/\s+/g, ' ').trim();
+        const blocks = [...content.querySelectorAll('p,li,h2,h3,h4,blockquote')];
+        const band = body.parentElement.querySelector('.mono-patterns');
+        band?.querySelectorAll('[data-anchor]').forEach(row => {
+            const n = row.dataset.pattern;
+            if (anchors.has(n)) return;
+            const phrase = normalize(row.dataset.anchor);
+            const block = blocks.find(el => normalize(el.textContent).includes(phrase));
+            if (block) anchors.set(n, block);
+        });
+
+        // Future essays can use plain chapter links without adding internal tags.
+        if (anchors.size && !band) {
+            const section = document.createElement('section');
+            section.className = 'mono-band mono-band-ground mono-patterns';
+            section.innerHTML = '<div class="mono-wrap mono-row"><h2 class="mono-label mono-row-label">Patterns in this essay</h2><div class="mono-row-body mono-list"></div></div>';
+            for (const n of [...anchors.keys()].sort((a,b) => a-b)) {
+                const link = document.createElement('a');
+                link.className = 'mono-list-item';
+                link.href = patterns[n].url;
+                link.innerHTML = '<span class="mono-label"></span><span class="mono-list-title"></span>';
+                link.firstChild.textContent = n.padStart(2,'0');
+                link.lastChild.textContent = patterns[n].name;
+                section.querySelector('.mono-list').append(link);
+            }
+            body.after(section);
+        }
+        for (const [n, target] of anchors) {
+            const footnote = target.closest('aside.sidenote');
+            const ref = footnote?.dataset.fnref;
+            const marker = ref && [...content.querySelectorAll('[data-fnmarker]')].find(el => el.dataset.fnmarker === ref);
+            const para = (marker || target).closest('p,li,h2,h3,h4,blockquote');
+            if (!para || (footnote && !marker)) continue;
             const note = document.createElement('aside');
             note.className = 'mono-pattern-note';
             note.patternAnchor = para;
@@ -409,10 +444,12 @@
             a.href = patterns[n].url;
             a.textContent = 'Pattern ' + n + ' · ' + patterns[n].name;
             note.append(a);
+            // Keep lists valid and preserve the author’s footnote association.
             let after = para;
+            while (after.parentElement && after.parentElement !== content) after = after.parentElement;
             while (after.nextElementSibling?.matches('aside.sidenote,.mono-pattern-note')) after = after.nextElementSibling;
             after.after(note);
-        });
+        }
     }
 
     function initSidenotes() {

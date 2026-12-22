@@ -5,6 +5,7 @@ const hbs = require('handlebars').create();
 hbs.registerHelper('has',function(o) {
     return o.hash.tag.split(',').some(t=>this.tags.includes(t)) ? o.fn(this) : o.inverse(this);
 });
+hbs.registerHelper('match',function(a,b,o) {return a===b ? o.fn(this) : o.inverse(this)});
 const render = hbs.compile(readFileSync('partials/patterns.hbs','utf8'));
 test('untagged essays have no empty band',()=>assert.equal(render({tags:['essays']}).trim(),''));
 test('pattern tags resolve all 75 canonical destinations with JS off',()=>{
@@ -19,4 +20,18 @@ test('pattern tags resolve all 75 canonical destinations with JS off',()=>{
 test('both spellings of one tag and a second tag produce exactly two rows',()=>{
     const html=render({tags:['#pattern-1','#pattern-01','#pattern-13']});
     assert.equal(html.split('<a ').length,3);
+});
+test('archive assignments render once and preserve canonical destinations without JS',()=>{
+    const chapters = JSON.parse(readFileSync('scripts/fixtures/chapters.json')).slice(3);
+    for(const [slug,refs] of Object.entries(JSON.parse(readFileSync('scripts/essay-patterns.json')))){
+        const html=render({slug,tags:['essays']});
+        assert.equal(html.split('<section').length,2,slug);
+        assert.equal(html.split('<a ').length-1,Object.keys(refs).length,slug);
+        for(const n of Object.keys(refs))assert.ok(html.includes('href="'+chapters[n-1].url+'"'),slug);
+    }
+});
+test('editor-selected tags supersede the archive list',()=>{
+    const html=render({slug:'two-camps',tags:['essays','#pattern-13']});
+    assert.equal(html.split('<a ').length,2);
+    assert.match(html,/Network of Teams/);
 });

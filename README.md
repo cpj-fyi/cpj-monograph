@@ -6,7 +6,7 @@ The theme uses Handlebars, plain CSS, and browser JavaScript; production assets 
 
 ## Install on Ghost
 
-1. `npm run package`, then upload `dist/cpj-monograph-2.1.1.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
+1. `npm run package`, then upload `dist/cpj-monograph-2.2.0.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
 2. Upload `routes.yaml` (Settings → Labs → Routes). The homepage now uses `home.hbs`.
 3. Pages: set the About page's template to **About** and a `/work/` page (Rooms) to **Work**. Their excerpt is the hero line, the feature image is the portrait or screenshot.
 4. Feature the essays that make up the canon. The homepage and Essays index list featured essays.
@@ -176,3 +176,9 @@ Upload the theme ZIP to Ghost. Existing routes and redirects stay put. Check the
 - **Contact and Talks.** Retain their custom templates. Verify a receipt enquiry on staging with the worker connected. The topic is sent in JSON and prefixed to the message for workers that ignore extra fields.
 - **Footer.** Verify the secondary navigation in Ghost. Links now use each navigation item's URL directly.
 - **QA.** Run npm test, npm run validate, npm run test:reader and npm run test:pages. The latter writes fixture screenshots under dist/previews. Browser fixtures mock Ghost data, the clipboard and contact endpoint. Check member sessions, real delivery and site injection separately.
+
+## Essay references in 2.2
+
+For new essays, link to a chapter or hd-pt.com/13 in the prose. The theme adds a note at the first reference and builds a numbered list below the essay. For a server-rendered list or a different selection, add internal Ghost tags such as #pattern-13. A set of pattern tags replaces the entire curated list on that post. Inline chapter links still get notes.
+
+The archive index in scripts/essay-patterns.json maps a published slug to pattern numbers and short verbatim text anchors. Run node scripts/patterns.mjs after editing it, then run npm test and package the theme. A changed passage loses its note if its anchor disappears, but the listed chapter stays. No post body, publication timestamp or subscriber email is involved.

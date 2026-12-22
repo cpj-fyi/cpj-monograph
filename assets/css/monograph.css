@@ -890,3 +890,17 @@ blockquote.kg-blockquote-alt {
     .mono-about .content table { table-layout: auto; }
     .mono-about .content :is(th,td):last-child { width: 33%; }
 }
+
+/* Keep the chapter number alongside its name, even on small screens. */
+.mono-patterns .mono-list-item {
+    grid-template-columns: 3ch minmax(0,1fr);
+    gap: 20px;
+    align-items: baseline;
+    min-height: 48px;
+}
+.mono-patterns .mono-label { color: var(--ink); }
+.mono-pattern-note a { display: inline-block; min-height: 24px; }
+@media (max-width:1199px) {
+    .mono-pattern-note { padding: 0; margin: 12px 0 24px; }
+    .mono-pattern-note a { display: flex; align-items: center; min-height: 44px; }
+}
