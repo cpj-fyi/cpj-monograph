@@ -21,8 +21,8 @@
         initCommentCounts();
         initSubscriberCount();
         initRetailerTracking();
+        initEssayFigures(); // before reading time: wraps loose figure cards
         initPostExtras();   // footnotes + sidenotes + math, in order
-        initEssayFigures();
         initEverything();
         document.querySelector('[data-open-search]')?.addEventListener('click', e => {
             const trigger = document.getElementById('search-trigger');
@@ -1065,11 +1065,203 @@
 
 
     /**
-     * Essay figure cards label each structure in a *-rowlabel cell. Marks the
-     * multidisciplinary rows so essay-figures.css can set them in yellow.
+     * Essay figures are Ghost HTML cards with their own <style> blocks and,
+     * sometimes, scripts that draw SVG. essay-figures.css re-skins the cards it
+     * names (FIGURE_CSS_COVERED). Every other card is recoloured here: the old
+     * red / purple / pink palette in its styles, inline styles and SVG paint is
+     * mapped onto the monograph palette, property by property, and a
+     * MutationObserver repeats that for anything its own script redraws.
+     * Loose cards are wrapped in .cpj-no-count so they stay out of the
+     * reading time, and cpj-* cards get the numbered figure frame.
      */
+    var FIGURE_ROOTS = '[class^="cpj-"]:not(.cpj-no-count), [class^="hx-"]';
+    var FIGURE_CSS_COVERED = /^cpj-(orgchart|mgr|doer|multi|calt?|stats|network|time|pv|mc|compare)$/;
+    // Paint for [fills and backgrounds, text and borders, SVG strokes]. The
+    // old red accent becomes yellow wherever it is a mark, ink where it is text.
+    var FIGURE_PALETTE = {
+        'ff3252': ['#FFD400', '#111111', '#FFD400'], 'e02545': ['#E6BF00', '#111111', '#E6BF00'],
+        'e9306b': ['#9A9A9A', '#555555', '#9A9A9A'], 'd83586': ['#9A9A9A', '#555555', '#9A9A9A'],
+        'bd31bf': ['#7A7A7A', '#555555', '#7A7A7A'], '9f36ce': ['#555555', '#555555', '#555555'],
+        '8438f2': ['#555555', '#555555', '#555555'],
+        'ffb8c2': ['#FFE466', '#555555', '#FFE466'], 'ffd9df': ['#FFF2B3', '#555555', '#FFF2B3'],
+        'ffd400': ['#FFD400', '#111111', '#FFD400'], 'e6bf00': ['#E6BF00', '#111111', '#E6BF00'],
+        'ffe466': ['#FFE466', '#555555', '#FFE466'], 'fff2b3': ['#FFF2B3', '#555555', '#FFF2B3'],
+        'fff5f6': ['#F2F2F2', '#555555', '#C8C8C8'],
+        'c5a6f0': ['#BDBDBD', '#555555', '#BDBDBD'], 'e0ccf0': ['#DADADA', '#555555', '#DADADA'],
+        'f4ecd0': ['#FFFFFF', '#555555', '#C8C8C8'], 'f8f8f8': ['#F2F2F2', '#F2F2F2', '#F2F2F2'],
+        '1a1a1a': ['#111111', '#111111', '#111111'], '222222': ['#111111', '#111111', '#111111'],
+        '666666': ['#555555', '#555555', '#555555']
+    };
+    var PAINT_FILL = 0, PAINT_TEXT = 1, PAINT_STROKE = 2;
+    var HEX = /#([0-9a-f]{6}|[0-9a-f]{3})\b/gi;
+    var LIGHT_ON = /^#(ffd400|e6bf00|ffe466|fff2b3|ffffff|f2f2f2|dadada|bdbdbd)$/i;
+
+    // Any other saturated colour (a script's interpolated ramp, say) becomes
+    // a grey of similar lightness: light for fills, dark for lines and text.
+    function figureGrey(r, g, b, kind) {
+        if (Math.max(r, g, b) - Math.min(r, g, b) < 40) return null;
+        var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        var v = Math.round(kind === PAINT_FILL ? 150 + 90 * lum : 60 + 80 * lum);
+        var h = ('0' + v.toString(16)).slice(-2);
+        return '#' + h + h + h;
+    }
+
+    function figurePaint(value, kind) {
+        return String(value).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/gi, function (m, r, g, b, a) {
+            var h = [r, g, b].map(function (n) { return ('0' + (+n).toString(16)).slice(-2); }).join('');
+            var hit = FIGURE_PALETTE[h];
+            if (hit) return a ? m.replace(/\d+\s*,\s*\d+\s*,\s*\d+/, hexToRgb(hit[kind])) : hit[kind];
+            var grey = figureGrey(+r, +g, +b, kind);
+            return grey ? (a ? m.replace(/\d+\s*,\s*\d+\s*,\s*\d+/, hexToRgb(grey)) : grey) : m;
+        }).replace(HEX, function (m, h) {
+            if (h.length === 3) h = h.replace(/./g, '$&$&');
+            var hit = FIGURE_PALETTE[h.toLowerCase()];
+            if (hit) return hit[kind];
+            return figureGrey(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4), 16), kind) || m;
+        });
+    }
+
+    function hexToRgb(hex) {
+        var n = parseInt(hex.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+    }
+
+    function paintKind(prop) {
+        prop = prop.trim().toLowerCase();
+        if (/^(fill|background|background-color|background-image|stop-color|box-shadow)$/.test(prop)) return PAINT_FILL;
+        if (prop === 'stroke') return PAINT_STROKE;
+        return PAINT_TEXT;
+    }
+
+    // Recolour one declaration list; keeps text legible on a newly light fill.
+    // textual: the rule styles SVG text, so its fill is a text colour.
+    // plate: the rule styles the card itself, so a red ground becomes an ink plate.
+    function figureDeclarations(body, textual, plate) {
+        var turnedLight = false, yellowStroke = false;
+        var out = body.replace(/([a-z-]+)(\s*:\s*)([^;{}]+)/gi, function (m, prop, sep, value) {
+            if (/^font-family$/i.test(prop) && /-apple-system|system-ui|Segoe UI/.test(value)) {
+                return prop + sep + "var(--font-ui)";
+            }
+            if (!/#[0-9a-f]{3}|rgb\(/i.test(value)) return m;
+            var kind = paintKind(prop);
+            if (textual && kind === PAINT_FILL && /^\s*fill$/i.test(prop)) kind = PAINT_TEXT;
+            var next = figurePaint(value, kind);
+            if (plate && kind === PAINT_FILL && /^\s*#(ff3252|e02545)\s*$/i.test(value)) return prop + sep + '#111111';
+            // The old red-to-purple arc gradient becomes plain yellow.
+            if (kind === PAINT_FILL && /gradient\(/i.test(value) && /#ff3252|#e02545/i.test(value)) {
+                next = 'linear-gradient(#FFD400, #FFD400)';
+            }
+            if (kind === PAINT_STROKE && next !== value && /#(FFD400|E6BF00)/i.test(next)) yellowStroke = true;
+            if (kind === PAINT_FILL && next !== value && /#ff3252|#e02545|#ffb8c2/i.test(value)) turnedLight = true;
+            return prop + sep + next;
+        });
+        if (yellowStroke) {
+            var weighted = false;
+            out = out.replace(/(stroke-width\s*:\s*)([\d.]+)(px)?/i, function (m, pre, n, px) {
+                weighted = true;
+                return pre + Math.max(parseFloat(n), 2.5) + (px || '');
+            });
+            if (!weighted) out = out.replace(/;?\s*$/, '; stroke-width: 2.5px;');
+        }
+        if (turnedLight) {
+            if (/(^|[;\s])color\s*:/i.test(out)) {
+                out = out.replace(/(^|[;\s])color(\s*:\s*)(#fff\b|#ffffff\b|white\b)/gi, '$1color$2#111111');
+            } else {
+                out = out.replace(/;?\s*$/, '; color: #111111;');
+            }
+        }
+        return out;
+    }
+
+    function figureCss(css, rootClasses) {
+        return css.replace(/([^{}]*)\{([^{}]*)\}/g, function (m, selector, body) {
+            var textual = /\btext\b|label|title|axis|tick|caption|note|annot/i.test(selector);
+            var plate = (rootClasses || []).some(function (c) {
+                return selector.split(',').some(function (part) { return part.trim() === '.' + c; });
+            });
+            return selector + '{' + figureDeclarations(body, textual, plate) + '}';
+        });
+    }
+
+    function recolourNode(el, rootClasses) {
+        if (el.nodeType !== 1) return;
+        if (el.tagName === 'STYLE') {
+            var css = figureCss(el.textContent, rootClasses);
+            if (css !== el.textContent) el.textContent = css;
+            return;
+        }
+        var isText = /^(text|tspan|textPath)$/.test(el.tagName);
+        ['fill', 'stroke', 'stop-color', 'color'].forEach(function (attr) {
+            var v = el.getAttribute(attr);
+            if (!v || !/#|rgb\(/i.test(v)) return;
+            var kind = attr === 'stroke' ? PAINT_STROKE : (attr === 'color' || isText) ? PAINT_TEXT : PAINT_FILL;
+            var next = figurePaint(v, kind);
+            if (next === v) return;
+            el.setAttribute(attr, next);
+            // A yellow hairline needs weight to hold up on a light ground.
+            if (attr === 'stroke' && /^#(FFD400|E6BF00)$/i.test(next) && !el.dataset.figWeighted) {
+                var w = parseFloat(el.getAttribute('stroke-width') || getComputedStyle(el).strokeWidth) || 1;
+                if (w < 2.5) el.setAttribute('stroke-width', '2.5');
+                el.dataset.figWeighted = '1';
+            }
+        });
+        // SVG text coloured yellow by a stylesheet rule reads as ink instead.
+        if (isText && /^rgb\(2(55|30), (212|191), 0\)$/.test(getComputedStyle(el).fill)) {
+            el.style.fill = '#111111';
+        }
+        // A label drawn in white on a former red mark stays readable.
+        if (el.tagName === 'text' && /^(#fff|#ffffff|white)$/i.test(el.getAttribute('fill') || '')) {
+            var mark = el.previousElementSibling;
+            if (mark && LIGHT_ON.test(mark.getAttribute('fill') || '')) el.setAttribute('fill', '#111111');
+        }
+        var style = el.getAttribute('style');
+        if (style && /#|rgb\(|-apple-system/i.test(style)) {
+            var nextStyle = figureDeclarations(style);
+            if (nextStyle !== style) el.setAttribute('style', nextStyle);
+        }
+    }
+
+    function recolourFigure(root) {
+        var rootClasses = (root.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+        var paint = function (el) { recolourNode(el, rootClasses); };
+        paint(root);
+        root.querySelectorAll('*').forEach(paint);
+        if (!('MutationObserver' in window)) return;
+        new MutationObserver(function (records) {
+            records.forEach(function (r) {
+                if (r.type === 'attributes') { paint(r.target); return; }
+                if (r.type === 'characterData') {
+                    if (r.target.parentNode && r.target.parentNode.tagName === 'STYLE') paint(r.target.parentNode);
+                    return;
+                }
+                r.addedNodes.forEach(function (n) {
+                    if (n.nodeType !== 1) return;
+                    paint(n);
+                    n.querySelectorAll('*').forEach(paint);
+                });
+            });
+        }).observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['fill', 'stroke', 'stop-color', 'style'] });
+    }
+
     function initEssayFigures() {
-        document.querySelectorAll('.content .cpj-no-count [class$="-rowlabel"]').forEach(function (el) {
+        var content = document.querySelector('.post-body .content, .content');
+        if (!content) return;
+        content.querySelectorAll(':scope > ' + FIGURE_ROOTS.split(', ').join(', :scope > ')).forEach(function (root) {
+            var wrap = document.createElement('div');
+            wrap.className = 'cpj-no-count';
+            root.before(wrap);
+            wrap.appendChild(root);
+        });
+        content.querySelectorAll(':scope > .cpj-no-count').forEach(function (wrap) {
+            var root = wrap.firstElementChild;
+            if (!root || !root.matches(FIGURE_ROOTS)) return;
+            // hx-* cards are wide typographic breakouts drawn for this site:
+            // recolour them, but leave them unframed.
+            if (root.matches('[class^="cpj-"]')) wrap.classList.add('mono-fig');
+            var covered = (root.getAttribute('class') || '').split(/\s+/).some(function (c) { return FIGURE_CSS_COVERED.test(c); });
+            if (!covered) recolourFigure(root);
+        });
+        content.querySelectorAll('.cpj-no-count [class$="-rowlabel"]').forEach(function (el) {
             if (/multi/i.test(el.textContent)) el.classList.add('is-multi');
         });
     }

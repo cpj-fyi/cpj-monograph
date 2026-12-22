@@ -384,7 +384,7 @@ body.page-template-custom-about .nav-about {
    ========================================================================== */
 
 .content { font: 400 20px/1.7 var(--font-text); }
-.content p, .content li { font-size: inherit; }
+.content :is(p, li):not(.cpj-no-count *) { font-size: inherit; }
 
 .content a {
     color: var(--ink);

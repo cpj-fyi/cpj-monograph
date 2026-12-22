@@ -13,8 +13,10 @@
      hatch   not working (breaks, log-ins, tool problems)
    Traditional structures read in grey, multidisciplinary ones in yellow.
 
-   Covered cards: cpj-orgchart, cpj-mgr, cpj-doer, cpj-multi, cpj-cal,
+   Cards styled here: cpj-orgchart, cpj-mgr, cpj-doer, cpj-multi, cpj-cal,
    cpj-calt, cpj-stats, cpj-network, cpj-time, cpj-pv, cpj-mc, cpj-compare.
+   Every other cpj-* or hx-* card is recoloured by initEssayFigures() in
+   main.js, which also marks each figure wrapper .mono-fig for the frame.
    Keep the .cpj-no-count wrapper on every card so reading time ignores it.
    ========================================================================== */
 
@@ -23,14 +25,14 @@
     counter-reset: essay-fig;
 }
 
-.content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)) {
+.content .cpj-no-count:is(.mono-fig, :has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare))) {
     counter-increment: essay-fig;
     margin: 40px 0;
     padding: 18px 22px 24px;
     background: var(--ground);
 }
 
-.content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare))::before {
+.content .cpj-no-count:is(.mono-fig, :has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)))::before {
     content: "Fig. " counter(essay-fig);
     display: block;
     margin-bottom: 18px;
@@ -40,6 +42,10 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink);
+}
+
+.content .mono-fig > [class^="cpj-"] {
+    font-family: var(--font-ui);
 }
 
 .content :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare) {
@@ -161,7 +167,7 @@
 .content .cpj-mc-control input:focus { outline-color: var(--ink); }
 
 @media (max-width: 640px) {
-    .content .cpj-no-count:has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)) {
+    .content .cpj-no-count:is(.mono-fig, :has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare))) {
         margin: 32px -16px;
         padding: 16px 16px 20px;
     }

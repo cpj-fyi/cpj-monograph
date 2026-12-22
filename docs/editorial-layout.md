@@ -67,7 +67,17 @@ Essay graphics are Ghost HTML cards (`cpj-orgchart`, `cpj-mgr`, `cpj-doer`, `cpj
 - The Monte Carlo chart's bars and mean lines are recoloured through attribute selectors on the fills its script writes.
 - Numbers use the text face with lining figures; labels use the UI face.
 
-A new card gets the same treatment when it reuses these class names and `data-cat` values. Keep the `.cpj-no-count` wrapper on it. Cards in other essays with other class names (for example `cpj-curve`, `cpj-heat`, `cpj-kerala`) are not covered yet.
+A new card gets the same treatment when it reuses these class names and `data-cat` values. Keep the `.cpj-no-count` wrapper on it.
+
+Every other card whose root class starts with `cpj-` or `hx-` is recoloured at runtime by `initEssayFigures()` in `main.js`, which runs before the reading-time count:
+
+- A card placed directly in the post body without a wrapper is wrapped in `.cpj-no-count`, so it stays out of the reading time. `cpj-*` wrappers get `.mono-fig` and the numbered frame. `hx-*` cards are wide typographic breakouts and stay unframed.
+- Colours are mapped property by property in the card's `<style>` blocks, inline styles and SVG paint attributes. The old red becomes yellow for fills and strokes and ink for text; the purples and pinks become greys; the pale red and purple tints become yellow and grey tints; cream becomes paper. Any other saturated colour (an interpolated ramp, for example) becomes a grey of similar lightness.
+- A red ground on the card's own root rule becomes an ink plate. A red-to-purple gradient becomes flat yellow. Text that would sit white on new yellow is set in ink, and SVG text that a stylesheet turns yellow is set in ink.
+- Yellow strokes thinner than 2.5px are thickened to 2.5px so they hold up on a light ground.
+- A MutationObserver repeats the mapping when a card's own script redraws, so interactive charts keep the palette.
+
+To restyle a card by hand instead, add it to `essay-figures.css` and to `FIGURE_CSS_COVERED` in `main.js`.
 
 ## Native chapter resources
 
