@@ -1,7 +1,7 @@
 {
   "name": "cpj-monograph",
   "description": "Monograph: the Ghost theme for cpj.fyi, essays and books by Clay Parker Jones",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "MIT",
   "author": {
     "name": "Clay Parker Jones",
@@ -31,6 +31,10 @@
         "type": "text",
         "default": "Hidden Patterns",
         "description": "The title of your book"
+      },
+      "past_audiences": {
+        "type": "text",
+        "description": "Optional sentence about past speaking audiences on About"
       },
       "book_description": {
         "type": "text",
@@ -78,6 +82,7 @@
     "validate": "gscan .",
     "preview": "node scripts/preview.mjs",
     "test:reader": "node scripts/test-reader.mjs",
+    "test:pages": "node scripts/test-pages.mjs",
     "package": "node scripts/package.mjs",
     "preview:pages": "node scripts/preview-pages.mjs"
   },

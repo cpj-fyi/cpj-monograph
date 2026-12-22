@@ -45,3 +45,86 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+// Keep Ghost's original content readable before enhancement and without JS.
+document.addEventListener('DOMContentLoaded', () => {
+    const content = document.querySelector(':is(.mono-about,.mono-press,.mono-work) .content');
+    if (!content) return;
+    const original = content.closest('section');
+    let tail = original;
+    const title = node => node.textContent.trim().toLowerCase();
+    function band(heading, nodes, tone) {
+        const section = document.createElement('section');
+        section.className = 'mono-band mono-band-' + tone;
+        section.innerHTML = '<div class="mono-wrap mono-row"><div class="mono-row-body post-body"><div class="content mono-prose"></div></div></div>';
+        heading.className = 'mono-label mono-row-label';
+        section.firstChild.prepend(heading);
+        section.querySelector('.content').append(...nodes);
+        tail.after(section);
+        tail = section;
+    }
+    if (content.closest('.mono-about')) {
+        const before = [...content.querySelectorAll('h2')].find(h => title(h) === 'before');
+        const table = before?.nextElementSibling || before?.parentElement.closest('.kg-card')?.nextElementSibling;
+        if (table?.matches('table,figure:has(table),.kg-table-card')) band(before, [table], 'ground');
+    }
+    if (content.closest('.mono-press')) {
+        content.querySelectorAll('h3').forEach(h => {
+            const bio = h.nextElementSibling;
+            if (!/^(one line|50 words|150 words)$/.test(title(h)) || !bio?.matches('p') || !navigator.clipboard?.writeText) return;
+            const btn = document.createElement('button');
+            btn.className = 'mono-btn';
+            btn.textContent = 'Copy';
+            btn.setAttribute('aria-label', 'Copy ' + h.textContent);
+            const status = document.createElement('span');
+            status.setAttribute('role', 'status');
+            bio.after(btn, status);
+            btn.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(bio.innerText.trim());
+                    btn.textContent = status.textContent = 'Copied';
+                    status.className = 'mono-copy-status';
+                } catch {
+                    status.textContent = ' Select the bio and copy it manually.';
+                }
+                btn.disabled = true;
+                setTimeout(() => { btn.disabled = false; btn.textContent = 'Copy'; status.textContent = status.className = ''; }, 2000);
+            };
+        });
+        content.querySelectorAll('.kg-file-card a').forEach(a => {
+            a.setAttribute('download', '');
+            const label = document.createElement('span');
+            label.textContent = 'Download';
+            a.append(label);
+        });
+    }
+    if (content.closest('.mono-work')) {
+        const buttons = [...content.querySelectorAll('.kg-button-card a')].slice(0, 2);
+        const actions = document.createElement('div');
+        actions.className = 'mono-actions';
+        buttons.forEach((link, i) => {
+            const card = link.closest('.kg-button-card');
+            link.className = 'mono-btn mono-btn-' + (i ? 'ghost' : 'yellow');
+            actions.append(link);
+            card.remove();
+        });
+        if (buttons.length) document.querySelector('.mono-work header .mono-row-body').append(actions);
+        const steps = [...content.querySelectorAll('h2')].find(h => title(h) === 'how it works')?.nextElementSibling;
+        if (steps?.matches('ol')) steps.classList.add('mono-steps');
+    }
+    // Split only recognized editorial sections. Preserve intervening blocks.
+    const press = content.closest('.mono-press');
+    const headings = press ? 'h2,h3' : 'h2';
+    const sections = press ? ['portraits','facts'] : ['how it works','why i made it'];
+    if (!content.closest('.mono-about')) content.querySelectorAll(headings).forEach(h => {
+        if (!sections.includes(title(h))) return;
+        const nodes = [];
+        for (let n = h.nextSibling; n; n = n.nextSibling) {
+            if (n.matches?.(headings) && sections.includes(title(n))) break;
+            nodes.push(n);
+        }
+        if (nodes.some(n => n.nodeType === 1 || n.textContent.trim())) band(h, nodes, title(h) === 'facts' ? 'paper' : 'ground');
+        else h.remove();
+    });
+    if (!content.textContent.trim() && !content.querySelector('img,iframe,video,audio,hr,svg')) original.hidden = true;
+});

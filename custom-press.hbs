@@ -1,0 +1,14 @@
+{{!< default}}
+{{#post}}
+<article class="page mono-page mono-press {{post_class}}">
+    {{> "mono-hero" label="Press" heading=title dek=custom_excerpt}}
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Bios</p>
+            <div class="mono-row-body post-body">
+                <div class="content mono-prose" data-pagefind-body>{{content}}</div>
+            </div>
+        </div>
+    </section>
+</article>
+{{/post}}

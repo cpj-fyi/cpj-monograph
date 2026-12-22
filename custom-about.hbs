@@ -55,9 +55,14 @@
         <div class="mono-wrap mono-row">
             <p class="mono-label mono-row-label" id="mono-about-press">For press,<br>publishers<br>and boards</p>
             <div class="mono-row-body mono-triad">
-                <div><h3 class="mono-display-xs">Talks</h3><p>A few a year, on organization design and Hidden Patterns.</p><a href="{{@site.url}}/talks/">See talks</a></div>
+                {{#get "pages" filter="slug:press" limit="1"}}
+                    {{#foreach pages}}
+                        <div><h3 class="mono-display-xs">Bios and portraits</h3><p>Short and long biographies, photos and credits.</p><a href="{{url}}">Press kit</a></div>
+                    {{/foreach}}
+                {{/get}}
+                <div><h3 class="mono-display-xs">Talks</h3><p>A few a year, on organization design and Hidden Patterns. {{@custom.past_audiences}}</p><a href="{{@site.url}}/talks/">See talks</a></div>
                 <div><h3 class="mono-display-xs">Writing</h3><p>Essays since 2006, five to ten a year now.</p><a href="{{@site.url}}/essays/">Read the essays</a></div>
-                <div><h3 class="mono-display-xs">Contact</h3><p>For speaking, writing and book enquiries. Views here are Clay's own.</p><a href="{{@site.url}}/contact/">Get in touch</a></div>
+                <div><h3 class="mono-display-xs">Contact</h3><p>For speaking, writing and book enquiries. Not for OpenAI business. Views here are Clay's own.</p><a href="{{@site.url}}/contact/">Get in touch</a></div>
             </div>
         </div>
     </section>

@@ -838,3 +838,55 @@ blockquote.kg-blockquote-alt {
 @media (max-width: 768px) {
     .mono-buy { padding-top: 42px; }
 }
+
+/* Editorial pages and contact forms */
+.mono-band [id], #making-notes, #booking { scroll-margin-top: 96px; }
+.mono-band[hidden] { display: none; }
+.mono-about .mono-triad { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.mono-triad a { display: inline-flex; align-items: center; min-height: 44px; }
+.mono-about .content table { width: 100%; table-layout: fixed; border-collapse: collapse; font: 400 17px/1.4 var(--font-ui); }
+.mono-about .content :is(th,td) { padding: 16px 8px 16px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; border: 0; border-top: 1px solid var(--rule); }
+.mono-about .content :is(th,td):first-child { width: 23%; font-size: 14px; }
+.mono-about .content :is(th,td):last-child { width: 29%; font-weight: 600; }
+.mono-press .kg-file-card a, .mono-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.mono-press .kg-file-card a { justify-content: space-between; padding: 20px 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; font: 500 16px/1.5 var(--font-ui); overflow-wrap: anywhere; }
+.mono-press .kg-file-card-icon { display: none; }
+.mono-copy-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.mono-actions { margin-top: 28px; }
+.mono-work .content :is(.mono-steps,h2 + ol) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding: 0; list-style: none; }
+.mono-work .content :is(.mono-steps,h2 + ol) > li { border-top: 1px solid var(--ink); margin: 0; padding: 12px 0; font-size: 20px; overflow-wrap: anywhere; }
+.mono-work .content :is(.mono-steps,h2 + ol) > li::before { display: block; content: counter(list-item, decimal-leading-zero); font: 600 14px/1.4 var(--font-ui); margin-bottom: 16px; }
+.mono-pattern-note { border-top: 1px solid var(--ink); font: 500 14px/1.45 var(--font-ui); padding: 10px 0; min-height: 44px; }
+.mono-pattern-note a { color: var(--ink); }
+@media(min-width:1200px) {
+    .mono-pattern-note { position: absolute; width: 200px; right: -228px; margin: 0; }
+}
+.mono-years { display: flex; gap: 0 14px; flex-wrap: wrap; align-content: flex-start; }
+.mono-years a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 500 15px var(--font-ui); }
+.mono-years .archive-year-nav-sep { display: none; }
+#archive-list .archive-year-heading-text { font: 400 32px var(--font-display); }
+#archive-list .archive-year-heading-count { font: 400 14px var(--font-ui); }
+.mono-list .mono-topic { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+.mono-list-title { overflow-wrap: anywhere; }
+.mono-band .cf-wrapper { max-width: var(--measure); padding: 0; margin: 0; }
+.mono-band .cf-heading, .mono-band .cf-success-heading { margin: 0 0 12px; color: var(--ink); font: 400 36px/1.1 var(--font-display); }
+.mono-band :is(.cf-label,.cf-hint,.cf-subheading,.cf-success-text,.cf-error) { font: 400 16px/1.5 var(--font-ui); color: var(--ink); }
+.mono-band .cf-label { font-weight: 600; }
+.mono-band :is(.cf-input,.cf-textarea) { width: 100%; min-height: 46px; border: 1px solid var(--muted); border-radius: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.25 var(--font-ui); }
+.mono-band :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.mono-band .mono-btn:focus-visible { outline-color: var(--ink); }
+.mono-band-ink .mono-btn:focus-visible { outline-color: var(--paper); }
+@media(max-width:640px) {
+    .mono-work .content :is(.mono-steps,h2 + ol) { grid-template-columns: 1fr; gap: 12px; }
+    .mono-about .content table { font-size: 14px; }
+    .mono-about .content :is(th,td):first-child { width: 27%; font-size: 12px; }
+}
+/* Ghost's post_class also emits .post on custom pages. */
+.page.mono-page .mono-band .post-body { max-width: none; padding: 0; margin: 0; }
+.mono-page .mono-band .mono-prose > :first-child { margin-top: 0; }
+.mono-page .mono-band .mono-prose > :last-child { margin-bottom: 0; }
+.mono-work .mono-band:has(.mono-steps) .mono-prose { max-width: none; }
+@media (max-width: 640px) {
+    .mono-about .content table { table-layout: auto; }
+    .mono-about .content :is(th,td):last-child { width: 33%; }
+}
