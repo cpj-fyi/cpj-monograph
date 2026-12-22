@@ -43,7 +43,7 @@
       },
       "art_url": {
         "type": "text",
-        "default": "https://monafor.clay-893.workers.dev",
+        "default": "https://monafor-next.clay-893.workers.dev/monograph",
         "description": "Base URL of the monafor/art Worker (no trailing slash)."
       },
       "patternpulse_url": {
@@ -59,7 +59,7 @@
       },
       "home_intro": {
         "type": "text",
-        "default": "Clay Parker Jones has spent twenty years designing organizations: as a founder, consultant and now Head of Org Design at OpenAI.",
+        "default": "Clay Parker Jones has spent twenty years designing organizations: as a founder, consultant and head of org design at Airbnb.",
         "group": "homepage",
         "description": "One or two sentences under the headline"
       },
