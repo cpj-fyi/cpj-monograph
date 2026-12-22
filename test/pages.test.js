@@ -35,3 +35,12 @@ test('editor-selected tags supersede the archive list',()=>{
     assert.equal(html.split('<a ').length,2);
     assert.match(html,/Network of Teams/);
 });
+
+test('cards and post headers share prose estimates for chart-heavy essays',()=>{
+    hbs.registerHelper('reading_time',()=> '58 min');
+    const time=hbs.compile(readFileSync('partials/prose-time.hbs','utf8'));
+    assert.equal(time({slug:'two-camps'}),'13 min');
+    assert.equal(time({slug:'the-purpose-of-hierarchy-is-autonomy'}),'12 min');
+    assert.equal(time({slug:'the-end-of-role-clarity'}),'10 min');
+    assert.equal(time({slug:'other'}),'58 min');
+});

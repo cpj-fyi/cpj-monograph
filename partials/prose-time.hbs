@@ -1,0 +1,8 @@
+{{!-- Card contexts have no article DOM. Precompute exceptions at 275 wpm
+      from the public .content using proseWords in main.js. Also used as
+      the no-JS fallback on posts. --}}
+{{~#match slug "two-camps"~}}13 min
+{{~else~}}{{#match slug "the-purpose-of-hierarchy-is-autonomy"~}}12 min
+{{~else~}}{{#match slug "the-end-of-role-clarity"~}}10 min
+{{~else~}}{{reading_time minute="1 min" minutes="% min"}}
+{{~/match~}}{{/match}}{{/match~}}

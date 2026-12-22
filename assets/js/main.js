@@ -33,6 +33,7 @@
         var postBody = document.querySelector('.post-body');
         if (!postBody) return;
 
+        initReadingTimeRecalc();
         transformMarkdownImages(postBody);
         transformFootnotes(postBody);
         addPatternNotes(postBody);
@@ -41,7 +42,6 @@
             if (rendered && typeof positionSidenotes === 'function') {
                 positionSidenotes();
             }
-            initReadingTimeRecalc();
         });
     }
 
@@ -1062,27 +1062,19 @@
     }
 
 
-    /**
-     * Reading Time Recalculation
-     * Recomputes reading time client-side, excluding .cpj-no-count elements
-     * (embedded tiles, charts, and other non-prose content).
-     * Targets the [data-reading-time] span in the post meta header.
-     */
-    function initReadingTimeRecalc() {
-        var target = document.querySelector('[data-reading-time]');
-        if (!target) return;
-
-        var body = document.querySelector('.post-body, .gh-content, article .post-content');
-        if (!body) return;
-
-        var clone = body.cloneNode(true);
-        clone.querySelectorAll('.cpj-no-count').forEach(function (el) { el.remove(); });
-
-        var text = (clone.textContent || '').trim();
-        if (!text) return;
-        var words = text.split(/\s+/).filter(Boolean).length;
-        var minutes = Math.max(1, Math.round(words / 275));
-        target.textContent = minutes + ' min read';
+    // Count original prose before math rendering or sidenote duplication.
+    function proseWords(root) {
+        var copy = root.cloneNode(true);
+        copy.querySelectorAll('.cpj-no-count, script, style, template, noscript, svg, canvas, iframe, [hidden], .footnotes, .sidenote, .footnote-ref, .mono-pattern-note, .kg-bookmark-card, .kg-embed-card, .kg-signup-card').forEach(function (node) { node.remove(); });
+        copy.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6, br, td, th, figcaption').forEach(function (node) { node.after(' '); });
+        return (copy.textContent.match(/\S+/g) || []).length;
     }
 
+    function initReadingTimeRecalc() {
+        var target = document.querySelector('[data-reading-time]');
+        var body = document.querySelector('.post-body .content');
+        if (!target || !body || body.closest('.content-gated')) return;
+        var words = proseWords(body);
+        if (words) target.textContent = Math.max(1, Math.round(words / 275)) + ' min read';
+    }
 })();

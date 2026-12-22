@@ -1,5 +1,5 @@
 <a class="mono-card" href="{{url}}">
-    <span class="mono-card-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM YYYY"}}</time>{{#if reading_time}} · {{reading_time minute="1 min" minutes="% min"}}{{/if}}</span>
+    <span class="mono-card-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM YYYY"}}</time>{{#if reading_time}} · {{> "prose-time"}}{{/if}}</span>
     <span class="mono-card-title">{{title}}</span>
     {{#if custom_excerpt}}<span class="mono-card-dek">{{custom_excerpt}}</span>{{/if}}
 </a>
