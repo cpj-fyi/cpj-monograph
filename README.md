@@ -6,7 +6,7 @@ The theme uses Handlebars, plain CSS, and browser JavaScript; production assets 
 
 ## Install on Ghost
 
-1. `npm run package`, then upload `dist/cpj-monograph-2.0.0.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
+1. `npm run package`, then upload `dist/cpj-monograph-2.1.0.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
 2. Upload `routes.yaml` (Settings → Labs → Routes). The homepage now uses `home.hbs`.
 3. Pages: set the About page's template to **About** and a `/work/` page (Rooms) to **Work**. Their excerpt is the hero line, the feature image is the portrait or screenshot.
 4. Feature the essays that make up the canon. The homepage and Essays index list featured essays.
@@ -164,3 +164,15 @@ See [AGENTS.md](AGENTS.md) for implementation guidance and [editorial layout not
 ## License
 
 The theme package declares MIT. Bundled Source Serif 4 and Public Sans are under the SIL Open Font License 1.1; see `assets/fonts/monograph/`. Other bundled libraries retain their own notices.
+
+## Monograph 2.1 rollout
+
+Upload the theme ZIP to Ghost. Existing routes and redirects stay put. Check the homepage copy in Design before activation. The default book description is generic. Confirm the About contact disclaimer before publishing it.
+
+- **About.** Add an H2 called Before followed immediately by a three-column table (Years, Role, Organization). Use a single Markdown card for both. Confirm dates and credits. Set Past audiences in Design to a complete sentence or leave blank.
+- **Press.** Publish a public page at /press/ with the Press template. Use H3 headings One line, 50 words, 150 words, each followed by one paragraph. Under H3 Portraits add two Ghost file cards with full-resolution files and credits in their descriptions. Finish with H3 Facts. The link appears on About once the page exists. Copy requires HTTPS. With JS off, select text manually.
+- **Essays.** Add internal tags such as #pattern-13 and #pattern-14 to list chapters below an essay, including without JS. Inline chapter links and hd-pt.com/13 links in paragraphs trigger separate notes. The existing reader handles access. Regenerate with node scripts/patterns.mjs if chapter URLs or Buy index names change.
+- **Rooms.** Keep /work/ on the Work template. Add up to two Ghost button cards for Try Rooms and Read the making notes (#making-notes). Only include the second when there are notes. Follow H2 How it works with a three-item ordered list and H2 Why I made it with prose. Publish updates with only #notes-rooms. The newest 100 appear in the log. These are public posts with their own URLs. Hiding them from lists does not prevent indexing by search, external feeds or sitemap consumers.
+- **Contact and Talks.** Retain their custom templates. Verify a receipt enquiry on staging with the worker connected. The topic is sent in JSON and prefixed to the message for workers that ignore extra fields.
+- **Footer.** Verify the secondary navigation in Ghost. Links now use each navigation item's URL directly.
+- **QA.** Run npm test, npm run validate, npm run test:reader and npm run test:pages. The latter writes fixture screenshots under dist/previews. Browser fixtures mock Ghost data, the clipboard and contact endpoint. Check member sessions, real delivery and site injection separately.

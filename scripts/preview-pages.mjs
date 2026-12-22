@@ -1,3 +1,4 @@
+import {fixtures} from './fixture-pages.mjs';
 // Fixture previews of the monograph pages (home, essay, essays index, about,
 // gate) through the real default layout. Not a Ghost server: helpers are
 // simplified, content is sample text, and members/auth are simulated.
@@ -61,6 +62,13 @@ hbs.registerHelper('foreach', function (items, o) {
 });
 hbs.registerHelper('get', function (resource, o) {
     const f = o.hash.filter || '';
+    if (f === 'tag:hash-notes-rooms') return o.fn({posts:[
+        {title:'A shorter route to a decision',published_at:'2026-12-04',url:'/posts/decisions/'},
+        {title:'The first Rooms prototype',published_at:'2026-11-23',url:'/posts/prototype/'}
+    ]});
+    if (f === 'slug:press') return o.fn({pages:[{url:'/press/'}]});
+    if (resource === 'tags') return o.fn({tags:[{name:'Essays',url:'/essays/',count:{posts:42}}]});
+    if (o.hash.page > 1) return o.inverse(this);
     if (resource === 'pages') {
         const chapters = ['Shared purpose', 'Clear decision rights', 'Small teams', 'Explicit roles'].map((title, i) => ({ title, url: `/0${i + 1}-chapter/`, custom_excerpt: i % 2 ? '' : 'Why a group needs a reason it can say out loud.' }));
         return o.fn({ pages: chapters });
@@ -90,22 +98,26 @@ export function renderPage(url, origin) {
     const member = url.searchParams.get('member') === 'yes' ? { uuid: 'preview' } : null;
     const data = { site: { url: origin, title: 'Clay Parker Jones', locale: 'en', secondary_navigation: [{ label: 'GitHub', url: 'https://github.com/cpj-fyi' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/' }] }, member, custom: JSON.parse(read('package.json')).config.custom };
     for (const k of Object.keys(data.custom)) data.custom[k] = data.custom[k].default;
+    if (fixtures[url.pathname]) {
+        const [template,title,html] = fixtures[url.pathname];
+        return page(template+'.hbs', {title,html,slug:url.pathname.split('/')[1],metaTitle:title,statusCode:500,message:title,bodyClass:'page-template'},data);
+    }
     switch (url.pathname) {
         case '/': return page('home.hbs', { bodyClass: 'home-template', metaTitle: 'Clay Parker Jones' }, data);
         case '/essays/': return page('tag-essays.hbs', { bodyClass: 'tag-template tag-essays', metaTitle: 'Essays', tag: {} }, data);
-        case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Head of Org Design at OpenAI. Twenty years as a founder, consultant and practitioner.', html: '<p>[Two or three sentences on the work at OpenAI, in Clay’s words.]</p>', tags: [] }, data);
+        case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Author of Hidden Patterns.', html: '<p>Clay writes about how organizations work.</p><h2>Before</h2><table><thead><tr><th>Years</th><th>Role</th><th>Organization</th></tr></thead><tbody><tr><td>2018–2020</td><td>Design Director</td><td>Example Studio</td></tr></tbody></table>', tags: [] }, data);
         case '/tag/foundations/': return page('tag-foundations.hbs', { bodyClass: 'tag-template tag-foundations', metaTitle: 'Foundations', tag: { slug: 'foundations', name: 'Foundations', description: 'The patterns every organization rests on, whether it names them or not.' } }, data);
         case '/buy/': return page('custom-buy.hbs', { bodyClass: 'page-template page-template-custom-buy', metaTitle: 'Buy' }, data);
         case '/tag/radar/': return page('tag-radar.hbs', { bodyClass: 'tag-template tag-radar', metaTitle: 'Radar', tag: { slug: 'radar', name: 'Radar' }, posts: essays, pagination: { total: essays.length } }, data);
         case '/members-post/': return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: 'Essay', ...essays[0], visibility: 'members', html: sampleHtml.slice(0, 600) }, data);
         default: {
             const essay = essays.find(p => p.url === url.pathname) || essays[0];
-            return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: essay.title, ...essay, visibility: 'public', html: sampleHtml }, data);
+            return page('post.hbs', { bodyClass: 'post-template tag-essays', metaTitle: essay.title, ...essay, visibility: 'public', tags:[...essay.tags,{slug:'#pattern-13'},{slug:'#pattern-14'}], html: '<p>See <a href="https://hd-pt.com/13">Network of Teams</a>.</p><aside class="sidenote">A related note.</aside><p>Also <a href="/14-distributed-management/">Distributed Management</a>.</p>'+sampleHtml }, data);
         }
     }
 }
 
-const pages = ['/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/', '/tag/radar/'];
+const pages = [...Object.keys(fixtures),'/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/', '/tag/radar/'];
 export function createPagesServer() {
     return http.createServer((req, res) => {
         const origin = 'http://' + req.headers.host;
