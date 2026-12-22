@@ -72,6 +72,7 @@ A new card gets the same treatment when it reuses these class names and `data-ca
 Every other card whose root class starts with `cpj-` or `hx-` is recoloured at runtime by `initEssayFigures()` in `main.js`, which runs before the reading-time count:
 
 - A card placed directly in the post body without a wrapper is wrapped in `.cpj-no-count`, so it stays out of the reading time. `cpj-*` wrappers get `.mono-fig` and the numbered frame. `hx-*` cards are wide typographic breakouts and stay unframed.
+- Freight (from the retired Adobe Fonts kit) becomes the text face, and system UI stacks become Public Sans.
 - Colours are mapped property by property in the card's `<style>` blocks, inline styles and SVG paint attributes. The old red becomes yellow for fills and strokes and ink for text; the purples and pinks become greys; the pale red and purple tints become yellow and grey tints; cream becomes paper. Any other saturated colour (an interpolated ramp, for example) becomes a grey of similar lightness.
 - A red ground on the card's own root rule becomes an ink plate. A red-to-purple gradient becomes flat yellow. Text that would sit white on new yellow is set in ink, and SVG text that a stylesheet turns yellow is set in ink.
 - Yellow strokes thinner than 2.5px are thickened to 2.5px so they hold up on a light ground.

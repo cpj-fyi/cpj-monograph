@@ -387,6 +387,74 @@
      * preceding text element, and (on desktop ≥1200px) positions each
      * aside in the right margin top-aligned with its marker.
      */
+    // The six Hidden Patterns families, by pattern number, with their marks.
+    const PATTERN_FAMILIES = [
+        [1, 12, 'foundations', 'Foundations'], [13, 25, 'structuring', 'Structuring'],
+        [26, 43, 'direction', 'Direction'], [44, 56, 'practice', 'Practice'],
+        [57, 67, 'learning', 'Learning'], [68, 75, 'space', 'Space']
+    ];
+
+    function patternFamily(n) {
+        const f = PATTERN_FAMILIES.find(([lo, hi]) => n >= lo && n <= hi);
+        return f ? { slug: f[2], name: f[3] } : null;
+    }
+
+    function patternMark(slug, className) {
+        const mark = document.createElement('span');
+        mark.className = 'mono-mark' + (className ? ' ' + className : '');
+        mark.dataset.section = slug;
+        mark.setAttribute('aria-hidden', 'true');
+        return mark;
+    }
+
+    /**
+     * A pattern cross-reference: the family's mark on an ink tile, the
+     * pattern number, its name, and the family. A margin note from 1200px,
+     * an inline plate below that.
+     */
+    function patternNoteLink(n, pattern, kind) {
+        const family = patternFamily(Number(n));
+        const a = document.createElement('a');
+        a.href = pattern.url;
+        a.className = 'mono-pn';
+        a.setAttribute('aria-label', 'Hidden Patterns, pattern ' + n + ': ' + pattern.name +
+            (family ? ', ' + family.name : '') + (kind ? ' (' + kind + ')' : ''));
+        const tile = document.createElement('span');
+        tile.className = 'mono-pn-tile';
+        if (family) tile.append(patternMark(family.slug));
+        const meta = document.createElement('span');
+        meta.className = 'mono-pn-meta';
+        const num = document.createElement('span');
+        num.textContent = 'Pattern ' + n;
+        meta.append(num);
+        const detail = [family?.name, kind].filter(Boolean).join(' · ');
+        if (detail) {
+            const fam = document.createElement('span');
+            fam.className = 'mono-pn-family';
+            fam.textContent = detail;
+            meta.append(fam);
+        }
+        const name = document.createElement('span');
+        name.className = 'mono-pn-name';
+        name.textContent = pattern.name;
+        const go = document.createElement('span');
+        go.className = 'mono-pn-go';
+        go.textContent = '→';
+        a.append(tile, meta, name, go);
+        if (family) a.dataset.section = family.slug;
+        return a;
+    }
+
+    // Mark each row of the "Patterns in this essay" band with its family.
+    function markPatternBand(section) {
+        section?.querySelectorAll('.mono-list-item').forEach(row => {
+            const label = row.querySelector('.mono-label');
+            const family = label && patternFamily(Number(label.textContent));
+            if (!family || label.querySelector('.mono-mark')) return;
+            label.prepend(patternMark(family.slug));
+        });
+    }
+
     function addPatternNotes(body) {
         const patterns = window.cpjPatterns;
         if (!patterns) return;
@@ -432,6 +500,7 @@
             }
             body.after(section);
         }
+        markPatternBand(body.parentElement.querySelector('.mono-patterns'));
         for (const [n, target] of anchors) {
             const footnote = target.closest('aside.sidenote');
             const ref = footnote?.dataset.fnref;
@@ -441,11 +510,8 @@
             const note = document.createElement('aside');
             note.className = 'mono-pattern-note';
             note.patternAnchor = para;
-            const a = document.createElement('a');
-            a.href = patterns[n].url;
             const kind = band?.querySelector('[data-pattern="' + n + '"]')?.dataset.kind;
-            a.textContent = (kind ? kind + ' · ' : '') + 'Pattern ' + n + ' · ' + patterns[n].name;
-            note.append(a);
+            note.append(patternNoteLink(n, patterns[n], kind));
             // Keep lists valid and preserve the author’s footnote association.
             let after = para;
             while (after.parentElement && after.parentElement !== content) after = after.parentElement;
@@ -1142,6 +1208,10 @@
             if (/^font-family$/i.test(prop) && /-apple-system|system-ui|Segoe UI/.test(value)) {
                 return prop + sep + "var(--font-ui)";
             }
+            // Freight came from a retired Adobe Fonts kit: use the text face.
+            if (/^font-family$/i.test(prop) && /freight/i.test(value)) {
+                return prop + sep + "var(--font-text)";
+            }
             if (!/#[0-9a-f]{3}|rgb\(/i.test(value)) return m;
             var kind = paintKind(prop);
             if (textual && kind === PAINT_FILL && /^\s*fill$/i.test(prop)) kind = PAINT_TEXT;
@@ -1215,7 +1285,7 @@
             if (mark && LIGHT_ON.test(mark.getAttribute('fill') || '')) el.setAttribute('fill', '#111111');
         }
         var style = el.getAttribute('style');
-        if (style && /#|rgb\(|-apple-system/i.test(style)) {
+        if (style && /#|rgb\(|-apple-system|freight/i.test(style)) {
             var nextStyle = figureDeclarations(style);
             if (nextStyle !== style) el.setAttribute('style', nextStyle);
         }

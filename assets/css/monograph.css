@@ -856,11 +856,6 @@ blockquote.kg-blockquote-alt {
 .mono-work .content :is(.mono-steps,h2 + ol) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding: 0; list-style: none; }
 .mono-work .content :is(.mono-steps,h2 + ol) > li { border-top: 1px solid var(--ink); margin: 0; padding: 12px 0; font-size: 20px; overflow-wrap: anywhere; }
 .mono-work .content :is(.mono-steps,h2 + ol) > li::before { display: block; content: counter(list-item, decimal-leading-zero); font: 600 14px/1.4 var(--font-ui); margin-bottom: 16px; }
-.mono-pattern-note { border-top: 1px solid var(--ink); font: 500 14px/1.45 var(--font-ui); padding: 10px 0; min-height: 44px; }
-.mono-pattern-note a { color: var(--ink); }
-@media(min-width:1200px) {
-    .mono-pattern-note { position: absolute; width: 200px; right: -228px; margin: 0; }
-}
 .mono-years { display: flex; gap: 0 14px; flex-wrap: wrap; align-content: flex-start; }
 .mono-years a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 500 15px var(--font-ui); }
 .mono-years .archive-year-nav-sep { display: none; }
@@ -893,14 +888,91 @@ blockquote.kg-blockquote-alt {
 
 /* Keep the chapter number alongside its name, even on small screens. */
 .mono-patterns .mono-list-item {
-    grid-template-columns: 3ch minmax(0,1fr);
+    grid-template-columns: 5ch minmax(0,1fr);
     gap: 20px;
     align-items: baseline;
     min-height: 48px;
 }
 .mono-patterns .mono-label { color: var(--ink); }
-.mono-pattern-note a { display: inline-block; min-height: 24px; }
-@media (max-width:1199px) {
-    .mono-pattern-note { padding: 0; margin: 12px 0 24px; }
-    .mono-pattern-note a { display: flex; align-items: center; min-height: 44px; }
+
+/* ==========================================================================
+   Pattern cross-references
+   A Hidden Patterns reference in an essay: the family mark on an ink tile,
+   the pattern number and family, and the name. Margin note from 1200px,
+   inline plate below. Built by patternNoteLink() in main.js.
+   ========================================================================== */
+.mono-pattern-note { margin: 28px 0 32px; }
+.content a.mono-pn {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-areas: "tile meta go" "tile name go";
+    column-gap: 14px;
+    align-items: center;
+    min-height: 72px;
+    padding: 12px 16px 12px 12px;
+    background: var(--ground);
+    border-top: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+}
+.mono-pn-tile {
+    grid-area: tile;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--ink);
+    color: var(--paper);
+}
+.mono-pn-tile .mono-mark { width: 20px; height: 20px; }
+.mono-pn-tile .mono-mark[data-section="direction"] { width: 25px; }
+.mono-pn-meta {
+    grid-area: meta;
+    align-self: end;
+    font: 600 11px/1.3 var(--font-ui);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.mono-pn-family::before { content: " · "; }
+.mono-pn-name {
+    grid-area: name;
+    align-self: start;
+    font: 400 19px/1.25 var(--font-display);
+    overflow-wrap: anywhere;
+}
+.mono-pn-go { grid-area: go; font: 400 20px/1 var(--font-ui); }
+.content a.mono-pn:hover .mono-pn-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.content a.mono-pn:hover .mono-pn-tile { background: var(--yellow); color: var(--ink); }
+.content a.mono-pn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (min-width: 1200px) {
+    .mono-pattern-note { position: absolute; width: 200px; right: -228px; margin: 0; }
+    .content a.mono-pn {
+        grid-template-columns: 32px minmax(0, 1fr);
+        grid-template-areas: "tile meta" "name name";
+        row-gap: 8px;
+        column-gap: 10px;
+        min-height: 0;
+        padding: 10px 0 0;
+        background: none;
+    }
+    .mono-pn-tile { width: 32px; height: 32px; }
+    .mono-pn-tile .mono-mark { width: 14px; height: 14px; }
+    .mono-pn-tile .mono-mark[data-section="direction"] { width: 18px; }
+    .mono-pn-meta { align-self: center; font-size: 10.5px; line-height: 1.35; }
+    .mono-pn-meta > span { display: block; }
+    .mono-pn-family::before { content: none; }
+    .mono-pn-name { font-size: 17px; }
+    .mono-pn-go { display: none; }
+}
+
+/* Family marks in the "Patterns in this essay" band */
+.mono-patterns .mono-label { display: inline-flex; align-items: baseline; gap: 8px; }
+.mono-patterns .mono-label .mono-mark { width: 10px; height: 10px; align-self: center; }
+.mono-patterns .mono-label .mono-mark[data-section="direction"] { width: 13px; }
+
+/* Footnote sidenotes: a size that reads beside 20px body text */
+@media (min-width: 1200px) {
+    aside.sidenote { font-size: 13px; line-height: 1.5; }
 }

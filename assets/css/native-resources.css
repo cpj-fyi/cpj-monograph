@@ -342,3 +342,9 @@ dialog.hp-native-resource .native-table-scroll{max-height:calc(100dvh - 300px)}
   .hp-native-resource .hp-book-table thead th{position:static;font-size:9pt}
   .hp-native-resource .hp-book-row,.hp-native-resource .hp-book-table tr{break-inside:avoid}
 }
+
+/* Monograph palette and type for the chapter resources: ink accent, grey
+   tints in place of the old lilac, Public Sans for interface text. */
+.hp-native-resource { --accent: var(--ink, #111111); --sans: var(--font-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif); --serif: var(--font-text, Georgia, serif); }
+.hp-native-resource tbody tr:hover > * { background: var(--ground, #F2F2F2); }
+.hp-native-resource .authority-matrix td.shaded { background: var(--rule, #C8C8C8); }

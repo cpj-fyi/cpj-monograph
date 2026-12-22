@@ -47,6 +47,8 @@ try {
             if (path==='essays/test') {
                 assert.equal(await page.locator('.mono-pattern-note').count(),2);
                 assert.equal(await page.locator('.mono-band-ground .mono-list-item').count(),2);
+                assert.equal(await page.locator('.mono-pattern-note .mono-pn-tile .mono-mark[data-section]').count(),2);
+                assert.equal(await page.locator('.mono-band-ground .mono-list-item .mono-mark[data-section]').count(),2);
                 if(width===1280) assert.ok(await page.evaluate(()=>{
                     const notes=[...document.querySelectorAll('.mono-pattern-note,aside.sidenote')].map(n=>n.getBoundingClientRect());
                     return notes.every((n,i)=>!i||n.top>=notes[i-1].bottom);
