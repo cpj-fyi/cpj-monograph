@@ -11,7 +11,13 @@
                     <ul class="nav-list">
                         <li><a href="{{@site.url}}/essays/" class="nav-essays">Essays</a></li>
                         <li><a href="{{@site.url}}/tag/start-end/" class="nav-book">Books</a></li>
-                        <li><a href="{{@site.url}}/work/" class="nav-work">Work</a></li>
+                        {{#get "pages" filter="slug:work" limit="1"}}
+                            {{#if pages}}
+                                <li><a href="{{@site.url}}/work/" class="nav-work">Work</a></li>
+                            {{else}}
+                                <li><a href="{{@site.url}}/talks/" class="nav-talks">Talks</a></li>
+                            {{/if}}
+                        {{/get}}
                         <li><a href="{{@site.url}}/about/" class="nav-about">About</a></li>
                     </ul>
 
@@ -29,10 +35,19 @@
                                 <span class="mobile-nav-title">Books</span>
                                 <span class="mobile-nav-desc">Hidden Patterns, and Organizing, Slow and Fast.</span>
                             </a>
-                            <a href="{{@site.url}}/work/" class="mobile-nav-item">
-                                <span class="mobile-nav-title">Work</span>
-                                <span class="mobile-nav-desc">Rooms, talks, and things Clay has made.</span>
-                            </a>
+                            {{#get "pages" filter="slug:work" limit="1"}}
+                                {{#if pages}}
+                                    <a href="{{@site.url}}/work/" class="mobile-nav-item">
+                                        <span class="mobile-nav-title">Work</span>
+                                        <span class="mobile-nav-desc">Rooms, talks, and things Clay has made.</span>
+                                    </a>
+                                {{else}}
+                                    <a href="{{@site.url}}/talks/" class="mobile-nav-item">
+                                        <span class="mobile-nav-title">Talks</span>
+                                        <span class="mobile-nav-desc">Speaking and workshops.</span>
+                                    </a>
+                                {{/if}}
+                            {{/get}}
                             <a href="{{@site.url}}/about/" class="mobile-nav-item">
                                 <span class="mobile-nav-title">About</span>
                                 <span class="mobile-nav-desc">Bio, portraits, and how to get in touch.</span>

@@ -6,7 +6,7 @@ The theme uses Handlebars, plain CSS, and browser JavaScript; production assets 
 
 ## Install on Ghost
 
-1. `npm run package`, then upload `dist/cpj-monograph-2.1.0.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
+1. `npm run package`, then upload `dist/cpj-monograph-2.1.1.zip` in Ghost Admin → Settings → Design → Change theme. Try it on staging first; uploading does not activate it.
 2. Upload `routes.yaml` (Settings → Labs → Routes). The homepage now uses `home.hbs`.
 3. Pages: set the About page's template to **About** and a `/work/` page (Rooms) to **Work**. Their excerpt is the hero line, the feature image is the portrait or screenshot.
 4. Feature the essays that make up the canon. The homepage and Essays index list featured essays.
