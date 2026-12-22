@@ -23,6 +23,10 @@
         initRetailerTracking();
         initPostExtras();   // footnotes + sidenotes + math, in order
         initEverything();
+        document.querySelector('[data-open-search]')?.addEventListener('click', e => {
+            const trigger = document.getElementById('search-trigger');
+            if (trigger) { e.preventDefault(); trigger.click(); }
+        });
     });
 
     function initPostExtras() {
@@ -31,6 +35,7 @@
 
         transformMarkdownImages(postBody);
         transformFootnotes(postBody);
+        addPatternNotes(postBody);
         initSidenotes();
         loadAndRenderMath(postBody).then(function(rendered) {
             if (rendered && typeof positionSidenotes === 'function') {
@@ -111,14 +116,14 @@
         var list = document.getElementById('archive-list');
         if (!list) return;
 
-        var items = Array.prototype.slice.call(list.querySelectorAll('.archive-item'));
+        var items = Array.prototype.slice.call(list.querySelectorAll('.mono-list-item'));
         if (!items.length) return;
 
         // Dedupe (paginated {{#get}} blocks may overlap if Ghost returns
         // fewer than expected per page).
         var seen = {};
         items = items.filter(function(item) {
-            var key = item.dataset.date + '|' + (item.querySelector('.archive-item-title a') || {}).href;
+            var key = item.dataset.date + '|' + item.href;
             if (seen[key]) {
                 item.remove();
                 return false;
@@ -381,12 +386,41 @@
      * preceding text element, and (on desktop ≥1200px) positions each
      * aside in the right margin top-aligned with its marker.
      */
+    function addPatternNotes(body) {
+        const patterns = window.cpjPatterns;
+        if (!patterns) return;
+        const byPath = new Map(Object.entries(patterns).map(([n, p]) => [p.url, n]));
+        const seen = new Set();
+        body.querySelectorAll('.content p a[href]').forEach(link => {
+            if (link.closest('aside,figure,.kg-card')) return;
+            let url;
+            try { url = new URL(link.href); } catch { return; }
+            const path = url.pathname.replace(/\/?$/, '/');
+            const short = url.hostname === 'hd-pt.com' && path.match(/^\/(\d{1,2})\/$/);
+            const n = short ? String(Number(short[1])) :
+                [location.hostname, 'cpj.fyi', 'www.cpj.fyi'].includes(url.hostname) && byPath.get(path);
+            if (!patterns[n] || seen.has(n)) return;
+            seen.add(n);
+            const para = link.closest('p');
+            const note = document.createElement('aside');
+            note.className = 'mono-pattern-note';
+            note.patternAnchor = para;
+            const a = document.createElement('a');
+            a.href = patterns[n].url;
+            a.textContent = 'Pattern ' + n + ' · ' + patterns[n].name;
+            note.append(a);
+            let after = para;
+            while (after.nextElementSibling?.matches('aside.sidenote,.mono-pattern-note')) after = after.nextElementSibling;
+            after.after(note);
+        });
+    }
+
     function initSidenotes() {
         var body = document.querySelector('.post-body');
         if (!body) return;
 
         var sidenotes = body.querySelectorAll('aside.sidenote');
-        if (!sidenotes.length) return;
+        if (!sidenotes.length && !body.querySelector('.mono-pattern-note')) return;
 
         var isDesktop = function() { return window.matchMedia('(min-width: 1200px)').matches; };
 
@@ -487,6 +521,7 @@
             raf = requestAnimationFrame(positionSidenotes);
         };
         window.addEventListener('resize', rerun);
+        body.addEventListener('load', rerun, true);
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(rerun);
         }
@@ -510,35 +545,22 @@
     }
 
     function positionSidenotes() {
-        var body = document.querySelector('.post-body');
+        const body = document.querySelector('.post-body');
         if (!body) return;
-
-        var isDesktop = window.matchMedia('(min-width: 1200px)').matches;
-        var sidenotes = body.querySelectorAll('aside.sidenote');
-
-        if (!isDesktop) {
-            sidenotes.forEach(function(n) { n.style.top = ''; });
-            body.style.minHeight = '';
-            return;
-        }
-
-        var bodyTop = body.getBoundingClientRect().top + window.scrollY;
-        var lastBottom = 0;
-        var minGap = 16;
-
-        sidenotes.forEach(function(note) {
-            var num = note.id.replace('sn-', '');
-            var ref = document.getElementById('snref-' + num);
-            if (!ref) return;
-
-            var desiredTop = ref.getBoundingClientRect().top + window.scrollY - bodyTop;
-            var top = Math.max(desiredTop, lastBottom + minGap);
-            note.style.top = top + 'px';
-            lastBottom = top + note.offsetHeight;
+        const notes = body.querySelectorAll('aside.sidenote,.mono-pattern-note');
+        if (!notes.length) return;
+        const bodyTop = body.getBoundingClientRect().top;
+        let bottom = bodyTop - 16;
+        notes.forEach(note => {
+            note.style.top = '';
+            if (getComputedStyle(note).position !== 'absolute') return;
+            const ref = note.patternAnchor || document.getElementById('snref-' + note.id.slice(3));
+            if (!ref || !note.offsetParent) return;
+            const y = Math.max(ref.getBoundingClientRect().top, bottom + 16);
+            note.style.top = (y - note.offsetParent.getBoundingClientRect().top) + 'px';
+            bottom = y + note.offsetHeight;
         });
-
-        // Prevent trailing sidenotes from visually overlapping comments below.
-        body.style.minHeight = lastBottom > 0 ? lastBottom + 32 + 'px' : '';
+        body.style.minHeight = bottom > bodyTop ? bottom - bodyTop + 32 + 'px' : '';
     }
 
     /**

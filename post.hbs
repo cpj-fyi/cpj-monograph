@@ -59,6 +59,10 @@
         {{/if}}
     </div>
 
+    {{#has tag="essays"}}
+        {{> "patterns"}}
+        <script src="{{asset "js/patterns.js"}}"></script>
+    {{/has}}
     {{> "comments"}}
 
     {{!-- One yellow surface per screen: gated posts already show the subscriber box. --}}
