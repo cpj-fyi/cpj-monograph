@@ -109,7 +109,7 @@
             {{#if @site.secondary_navigation}}
                 <nav class="mono-elsewhere" aria-label="Elsewhere">
                     {{#foreach @site.secondary_navigation}}
-                        <a href="{{url absolute="true"}}">{{label}}</a>
+                        <a href="{{this.url}}">{{label}}</a>
                     {{/foreach}}
                 </nav>
             {{/if}}
