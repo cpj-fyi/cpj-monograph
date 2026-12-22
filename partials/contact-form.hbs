@@ -39,8 +39,8 @@
         </div>
 
         <div class="cf-submit">
-            <button type="submit" class="btn btn-primary" id="cf-btn">Send Message</button>
-            <p class="cf-error" id="cf-error"></p>
+            <button type="submit" class="mono-btn" id="cf-btn">Send Message</button>
+            <p class="cf-error" id="cf-error" role="alert"></p>
         </div>
     </form>
 </div>
@@ -53,6 +53,11 @@
   var btn = document.getElementById('cf-btn');
   var errorEl = document.getElementById('cf-error');
   var wrapper = document.getElementById('cf-wrapper');
+
+  var topic = new URLSearchParams(location.search).get('topic');
+  if (!/^[a-z0-9_-]{1,50}$/i.test(topic || '')) topic = undefined;
+  var prefix = topic ? '[' + topic + '] ' : '';
+  form.elements.message.maxLength = 5000 - prefix.length;
 
   function showError(msg) {
     errorEl.textContent = msg;
@@ -84,7 +89,7 @@
     fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, phone: phone, message: message, website: website })
+      body: JSON.stringify({ name: name, email: email, phone: phone, topic: topic, message: prefix + message, website: website })
     })
     .then(function(res) {
       if (!res.ok) return res.json().then(function(d) { throw new Error(d.error || 'request failed'); });

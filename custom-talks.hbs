@@ -1,69 +1,34 @@
 {{!< default}}
-
-{{!--
-    Custom template for the Talks page (page slug: talks).
-    Renders the page body content first, then a feed of all posts
-    tagged "speaking" as a dated list (no card art).
-    Select via Ghost page settings → Template → Talks.
---}}
-
 {{#post}}
-<article class="page page-talks {{post_class}}">
-    {{#if @page.show_title_and_feature_image}}
-        <header class="post-header">
-            <h1 class="post-title">{{title}}</h1>
-            {{#if custom_excerpt}}
-                <p class="post-excerpt">{{custom_excerpt}}</p>
-            {{/if}}
-        </header>
-
-        {{#if feature_image}}
-            <figure class="post-feature-image">
-                <img src="{{feature_image}}" alt="{{title}}">
-                {{#if feature_image_caption}}
-                    <figcaption>{{feature_image_caption}}</figcaption>
-                {{/if}}
-            </figure>
-        {{/if}}
+<article class="page mono-page {{post_class}}">
+    {{> "mono-hero" heading=title label="Speaking" dek=custom_excerpt}}
+    {{#if feature_image}}
+        <figure class="post-feature-image">
+            <img src="{{feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+        </figure>
     {{/if}}
-
-    <div class="post-body">
-        <div class="content" data-pagefind-body>
-            {{content}}
+    <section class="mono-band mono-band-paper">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Talks</p>
+            <div class="mono-row-body post-body"><div class="content mono-prose" data-pagefind-body>{{content}}</div></div>
         </div>
-    </div>
+    </section>
 </article>
 {{/post}}
-
-{{!-- Booking form --}}
-<section class="talks-contact">
-    <div class="container contact-page">
-        {{> "contact-form" heading="Book a Session" subheading="Tell me about your audience and your event."}}
+<section class="mono-band mono-band-ground" id="booking">
+    <div class="mono-wrap mono-row">
+        <p class="mono-label mono-row-label">Booking</p>
+        <div class="mono-row-body">{{> "contact-form" heading="Book a session" subheading="Tell me about your audience and your event."}}</div>
     </div>
 </section>
-
-{{!-- Talks feed: posts tagged "speaking" --}}
-<section class="talks-feed">
-    <header class="archive-header">
-        <div class="container">
-            <h2 class="archive-title">Recent Talks</h2>
-            {{#get "posts" filter="tag:speaking" limit="100"}}
-                <div class="archive-count">{{plural posts.length empty="No talks" singular="% talk" plural="% talks"}}</div>
-            {{/get}}
-        </div>
-    </header>
-
-    <div class="container talks-feed-container">
-        {{#get "posts" filter="tag:speaking" limit="100" include="tags,authors" order="published_at desc"}}
-            {{#if posts}}
-                <div class="mono-list">
-                    {{#foreach posts}}
-                        {{> "mono-row-item"}}
-                    {{/foreach}}
-                </div>
-            {{else}}
-                <p>No talks published yet.</p>
-            {{/if}}
-        {{/get}}
-    </div>
-</section>
+{{#get "posts" filter="tag:speaking" limit="100" order="published_at desc"}}
+    {{#if posts}}
+        <section class="mono-band mono-band-paper">
+            <div class="mono-wrap mono-row">
+                <h2 class="mono-label mono-row-label">Recent talks</h2>
+                <div class="mono-row-body mono-list">{{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}</div>
+            </div>
+        </section>
+    {{/if}}
+{{/get}}

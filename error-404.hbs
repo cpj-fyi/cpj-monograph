@@ -1,14 +1,14 @@
 {{!< default}}
-
-{{!--
-    404 error page
---}}
-
-<div class="error-page">
-    <div class="error-content">
-        <h1 class="error-code">404</h1>
-        <p class="error-message">Page not found</p>
-        <p class="error-description">The page you're looking for doesn't exist or has been moved.</p>
-        <a href="{{@site.url}}" class="btn btn-primary">Back to Home</a>
+<section class="mono-band mono-band-ink">
+    <div class="mono-wrap mono-row">
+        <p class="mono-label mono-row-label">404</p>
+        <div class="mono-row-body">
+            <h1 class="mono-display-l">Page not found.</h1>
+            <div class="mono-actions">
+                <a class="mono-btn mono-btn-ghost" href="{{@site.url}}/essays/">Essays</a>
+                <a class="mono-btn mono-btn-ghost" href="{{@site.url}}/tag/start-end/">Hidden Patterns</a>
+                <a class="mono-btn mono-btn-yellow" href="#/search" data-open-search>Search</a>
+            </div>
+        </div>
     </div>
-</div>
+</section>

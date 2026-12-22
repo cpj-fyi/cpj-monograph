@@ -1,10 +1,8 @@
-{{!--
-    Custom template for the Contact page
-    Uses: custom-contact.hbs (select "contact" template in Ghost page settings)
---}}
-
 {{!< default}}
-
-<div class="contact-page">
-    {{> "contact-form"}}
-</div>
+{{> "mono-hero" heading="Contact" label="Clay Parker Jones"}}
+<section class="mono-band mono-band-paper">
+    <div class="mono-wrap mono-row">
+        <p class="mono-label mono-row-label">Get in touch</p>
+        <div class="mono-row-body">{{> "contact-form" heading="Send a message"}}</div>
+    </div>
+</section>

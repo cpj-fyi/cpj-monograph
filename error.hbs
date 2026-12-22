@@ -1,14 +1,14 @@
 {{!< default}}
-
-{{!--
-    Error page template
-    Handles 404 and other errors
---}}
-
-<div class="error-page">
-    <div class="error-content">
-        <h1 class="error-code">{{statusCode}}</h1>
-        <p class="error-message">{{message}}</p>
-        <a href="{{@site.url}}" class="btn btn-primary">Back to Home</a>
+<section class="mono-band mono-band-ink">
+    <div class="mono-wrap mono-row">
+        <p class="mono-label mono-row-label">{{statusCode}}</p>
+        <div class="mono-row-body">
+            <h1 class="mono-display-l">{{message}}</h1>
+            <div class="mono-actions">
+                <a class="mono-btn mono-btn-ghost" href="{{@site.url}}/essays/">Essays</a>
+                <a class="mono-btn mono-btn-ghost" href="{{@site.url}}/tag/start-end/">Hidden Patterns</a>
+                <a class="mono-btn mono-btn-yellow" href="#/search" data-open-search>Search</a>
+            </div>
+        </div>
     </div>
-</div>
+</section>
