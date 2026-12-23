@@ -408,40 +408,34 @@
     }
 
     /**
-     * A pattern cross-reference: the family's mark on an ink tile, the
-     * pattern number, its name, and the family. A margin note from 1200px,
-     * an inline plate below that.
+     * A pattern cross-reference, drawn like a row of the book's chapter
+     * sidebar: the number on its family shape, the name, and a small line
+     * naming the book (or the kind of link). Margin note from 1200px,
+     * inline row below that.
      */
     function patternNoteLink(n, pattern, kind) {
         const family = patternFamily(Number(n));
         const a = document.createElement('a');
         a.href = pattern.url;
         a.className = 'mono-pn';
-        a.setAttribute('aria-label', 'Hidden Patterns, pattern ' + n + ': ' + pattern.name +
-            (family ? ', ' + family.name : '') + (kind ? ' (' + kind + ')' : ''));
-        const tile = document.createElement('span');
-        tile.className = 'mono-pn-tile';
-        if (family) tile.append(patternMark(family.slug));
-        const meta = document.createElement('span');
-        meta.className = 'mono-pn-meta';
+        a.setAttribute('aria-label', 'Hidden Patterns, pattern ' + n + ': ' + pattern.name + (kind ? ' (' + kind + ')' : ''));
+        const badge = document.createElement('span');
+        badge.className = 'reader-badge';
+        if (family) badge.dataset.section = family.slug;
         const num = document.createElement('span');
-        num.textContent = 'Pattern ' + n;
-        meta.append(num);
-        const detail = [family?.name, kind].filter(Boolean).join(' · ');
-        if (detail) {
-            const fam = document.createElement('span');
-            fam.className = 'mono-pn-family';
-            fam.textContent = detail;
-            meta.append(fam);
-        }
+        num.className = 'reader-badge-number';
+        num.textContent = n;
+        badge.append(num);
+        const text = document.createElement('span');
+        text.className = 'mono-pn-text';
         const name = document.createElement('span');
         name.className = 'mono-pn-name';
         name.textContent = pattern.name;
-        const go = document.createElement('span');
-        go.className = 'mono-pn-go';
-        go.textContent = '→';
-        a.append(tile, meta, name, go);
-        if (family) a.dataset.section = family.slug;
+        const meta = document.createElement('span');
+        meta.className = 'mono-pn-meta';
+        meta.textContent = kind || 'Hidden Patterns';
+        text.append(name, meta);
+        a.append(badge, text);
         return a;
     }
 
