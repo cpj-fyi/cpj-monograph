@@ -138,7 +138,7 @@
             var p = item.kind.indexOf('Hidden Patterns') === 0 ? patternTitle(item.title) : null;
             var lead = p
                 ? '<span class="reader-badge" data-section="' + family(p.n) + '"><span class="reader-badge-number">' + p.n + '</span></span>'
-                : '<span class="search-result-mark" aria-hidden="true"></span>';
+                : '';
             var date = !p && item.date ? '<span class="search-result-date">' + escapeHtml(item.date) + '</span>' : '';
             return '<a href="' + escapeHtml(item.url) + '" class="search-result' + (p ? ' is-pattern' : '') + (i === 0 ? ' is-active' : '') + '">' +
                 lead + '<span class="search-result-text">' +
