@@ -27,6 +27,7 @@ try {
                 assert.equal(await page.locator('.mono-steps li').count(),3);
                 assert.equal(await page.locator('#making-notes a').count(),2);
             }
+            if (path==='tags') { assert.equal(await page.locator('.mono-topic-tile').count(),6); assert.equal(await page.locator('.mono-topic-index .mono-topic').count(),9); }
             if (path==='about') assert.equal(await page.locator('.mono-band-ground table').count(),1);
             if (path==='press') {
                 assert.equal(await page.locator('.mono-press button').count(),3);
@@ -49,6 +50,18 @@ try {
                 assert.equal(await page.locator('.mono-band-ground .mono-list-item').count(),2);
                 assert.equal(await page.locator('.mono-pattern-note .reader-badge[data-section]').count(),2);
                 assert.equal(await page.locator('.mono-band-ground .mono-list-item .mono-mark[data-section]').count(),2);
+                assert.equal(await page.locator('.mono-register-patterns:not([hidden]) .reader-badge[data-section]').count(),2);
+                assert.equal(await page.locator('.mono-register-topics a').count(),2);
+                assert.equal(await page.locator('.mono-filed a').count(),3);
+                if(width!==768){
+                    await page.locator('.mono-post-hero').screenshot({path:'dist/previews/essay-header-'+width+'.png'});
+                    await page.evaluate(()=>{const s=document.getElementById('search-modal');if(s){s.hidden=false;}});
+                    if(await page.locator('#search-modal:not([hidden])').count()){
+                        await page.waitForTimeout(300);
+                        await page.screenshot({path:'dist/previews/search-idle-'+width+'.png'});
+                        await page.evaluate(()=>{document.getElementById('search-modal').hidden=true;});
+                    }
+                }
                 if(width===1280) assert.ok(await page.evaluate(()=>{
                     const notes=[...document.querySelectorAll('.mono-pattern-note,aside.sidenote')].map(n=>n.getBoundingClientRect());
                     return notes.every((n,i)=>!i||n.top>=notes[i-1].bottom);

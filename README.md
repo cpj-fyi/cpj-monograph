@@ -126,8 +126,12 @@ previous installation, including `patternpulse_url`.
 ### Site search
 
 `assets/js/search.js` merges Pagefind's public post results with full-book
-matches from `https://mcp.hd-pt.com/search`. Hidden Patterns results appear first,
-with a fixed short opening preview and a chapter link; full chapter access still
+matches from `https://mcp.hd-pt.com/search`. Essays come first (up to six), then
+Hidden Patterns (up to seven), each pattern drawn with its numbered family shape
+as in the reader sidebar. Pagefind results render as soon as they arrive while the
+book service finishes. Query words are marked only after escaping. With an empty
+query the panel offers a few suggested searches. Patterns carry
+a fixed short opening preview and a chapter link; full chapter access still
 uses Ghost's existing permissions. The private book index never reaches the
 browser. The companion Worker searches all 75 patterns and caps previews at
 40 words / 280 characters. Do not replace it with a public Pagefind book export.
@@ -182,6 +186,10 @@ Upload the theme ZIP to Ghost. Existing routes and redirects stay put. Check the
 For new essays, link to a chapter or hd-pt.com/13 in the prose. The theme adds a note at the first reference and builds a numbered list below the essay. Each note is drawn like a row of the book's chapter sidebar: the number on its family shape, the name, and a small line with the kind of link or the book's name. It is a margin note from 1200px wide and an inline row below that. The list below the essay carries the same family marks. Families are assigned by pattern number in PATTERN_FAMILIES in main.js. For a server-rendered list or a different selection, add internal Ghost tags such as #pattern-13. A set of pattern tags replaces the entire curated list on that post. Inline chapter links still get notes.
 
 The archive index in scripts/essay-patterns.json maps a published slug to pattern numbers and short verbatim text anchors. For a lateral link, supply anchor, kind (In practice, Early thinking or Counterpoint) and a short public note. Run npm run editorial after editing either JSON file, then npm test and npm run validate before packaging. The generator also builds chapter links from this index. Ghost tag overrides apply to the essay only, so mirror deliberate changes in the index to keep both directions aligned. A changed passage loses its note if its anchor disappears, but the listed chapter stays. No post body, publication timestamp or subscriber email is involved.
+
+## Essay header and topics (2.8)
+
+The essay header puts the kicker (Essay, plus a Canon flag on featured essays) in the label column, then the title, the dek and a ruled register: published date, reading time, topics (the essays collection tag is left out) and the patterns the essay uses. `initRegister` in main.js copies the patterns from the "Patterns in this essay" band, so tagging stays the only source; with more than six it shows the numbered shapes without names. Under the essay, topics appear as one "Filed under" line. /tags/ is titled Topics: the six most-used topics (retired series excluded) as large counts, then a three-column A–Z index. Topic archives link back to it.
 
 ## Essay curation
 

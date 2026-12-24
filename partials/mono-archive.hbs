@@ -6,7 +6,10 @@
 <div class="mono-page">
     <section class="mono-band mono-band-ink">
         <div class="mono-wrap mono-row">
-            <p class="mono-label mono-row-label">{{label}}</p>
+            <div class="mono-row-label mono-archive-kicker">
+                <p class="mono-label">{{label}}</p>
+                {{#if back}}<a class="mono-canon-flag" href="{{@site.url}}/tags/">All topics</a>{{/if}}
+            </div>
             <div class="mono-row-body">
                 <h1 class="mono-display-l">{{heading}}</h1>
                 {{#if dek}}<p class="mono-lede">{{dek}}</p>{{/if}}

@@ -1,9 +1,20 @@
 {{!< default}}
-{{> "mono-hero" label="Archive" heading="Tags"}}
-<section class="mono-band mono-band-paper">
+{{> "mono-hero" label="Archive" heading="Topics"}}
+{{!-- Most-used topics first, as a ruled register; then the full A–Z index. --}}
+<section class="mono-band mono-band-paper mono-topics-page">
     <div class="mono-wrap mono-row">
-        <p class="mono-label mono-row-label">By topic</p>
-        <div class="mono-row-body mono-list">
+        <p class="mono-label mono-row-label">Most written about</p>
+        <div class="mono-row-body mono-topic-lead">
+            {{#get "tags" filter="visibility:public+slug:-[essays,five-things,radar,speaking]" limit="6" include="count.posts" order="count.posts desc"}}
+                {{#foreach tags}}
+                    <a href="{{url}}" class="mono-topic-tile"><span class="mono-topic-count">{{count.posts}}</span><span class="mono-topic-name">{{name}}</span></a>
+                {{/foreach}}
+            {{/get}}
+        </div>
+    </div>
+    <div class="mono-wrap mono-row mono-topic-index-row">
+        <p class="mono-label mono-row-label">A–Z</p>
+        <div class="mono-row-body mono-topic-index">
             {{#get "tags" filter="visibility:public" limit="100" include="count.posts" order="name ASC"}}
                 {{#foreach tags}}
                     <a href="{{url}}" class="mono-list-item mono-topic"><span class="mono-list-title">{{name}}</span><span class="mono-label">{{count.posts}}</span></a>

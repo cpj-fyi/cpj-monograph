@@ -23,6 +23,7 @@
         initRetailerTracking();
         initEssayFigures(); // before reading time: wraps loose figure cards
         initPostExtras();   // footnotes + sidenotes + math, in order
+        initRegister();
         initEverything();
         document.querySelector('[data-open-search]')?.addEventListener('click', e => {
             const trigger = document.getElementById('search-trigger');
@@ -437,6 +438,45 @@
         text.append(name, meta);
         a.append(badge, text);
         return a;
+    }
+
+    /**
+     * The essay header's register lists the patterns the essay uses, read
+     * from the "Patterns in this essay" band so there is one source of truth.
+     * With more than six, the names drop and only the numbered shapes show.
+     */
+    function initRegister() {
+        const row = document.querySelector('.mono-register-patterns');
+        const items = document.querySelectorAll('.mono-patterns .mono-list-item');
+        if (!row || !items.length) return;
+        const dd = row.querySelector('dd');
+        const compact = items.length > 6;
+        items.forEach(item => {
+            const n = Number(item.querySelector('.mono-label')?.textContent.replace(/\D/g, ''));
+            const name = item.querySelector('.mono-list-title')?.textContent.trim();
+            if (!n || !name) return;
+            const family = patternFamily(n);
+            const a = document.createElement('a');
+            a.href = item.href;
+            a.title = n + '. ' + name;
+            a.setAttribute('aria-label', 'Pattern ' + n + ': ' + name);
+            const badge = document.createElement('span');
+            badge.className = 'reader-badge';
+            if (family) badge.dataset.section = family.slug;
+            const num = document.createElement('span');
+            num.className = 'reader-badge-number';
+            num.textContent = n;
+            badge.append(num);
+            a.append(badge);
+            if (!compact) {
+                const label = document.createElement('span');
+                label.className = 'mono-register-name';
+                label.textContent = name;
+                a.append(label);
+            }
+            dd.append(a);
+        });
+        if (dd.children.length) row.hidden = false;
     }
 
     // Mark each row of the "Patterns in this essay" band with its family.
