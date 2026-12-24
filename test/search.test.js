@@ -93,3 +93,18 @@ test('pattern results carry their numbered family badge', async () => {
     assert.match(f.results.innerHTML, /reader-badge" data-section="learning"><span class="reader-badge-number">60</);
     assert.match(f.results.innerHTML, /<mark>Hack<\/mark>|Hack Day/);
 });
+
+test('essay aliases collapse at the first rank before the six-result limit', () => {
+    const slug = 'pace-layers-for-organization';
+    const urls = ['/posts/' + slug + '/', '/other/', '/' + slug, '/essays/' + slug + '/',
+        '/posts/real-post/', '/about/', '/radar/story/', '/sixth/', '/seventh/'];
+    const hits = urls.map(url => ({ url, meta: { title: 'Same title' } }));
+    const paths = mergeResults([], hits, true).map(hit => new URL(hit.url).pathname);
+    assert.deepEqual(paths, ['/essays/' + slug + '/', '/other/', '/posts/real-post/', '/about/', '/radar/story/', '/sixth/']);
+});
+
+test('Ghost slugs resolve lone legacy hits even without a canonical Pagefind match', () => {
+    const hits = [{ url: 'https://cpj-fyi.github.io/cpj-theme/posts/hello/' }, { url: '/world/' }];
+    const results = mergeResults([], hits, false, ['hello', 'world']);
+    assert.deepEqual(results.map(hit => hit.url), ['https://www.cpj.fyi/essays/hello/', 'https://www.cpj.fyi/essays/world/']);
+});

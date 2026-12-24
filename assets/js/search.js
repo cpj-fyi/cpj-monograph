@@ -56,7 +56,15 @@
 
     function isPattern(url) { return /^\/\d{1,2}-[^/]+\/$/.test(new URL(url).pathname); }
 
-    function mergeResults(books, posts, bookAvailable) {
+    function mergeResults(books, posts, bookAvailable, essaySlugs) {
+        // Pagefind records redirect sources too. Resolve known essays even
+        // when the canonical hit falls outside the fetched result window.
+        var essaysBySlug = new Set(essaySlugs);
+        posts.forEach(function(item) {
+            var url = resultUrl(item.url);
+            var canonical = url && new URL(url).pathname.match(/^\/essays\/([^/]+)\/?$/);
+            if (canonical) essaysBySlug.add(canonical[1]);
+        });
         var seen = new Set();
         var items = posts.map(function(item) {
             return { url: item.url, title: item.meta && item.meta.title || 'Untitled',
@@ -68,7 +76,12 @@
             return { url: item.url, title: item.title, excerpt: cleanExcerpt(item.excerpt), kind: 'Hidden Patterns' };
         })).filter(function(item) {
             item.url = resultUrl(item.url);
-            if (!item.url || seen.has(item.url)) return false;
+            if (!item.url) return false;
+            if (item.kind === 'Essays & pages') {
+                var match = new URL(item.url).pathname.match(/^\/(?:(?:posts|essays)\/)?([^/]+)\/?$/);
+                if (match && essaysBySlug.has(match[1])) item.url = SITE_ORIGIN + '/essays/' + match[1] + '/';
+            }
+            if (seen.has(item.url)) return false;
             if (item.kind !== 'Hidden Patterns' && isPattern(item.url)) {
                 if (bookAvailable) return false;
                 item.kind = 'Hidden Patterns · public preview';
@@ -89,6 +102,7 @@
         var input = doc.getElementById('search-input');
         var results = doc.getElementById('search-results');
         if (!modal || !input || !results) return;
+        var essaySlugs = (modal.getAttribute?.('data-essay-slugs') || '').split(/\s+/);
         var loadIndex = services.loadIndex || function() { return import(PAGEFIND_BASE + 'pagefind.js'); };
         var fetchBook = services.fetchBook || function(query, signal) {
             return fetch(BOOK_SEARCH + '?q=' + encodeURIComponent(query), {
@@ -188,7 +202,7 @@
             // Pagefind answers first; show essays while the book service finishes.
             posts.then(function(value) {
                 if (requestId !== generation || modal.hasAttribute('hidden') || bookDone) return;
-                render(mergeResults([], value, false).filter(function(i) { return i.kind === 'Essays & pages'; }), true, true, true);
+                render(mergeResults([], value, false, essaySlugs).filter(function(i) { return i.kind === 'Essays & pages'; }), true, true, true);
             }, function() {});
             var bookDone = false;
             books.then(function() { bookDone = true; }, function() { bookDone = true; });
@@ -198,7 +212,7 @@
                 controller.abort();
                 var booksOk = outcomes[0].status === 'fulfilled';
                 var postsOk = outcomes[1].status === 'fulfilled';
-                render(mergeResults(booksOk ? outcomes[0].value : [], postsOk ? outcomes[1].value : [], booksOk), booksOk, postsOk);
+                render(mergeResults(booksOk ? outcomes[0].value : [], postsOk ? outcomes[1].value : [], booksOk, essaySlugs), booksOk, postsOk);
             });
         }
 

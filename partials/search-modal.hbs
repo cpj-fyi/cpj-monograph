@@ -3,7 +3,8 @@
     header search button. Pagefind searches public posts; the book service
     searches the full text and returns fixed, bounded previews.
 --}}
-<div class="search-modal" id="search-modal" hidden>
+<div class="search-modal" id="search-modal" hidden
+     data-essay-slugs="{{#get "posts" filter="tag:essays" fields="slug" order="published_at asc" limit="100"}}{{#foreach posts}}{{slug}} {{/foreach}}{{/get}}">
     <div class="search-modal-backdrop" data-search-close></div>
     <div class="search-modal-panel" role="dialog" aria-modal="true" aria-label="Search">
         <form class="search-modal-form" autocomplete="off" onsubmit="return false;">
