@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { initSearch, mergeResults, resultUrl } = require('../assets/js/search.js');
+const { initSearch, mergeResults, resultUrl, highlight, patternTitle } = require('../assets/js/search.js');
 
 const book = { id: 'hp-60', title: '60. Hack Day', url: 'https://www.cpj.fyi/60-hack-day/', excerpt: 'A short preview.' };
 const post = { url: '/essays/hello/', meta: { title: 'An essay' }, excerpt: 'A <mark>matching</mark> excerpt.' };
@@ -24,8 +24,9 @@ const index = (results = [post]) => async () => ({ options() {}, search: async (
 test('merges book and post results, removes duplicate public book previews, normalizes safe URLs', () => {
     const results = mergeResults([book], [post, { url: '/60-hack-day/', meta: { title: book.title } }], true);
     assert.equal(results.length, 2);
-    assert.equal(results[0].kind, 'Hidden Patterns');
-    assert.equal(results[1].excerpt, 'A matching excerpt.');
+    assert.equal(results[0].kind, 'Essays & pages');
+    assert.equal(results[1].kind, 'Hidden Patterns');
+    assert.equal(results[0].excerpt, 'A matching excerpt.');
     assert.equal(resultUrl('https://cpj-fyi.github.io/cpj-theme/13-network-of-teams/'), 'https://www.cpj.fyi/13-network-of-teams/');
     assert.equal(resultUrl('javascript:alert(1)'), null);
     assert.equal(resultUrl('https://attacker.test/'), null);
@@ -34,7 +35,7 @@ test('merges book and post results, removes duplicate public book previews, norm
 test('full-book matches survive Pagefind failure and HTML is escaped', async () => {
     const f = fixture({ loadIndex: async () => { throw Error('offline'); }, fetchBook: async () => [{ ...book, excerpt: '<img onerror=alert(1)>' }] });
     f.input.value = 'Hack Day'; await f.search.performSearch('Hack Day');
-    assert.match(f.results.innerHTML, /60\. Hack Day/);
+    assert.match(f.results.innerHTML, /reader-badge-number">60<\/span>.*>Hack Day</);
     assert.match(f.results.innerHTML, /&lt;img/);
     assert.ok(!f.results.innerHTML.includes('<img'));
     assert.match(f.results.innerHTML, /Post search is temporarily unavailable/);
@@ -58,7 +59,7 @@ test('clearing or closing while a query is in flight prevents stale results', as
         else f.search.closeModal();
         pending.resolve([book]); await running;
         assert.ok(!f.results.innerHTML.includes('Hack Day'));
-        assert.match(f.results.innerHTML, /Search posts and all 75/);
+        assert.match(f.results.innerHTML, /75 patterns in Hidden Patterns/);
     }
 });
 
@@ -71,4 +72,24 @@ test('slower previous query cannot replace the latest result', async () => {
     first.resolve([{ ...book, title: 'Old result' }]); await old;
     assert.match(f.results.innerHTML, /Hack Day/);
     assert.ok(!f.results.innerHTML.includes('Old result'));
+});
+
+test('essays lead, each group is capped, and query words are marked only after escaping', () => {
+    const posts = Array.from({ length: 9 }, (_, i) => ({ url: '/essays/e' + i + '/', meta: { title: 'E' + i }, excerpt: '' }));
+    const books = Array.from({ length: 9 }, (_, i) => ({ url: 'https://www.cpj.fyi/' + (i + 1) + '-p/', title: (i + 1) + '. P', excerpt: '' }));
+    const merged = mergeResults(books, posts, true);
+    assert.equal(merged.filter(r => r.kind === 'Essays & pages').length, 6);
+    assert.equal(merged.filter(r => r.kind === 'Hidden Patterns').length, 7);
+    assert.equal(merged[0].kind, 'Essays & pages');
+    assert.equal(highlight('Teams <b>and</b> teams', 'teams'), '<mark>Teams</mark> &lt;b&gt;and&lt;/b&gt; <mark>teams</mark>');
+    assert.ok(!highlight('a<b', '<b').includes('<b'));
+    assert.deepEqual(patternTitle('70. No Leadership Offices'), { n: 70, name: 'No Leadership Offices' });
+    assert.equal(patternTitle('An essay'), null);
+});
+
+test('pattern results carry their numbered family badge', async () => {
+    const f = fixture({ loadIndex: index([]), fetchBook: async () => [book] });
+    f.input.value = 'Hack Day'; await f.search.performSearch('Hack Day');
+    assert.match(f.results.innerHTML, /reader-badge" data-section="learning"><span class="reader-badge-number">60</);
+    assert.match(f.results.innerHTML, /<mark>Hack<\/mark>|Hack Day/);
 });

@@ -31,15 +31,16 @@ const essays = [
 ].map(([title, date, featured, excerpt], i) => ({
     id: 'p' + i, title, published_at: date, featured, custom_excerpt: excerpt, reading_time: 6 + i * 2,
     url: '/essays/' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') + '/',
-    tags: [{ slug: 'essays', name: 'Essays' }], primary_tag: { slug: 'essays', name: 'Essays', url: '/essays/' }
+    tags: [{ slug: 'essays', name: 'Essays', url: '/essays/' }, { slug: 'org-design', name: 'Organization Design', url: '/tag/org-design/' }, { slug: 'decision-making', name: 'Decision Making', url: '/tag/decision-making/' }], primary_tag: { slug: 'essays', name: 'Essays', url: '/essays/' }
 }));
 
 const fmt = (iso, f) => {
     const d = iso ? new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')) : new Date();
     const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    return f.replace('YYYY', d.getFullYear()).replace('MMM', M[d.getMonth()]).replace('MM', String(d.getMonth() + 1).padStart(2, '0'))
-        .replace('ddd', D[d.getDay()]).replace(/\bDD\b/, String(d.getDate()).padStart(2, '0')).replace(/\bD\b/, d.getDate());
+    const L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return f.replace('YYYY', d.getFullYear()).replace('MMMM', '\u0001').replace('MMM', M[d.getMonth()]).replace('MM', String(d.getMonth() + 1).padStart(2, '0'))
+        .replace('ddd', D[d.getDay()]).replace(/\bDD\b/, String(d.getDate()).padStart(2, '0')).replace(/\bD\b/, d.getDate()).replace('\u0001', L[d.getMonth()]);
 };
 hbs.registerHelper('asset', value => '/assets/' + value);
 hbs.registerHelper('img_url', value => value);
@@ -58,7 +59,9 @@ hbs.registerHelper('has', function (o) {
     return this.tags?.some(t => want.includes(t.slug)) ? o.fn(this) : o.inverse(this);
 });
 hbs.registerHelper('foreach', function (items, o) {
-    return (items || []).map((item, index) => o.fn(item, { data: { ...o.data, index, first: index === 0, last: index === items.length - 1 } })).join('');
+    // Like Ghost: internal (#) tags are left out unless visibility="all".
+    items = (items || []).filter(item => o.hash.visibility === 'all' || !String(item?.slug || '').startsWith('#'));
+    return items.map((item, index) => o.fn(item, { data: { ...o.data, index, first: index === 0, last: index === items.length - 1 } })).join('');
 });
 hbs.registerHelper('get', function (resource, o) {
     const f = o.hash.filter || '';
@@ -67,7 +70,8 @@ hbs.registerHelper('get', function (resource, o) {
         {title:'The first Rooms prototype',published_at:'2026-11-23',url:'/posts/prototype/'}
     ]});
     if (f === 'slug:press') return o.fn({pages:[{url:'/press/'}]});
-    if (resource === 'tags') return o.fn({tags:[{name:'Essays',url:'/essays/',count:{posts:42}}]});
+    if (resource === 'tags') return o.fn({tags:[['Organization Design',61],['Culture',52],['Brand Strategy',39],['Economics',29],['Artificial Intelligence',25],['Five Things',24],['Decision Making',15],['Bicycles',6],['Change Management',4]]
+        .slice(0, o.hash.limit === '6' ? 6 : 99).map(([name, n]) => ({ name, url: '/tag/' + name.toLowerCase().replace(/ /g, '-') + '/', count: { posts: n } }))});
     if (o.hash.page > 1) return o.inverse(this);
     if (resource === 'pages') {
         const chapters = ['Shared purpose', 'Clear decision rights', 'Small teams', 'Explicit roles'].map((title, i) => ({ title, url: `/0${i + 1}-chapter/`, custom_excerpt: i % 2 ? '' : 'Why a group needs a reason it can say out loud.' }));

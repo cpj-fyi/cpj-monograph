@@ -11,14 +11,23 @@
 <article class="post {{post_class}}">
     <header class="post-header mono-band mono-band-ink mono-post-hero">
         <div class="mono-wrap mono-row">
-            <div class="mono-label mono-row-label">
-                <span>{{#has tag="essays"}}Essay{{else}}{{#if primary_tag}}{{primary_tag.name}}{{else}}Post{{/if}}{{/has}}<br><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM YYYY"}}</time>{{#if reading_time}} · <span data-reading-time>{{> "prose-time"}} read</span>{{/if}}</span>
+            <div class="mono-row-label mono-post-kicker">
+                <span class="mono-label">{{#has tag="essays"}}Essay{{else}}{{#if primary_tag}}{{primary_tag.name}}{{else}}Post{{/if}}{{/has}}</span>
+                {{#if featured}}<a class="mono-canon-flag" href="{{@site.url}}/#canon">Canon</a>{{/if}}
             </div>
             <div class="mono-row-body">
                 <h1 class="post-title mono-display-l">{{title}}</h1>
                 {{#if custom_excerpt}}
                     <p class="post-excerpt mono-dek">{{custom_excerpt}}</p>
                 {{/if}}
+                {{!-- The register: a plain record of the essay. main.js adds the
+                     patterns from the list below the essay. --}}
+                <dl class="mono-register">
+                    <div><dt>Published</dt><dd><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time></dd></div>
+                    {{#if reading_time}}<div><dt>Reading time</dt><dd data-reading-time>{{> "prose-time"}} read</dd></div>{{/if}}
+                    {{#if tags}}<div class="mono-register-topics"><dt>Filed under</dt><dd>{{#foreach tags}}{{#match slug "essays"}}{{else}}<a href="{{url}}">{{name}}</a>{{/match}}{{/foreach}}</dd></div>{{/if}}
+                    <div class="mono-register-patterns" hidden><dt>Patterns</dt><dd></dd></div>
+                </dl>
             </div>
         </div>
     </header>
@@ -51,11 +60,10 @@
 
         {{!-- Tags --}}
         {{#if tags}}
-            <div class="post-tags ds-meta">
-                {{#foreach tags}}
-                    <a href="{{url}}" class="ds-meta-item">{{name}}</a>
-                {{/foreach}}
-            </div>
+            <nav class="post-tags mono-filed" aria-label="Filed under">
+                <span class="mono-label">Filed under</span>
+                <span class="mono-filed-links">{{#foreach tags}}<a href="{{url}}">{{name}}</a>{{/foreach}}</span>
+            </nav>
         {{/if}}
     </div>
 

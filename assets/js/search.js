@@ -22,17 +22,49 @@
         } catch (_) { return null; }
     }
 
+    var FAMILIES = [[1, 12, 'foundations'], [13, 25, 'structuring'], [26, 43, 'direction'],
+        [44, 56, 'practice'], [57, 67, 'learning'], [68, 75, 'space']];
+    var EMPTY = 'Find an essay, or any of the 75 patterns in Hidden Patterns.';
+    var SUGGESTIONS = ['Hierarchy', 'Autonomy', 'Meetings', 'Network of Teams', 'Decision rights', 'Pace layers'];
+
+    function family(n) {
+        var f = FAMILIES.filter(function(r) { return n >= r[0] && n <= r[1]; })[0];
+        return f ? f[2] : '';
+    }
+
+    /** "70. No Leadership Offices" -> { n: 70, name: "No Leadership Offices" } */
+    function patternTitle(title) {
+        var m = /^\s*(\d{1,2})\.\s+(.+)$/.exec(title || '');
+        return m ? { n: Number(m[1]), name: m[2] } : null;
+    }
+
+    /** Plain text, one line, bounded, so run-on previews read as a sentence. */
+    function cleanExcerpt(text) {
+        var t = String(text || '').replace(/\s+/g, ' ').trim();
+        return t.length > 180 ? t.slice(0, 177).replace(/\s+\S*$/, '') + '…' : t;
+    }
+
+    /** Escape, then mark the query's words. Marks are added after escaping. */
+    function highlight(text, query) {
+        var safe = escapeHtml(text);
+        var words = String(query || '').toLowerCase().split(/\s+/).filter(function(w) { return w.length > 1; })
+            .map(function(w) { return escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+        if (!words.length) return safe;
+        return safe.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>');
+    }
+
     function isPattern(url) { return /^\/\d{1,2}-[^/]+\/$/.test(new URL(url).pathname); }
 
     function mergeResults(books, posts, bookAvailable) {
         var seen = new Set();
-        return books.map(function(item) {
-            return { url: item.url, title: item.title, excerpt: item.excerpt, kind: 'Hidden Patterns' };
-        }).concat(posts.map(function(item) {
+        var items = posts.map(function(item) {
             return { url: item.url, title: item.meta && item.meta.title || 'Untitled',
+                date: item.meta && item.meta.date || '',
                 // Pagefind provides marked HTML. Turn it into plain text before
                 // escaping so both result sources have the same safe rendering.
-                excerpt: (item.excerpt || '').replace(/<[^>]*>/g, ''), kind: 'Posts & pages' };
+                excerpt: cleanExcerpt((item.excerpt || '').replace(/<[^>]*>/g, '')), kind: 'Essays & pages' };
+        }).concat(books.map(function(item) {
+            return { url: item.url, title: item.title, excerpt: cleanExcerpt(item.excerpt), kind: 'Hidden Patterns' };
         })).filter(function(item) {
             item.url = resultUrl(item.url);
             if (!item.url || seen.has(item.url)) return false;
@@ -42,7 +74,11 @@
             }
             seen.add(item.url);
             return true;
-        }).slice(0, 13);
+        });
+        // Essays lead (most visits are looking for one); the book follows.
+        var essays = items.filter(function(i) { return i.kind === 'Essays & pages'; }).slice(0, 6);
+        var patterns = items.filter(function(i) { return i.kind !== 'Essays & pages'; }).slice(0, 7);
+        return essays.concat(patterns);
     }
 
     function initSearch(doc, services) {
@@ -79,25 +115,51 @@
             results.innerHTML = '<p class="search-modal-empty">' + escapeHtml(text) + '</p>';
         }
 
+        function busy(on) { if (results.classList) results.classList.toggle('is-searching', on); }
+
+        function idle() {
+            currentResults = []; activeIndex = -1;
+            results.innerHTML = '<div class="search-modal-idle">' +
+                '<p class="search-modal-empty">' + EMPTY + '</p>' +
+                '<p class="search-result-group">Try</p><div class="search-suggestions">' +
+                SUGGESTIONS.map(function(q) {
+                    return '<button type="button" class="search-suggestion" data-query="' + escapeHtml(q) + '">' + escapeHtml(q) + '</button>';
+                }).join('') + '</div></div>';
+        }
+
         function cancel() {
             generation++;
             clearTimeout(debounce);
             if (controller) controller.abort();
         }
 
-        function render(items, booksOk, postsOk) {
+        function row(item, i, query) {
+            var p = item.kind.indexOf('Hidden Patterns') === 0 ? patternTitle(item.title) : null;
+            var lead = p
+                ? '<span class="reader-badge" data-section="' + family(p.n) + '"><span class="reader-badge-number">' + p.n + '</span></span>'
+                : '<span class="search-result-mark" aria-hidden="true"></span>';
+            var date = !p && item.date ? '<span class="search-result-date">' + escapeHtml(item.date) + '</span>' : '';
+            return '<a href="' + escapeHtml(item.url) + '" class="search-result' + (p ? ' is-pattern' : '') + (i === 0 ? ' is-active' : '') + '">' +
+                lead + '<span class="search-result-text">' +
+                '<h3 class="search-result-title">' + escapeHtml(p ? p.name : item.title) + date + '</h3>' +
+                (item.excerpt ? '<p class="search-result-excerpt">' + highlight(item.excerpt, query) + '</p>' : '') +
+                '</span></a>';
+        }
+
+        function render(items, booksOk, postsOk, pending) {
             currentResults = items; activeIndex = items.length ? 0 : -1;
+            var query = input.value.trim();
             var group = '';
             var html = items.map(function(item, i) {
                 var heading = item.kind !== group ? '<p class="search-result-group">' + item.kind + '</p>' : '';
                 group = item.kind;
-                return heading + '<a href="' + escapeHtml(item.url) + '" class="search-result' + (i === 0 ? ' is-active' : '') + '">' +
-                    '<h3 class="search-result-title">' + escapeHtml(item.title) + '</h3>' +
-                    '<p class="search-result-excerpt">' + escapeHtml(item.excerpt) + '</p></a>';
+                return heading + row(item, i, query);
             }).join('');
-            if (!items.length) html = '<p class="search-modal-no-results">' +
-                (booksOk || postsOk ? 'No matches for “' + escapeHtml(input.value.trim()) + '”.' : 'Search is temporarily unavailable.') + '</p>';
-            if (!booksOk || !postsOk) html += '<p class="search-modal-empty">' +
+            if (pending) html += '<p class="search-modal-loading">Searching the book…</p>';
+            else if (!items.length) html = '<div class="search-modal-no-results"><p>' +
+                (booksOk || postsOk ? 'Nothing matches “' + escapeHtml(query) + '”.' : 'Search is temporarily unavailable.') +
+                '</p><p class="search-modal-empty">Try a single word, or browse <a href="' + SITE_ORIGIN + '/essays/">all essays</a> and <a href="' + SITE_ORIGIN + '/tag/start-end/">the book</a>.</p></div>';
+            if (!pending && (!booksOk || !postsOk)) html += '<p class="search-modal-empty">' +
                 (!booksOk ? 'Book search' : 'Post search') + ' is temporarily unavailable. Try again shortly.</p>';
             results.innerHTML = html;
         }
@@ -113,7 +175,8 @@
         function performSearch(query) {
             var requestId = generation;
             controller = new AbortController();
-            message('Searching…');
+            busy(true);
+            if (!currentResults.length) message('Searching…');
             var books = bounded(fetchBook(query, controller.signal));
             var posts = bounded(loadPagefind().then(function(pf) { return pf.search(query); })
                 .then(function(search) {
@@ -121,8 +184,16 @@
                     // full-text results from the book service.
                     return Promise.all(search.results.slice(0, 16).map(function(r) { return r.data(); }));
                 }));
+            // Pagefind answers first; show essays while the book service finishes.
+            posts.then(function(value) {
+                if (requestId !== generation || modal.hasAttribute('hidden') || bookDone) return;
+                render(mergeResults([], value, false).filter(function(i) { return i.kind === 'Essays & pages'; }), true, true, true);
+            }, function() {});
+            var bookDone = false;
+            books.then(function() { bookDone = true; }, function() { bookDone = true; });
             return Promise.allSettled([books, posts]).then(function(outcomes) {
                 if (requestId !== generation || modal.hasAttribute('hidden')) return;
+                busy(false);
                 controller.abort();
                 var booksOk = outcomes[0].status === 'fulfilled';
                 var postsOk = outcomes[1].status === 'fulfilled';
@@ -138,7 +209,7 @@
         }
         function closeModal() {
             cancel(); modal.setAttribute('hidden', ''); doc.body.style.overflow = '';
-            input.value = ''; message('Search posts and all 75 book patterns.');
+            input.value = ''; idle(); busy(false);
             if (previousFocus && previousFocus.focus) previousFocus.focus();
         }
         function setActive(index) {
@@ -149,6 +220,9 @@
                 if (i === activeIndex) el.scrollIntoView({ block: 'nearest' });
             });
         }
+        doc.querySelectorAll && doc.querySelectorAll('[data-search-open]').forEach(function(el) {
+            el.addEventListener('click', function(e) { e.preventDefault(); openModal(); });
+        });
         if (trigger) trigger.addEventListener('click', openModal);
         doc.addEventListener('keydown', function(e) {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -162,15 +236,20 @@
                 e.preventDefault(); doc.defaultView.location.href = currentResults[activeIndex].url;
             }
         });
-        modal.addEventListener('click', function(e) { if (e.target.closest('[data-search-close]')) closeModal(); });
+        modal.addEventListener('click', function(e) {
+            if (e.target.closest('[data-search-close]')) return closeModal();
+            var chip = e.target.closest('[data-query]');
+            if (chip) { input.value = chip.getAttribute('data-query'); input.focus(); cancel(); performSearch(input.value); }
+        });
         input.addEventListener('input', function() {
             cancel(); var query = input.value.trim();
-            if (!query) return message('Search posts and all 75 book patterns.');
+            if (!query) { busy(false); return idle(); }
             if (query.length > 160) return message('Try a shorter search (up to 160 characters).');
             debounce = setTimeout(function() { performSearch(query); }, 200);
         });
+        idle();
         return { performSearch: performSearch, openModal: openModal, closeModal: closeModal };
     }
-    if (typeof module !== 'undefined' && module.exports) module.exports = { initSearch: initSearch, mergeResults: mergeResults, resultUrl: resultUrl };
+    if (typeof module !== 'undefined' && module.exports) module.exports = { initSearch: initSearch, mergeResults: mergeResults, resultUrl: resultUrl, highlight: highlight, patternTitle: patternTitle };
     else document.addEventListener('DOMContentLoaded', function() { initSearch(document); });
 })();
