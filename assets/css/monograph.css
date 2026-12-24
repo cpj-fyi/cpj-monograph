@@ -497,6 +497,7 @@ blockquote.kg-blockquote-alt {
 .mono-register .reader-badge[data-section="direction"] { width: 34px; }
 .mono-register .reader-badge::before { background: var(--paper); opacity: 1; }
 .mono-register-name { font: 400 16px/1.3 var(--font-text); }
+.mono-register-name .mono-pn-meta { display: block; margin-top: 2px; color: #BDBDBD; }
 
 /* Under the essay: one quiet line, the same voice as the register. */
 .post:not(.chapter-page) .post-tags.mono-filed {

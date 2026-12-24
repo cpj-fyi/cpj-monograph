@@ -453,13 +453,18 @@
         const compact = items.length > 6;
         items.forEach(item => {
             const n = Number(item.querySelector('.mono-label')?.textContent.replace(/\D/g, ''));
-            const name = item.querySelector('.mono-list-title')?.textContent.trim();
+            // The title also contains the editorial note after a line break.
+            const title = item.querySelector('.mono-list-title')?.cloneNode(true);
+            title?.querySelector('.mono-note')?.remove();
+            const name = title?.textContent.trim();
+            const kind = item.dataset.kind;
+            const description = kind ? name + ' (' + kind + ')' : name;
             if (!n || !name) return;
             const family = patternFamily(n);
             const a = document.createElement('a');
             a.href = item.href;
-            a.title = n + '. ' + name;
-            a.setAttribute('aria-label', 'Pattern ' + n + ': ' + name);
+            a.title = n + '. ' + description;
+            a.setAttribute('aria-label', 'Pattern ' + n + ': ' + description);
             const badge = document.createElement('span');
             badge.className = 'reader-badge';
             if (family) badge.dataset.section = family.slug;
@@ -472,6 +477,12 @@
                 const label = document.createElement('span');
                 label.className = 'mono-register-name';
                 label.textContent = name;
+                if (kind) {
+                    const meta = document.createElement('span');
+                    meta.className = 'mono-pn-meta';
+                    meta.textContent = kind;
+                    label.append(meta);
+                }
                 a.append(label);
             }
             dd.append(a);
