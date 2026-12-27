@@ -1,4 +1,6 @@
-{{!-- Self-hosted, open-licence type: Source Serif 4 and Public Sans (variable).
-     @font-face rules live in assets/css/monograph.css. Preload the two faces seen first. --}}
-<link rel="preload" href="{{asset "fonts/monograph/source-serif-4-var-latin.woff2"}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{asset "fonts/monograph/public-sans-var-latin.woff2"}}" as="font" type="font/woff2" crossorigin>
+{{!-- Type: ABC Diatype and Diatype Mono (licensed, self-hosted, not in git;
+     added to the zip by npm run package). @font-face rules live in
+     assets/css/drawing-set.css. Source Serif 4 and Public Sans stay in
+     monograph.css as the fallback. Preload the two faces seen first. --}}
+<link rel="preload" href="{{asset "fonts/diatype/ABCDiatype-Regular.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{asset "fonts/diatype/ABCDiatypeMono-Medium.woff2"}}" as="font" type="font/woff2" crossorigin>

@@ -25,6 +25,7 @@
         initPostExtras();   // footnotes + sidenotes + math, in order
         initRegister();
         initEverything();
+        initDigits();       // last: wraps digit runs for Diatype's tabular figures
         document.querySelector('[data-open-search]')?.addEventListener('click', e => {
             const trigger = document.getElementById('search-trigger');
             if (trigger) { e.preventDefault(); trigger.click(); }
@@ -1358,6 +1359,42 @@
         }).observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['fill', 'stroke', 'stop-color', 'style'] });
     }
 
+    // A figure's label takes its title from the card's own heading or caption.
+    function figureTitle(root) {
+        var el = root.querySelector('h2, h3, h4, [class$="-title"], figcaption');
+        var text = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (!text) return '';
+        return text.length > 48 ? text.slice(0, 47).replace(/\s+\S*$/, '') + '…' : text;
+    }
+
+    // Diatype's tnum also swaps in tabular spaces and punctuation, so tabular
+    // figures go on digit runs only: each run is wrapped in <span class="dnum">.
+    function initDigits(root) {
+        root = root || document.body;
+        if (!root || !document.createTreeWalker) return;
+        var skip = 'script, style, svg, textarea, input, select, code, pre, .dnum, .reader-badge, [contenteditable]';
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+                return /\d/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(skip) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+        });
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (n) {
+            var frag = document.createDocumentFragment();
+            n.nodeValue.split(/(\d+(?:[.,:]\d+)*)/).forEach(function (part, i) {
+                if (!part) return;
+                if (i % 2) {
+                    var span = document.createElement('span');
+                    span.className = 'dnum';
+                    span.textContent = part;
+                    frag.appendChild(span);
+                } else frag.appendChild(document.createTextNode(part));
+            });
+            n.parentNode.replaceChild(frag, n);
+        });
+    }
+
     function initEssayFigures() {
         var content = document.querySelector('.post-body .content, .content');
         if (!content) return;
@@ -1373,6 +1410,8 @@
             // hx-* cards are wide typographic breakouts drawn for this site:
             // recolour them, but leave them unframed.
             if (root.matches('[class^="cpj-"]')) wrap.classList.add('mono-fig');
+            var title = figureTitle(root);
+            if (title) wrap.setAttribute('data-fig-title', title);
             var covered = (root.getAttribute('class') || '').split(/\s+/).some(function (c) { return FIGURE_CSS_COVERED.test(c); });
             if (!covered) recolourFigure(root);
         });

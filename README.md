@@ -53,7 +53,7 @@ npm run package
 | `npm test` | Runs moonphase and social-preview metadata regression tests in `test/` |
 | `npm run validate` | Runs GScan against Ghost theme requirements |
 | `npm run test:reader` | Starts its own fixture server and checks layout at ten widths, sticky titles, chapter shapes, mobile scrolling, pagination, fonts, access guards, and the mocked PatternPulse contract |
-| `npm run package` | Creates `dist/cpj-monograph-<version>.zip` using the version in `package.json` |
+| `npm run package` | Creates `dist/cpj-monograph-<version>.zip` using the version in `package.json`. Refuses to run without the eight Diatype WOFF2s (see below) |
 
 For an installed Google Chrome instead of downloaded Chromium, use `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Browser screenshots go to `dist/previews/`; both generated output and `node_modules/` are ignored by Git. The PatternPulse browser fixture is synthetic and does not validate a deployed research service.
 
@@ -190,6 +190,19 @@ The archive index in scripts/essay-patterns.json maps a published slug to patter
 ## Essay header and topics (2.8)
 
 The essay header puts the kicker (Essay, plus a Canon flag on featured essays) in the label column, then the title, the dek and a ruled register: published date, reading time, topics (the essays collection tag is left out) and the patterns the essay uses. `initRegister` in main.js copies the patterns from the "Patterns in this essay" band, so tagging stays the only source; with more than six it shows the numbered shapes without names. Under the essay, topics appear as one "Filed under" line. /tags/ is titled Topics: the six most-used topics (retired series excluded) as large counts, then a three-column A–Z index. Topic archives link back to it.
+
+## Diatype and the drawing set (3.0)
+
+Type is ABC Diatype and Diatype Mono, shared with Particulars, with Alt t (`ss03`) everywhere. Tabular figures (`tnum`) go only on digit runs: `initDigits()` in `main.js` wraps each one in `<span class="dnum">`, because Diatype's `tnum` also swaps in wide spaces and punctuation.
+
+The fonts are licensed (Dinamo web licence for cpj.fyi) and **must never be committed**: this repository is public. Put the eight WOFF2s from the Dinamo order in `assets/fonts/diatype/` (gitignored): `ABCDiatype-{Light,LightItalic,Regular,RegularItalic,Medium,Bold}.woff2` and `ABCDiatypeMono-{Regular,Medium}.woff2`. `npm run package` adds them to the zip and stops if any are missing (`ALLOW_NO_DIATYPE=1` overrides, and the site then falls back to Public Sans).
+
+`assets/css/drawing-set.css` loads last and holds the type and the texture. Each texture means one thing, one per surface:
+
+- **Hatching** on the bottom edge of every ink band. Density is pace: the homepage is densest (10px), essays are open (16px).
+- **Plan grid** under figures and ground bands.
+- **Hairlines** on the essay register.
+- **Mono labels**: Diatype Mono caps for callouts, dates and figure labels. A figure label reads "Fig. N · Title", with the title from the card's own heading or caption.
 
 ## Essay curation
 

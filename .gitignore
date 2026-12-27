@@ -17,3 +17,7 @@ dist/
 
 # Logs
 *.log
+
+# Licensed type (ABC Diatype, Dinamo web licence for cpj.fyi). Never commit:
+# the repo is public. Drop the WOFF2s here; npm run package adds them to the zip.
+assets/fonts/diatype/
