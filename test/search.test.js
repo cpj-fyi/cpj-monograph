@@ -24,7 +24,7 @@ const index = (results = [post]) => async () => ({ options() {}, search: async (
 test('merges book and post results, removes duplicate public book previews, normalizes safe URLs', () => {
     const results = mergeResults([book], [post, { url: '/60-hack-day/', meta: { title: book.title } }], true);
     assert.equal(results.length, 2);
-    assert.equal(results[0].kind, 'Essays & pages');
+    assert.equal(results[0].kind, 'Writing & pages');
     assert.equal(results[1].kind, 'Hidden Patterns');
     assert.equal(results[0].excerpt, 'A matching excerpt.');
     assert.equal(resultUrl('https://cpj-fyi.github.io/cpj-theme/13-network-of-teams/'), 'https://www.cpj.fyi/13-network-of-teams/');
@@ -78,9 +78,9 @@ test('essays lead, each group is capped, and query words are marked only after e
     const posts = Array.from({ length: 9 }, (_, i) => ({ url: '/essays/e' + i + '/', meta: { title: 'E' + i }, excerpt: '' }));
     const books = Array.from({ length: 9 }, (_, i) => ({ url: 'https://www.cpj.fyi/' + (i + 1) + '-p/', title: (i + 1) + '. P', excerpt: '' }));
     const merged = mergeResults(books, posts, true);
-    assert.equal(merged.filter(r => r.kind === 'Essays & pages').length, 6);
+    assert.equal(merged.filter(r => r.kind === 'Writing & pages').length, 6);
     assert.equal(merged.filter(r => r.kind === 'Hidden Patterns').length, 7);
-    assert.equal(merged[0].kind, 'Essays & pages');
+    assert.equal(merged[0].kind, 'Writing & pages');
     assert.equal(highlight('Teams <b>and</b> teams', 'teams'), '<mark>Teams</mark> &lt;b&gt;and&lt;/b&gt; <mark>teams</mark>');
     assert.ok(!highlight('a<b', '<b').includes('<b'));
     assert.deepEqual(patternTitle('70. No Leadership Offices'), { n: 70, name: 'No Leadership Offices' });

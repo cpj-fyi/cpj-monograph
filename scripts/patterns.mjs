@@ -25,7 +25,7 @@ function row(n, attrs='', note='') {
 function section(items) {
     return `<section class="mono-band mono-band-ground mono-patterns">
     <div class="mono-wrap mono-row">
-        <h2 class="mono-label mono-row-label">Patterns in this essay</h2>
+        <h2 class="mono-label mono-row-label">Related patterns</h2>
         <div class="mono-row-body mono-list">
 ${items.join('\n')}
         </div>
@@ -33,7 +33,7 @@ ${items.join('\n')}
 </section>`;
 }
 // Existing essays are indexed editorially. Explicit Ghost tags take precedence.
-const archive = JSON.parse(readFileSync('scripts/essay-patterns.json'));
+import {archive, writing} from './catalog.mjs';
 const sections = Object.entries(archive).map(([slug, refs]) => {
     assert.match(slug,/^[a-z0-9-]+$/);
     assert.ok(Object.keys(refs).length);

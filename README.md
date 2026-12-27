@@ -207,3 +207,9 @@ The fonts are licensed (Dinamo web licence for cpj.fyi) and **must never be comm
 ## Essay curation
 
 In scripts/reading.json, canon sets the order, selected includes the company cases and experiment groups those cases in their own section. Essays absent from both lists stay in Everything and search. The chronological archive currently handles 200 posts. Each essays entry has three read slugs. Ghost returns them oldest first using live titles and excerpts. The role-clarity retrospective intentionally links the older template. New essays default to three canon picks until assigned. Update static titles and dates here after renaming essays. Set minutes if the Ghost card estimate includes embedded markup (use proseWords on the original article content at 275 words per minute). Rebuild and commit generated partials with their inputs.
+
+## Writing and Works (3.0)
+
+Deploy the theme and the two additional static routes in routes.yaml together. Keep legacy collection membership and permalinks intact. /writing/ and the three previous archive indexes use partials/writing-index.hbs. New posts can use the writing tag with the default posts permalink. The index currently requests three pages of 100. Extend the queries before the archive reaches 300.
+
+scripts/writing.json records historical URLs, subjects, selections, index notes and chapter references. Add a row for a new post to curate it. Until then live posts appear in Other writing. scripts/essay-patterns.json and scripts/reading.json retain the original pattern annotations and reading lists. Run npm run editorial, npm test, node scripts/test-writing.mjs, npm run validate and npm run package. Works is a static template in works.hbs. No Ghost post edits are needed.

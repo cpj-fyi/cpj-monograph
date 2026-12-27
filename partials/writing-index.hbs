@@ -1,0 +1,48 @@
+<div class="mono-page writing-page">
+    <section class="mono-band mono-band-ink">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label">Since 2006</p>
+            <div class="mono-row-body">
+                <h1 class="mono-display-xl">Writing</h1>
+                <p class="mono-lede">How organizations work, and how to design them.</p>
+                <p class="mono-hero-links"><a href="#canon">The canon</a> · <a href="#selected">By subject</a> · <a href="#running-the-experiment">Running the Experiment</a> · <a href="#everything">Everything</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mono-band mono-band-ground" id="canon" aria-labelledby="mono-canon">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-canon">The canon</p>
+            <div class="mono-row-body">
+                {{> "canon"}}
+            </div>
+        </div>
+    </section>
+
+    {{> "collections"}}
+
+    <section id="everything" class="mono-band mono-band-paper" aria-labelledby="mono-essays-all">
+        <div class="mono-wrap mono-row">
+            <p class="mono-label mono-row-label" id="mono-essays-all">Everything</p>
+            <div class="mono-row-body">
+                <div class="writing-filters" hidden>
+                    <label>Subject <select id="writing-topic"><option value="">All subjects</option></select></label>
+                    <label>Year <select id="writing-year"><option value="">All years</option></select></label>
+                    <button type="button">Reset</button>
+                    <output aria-live="polite"></output>
+                </div>
+                <div class="mono-list" id="writing-list">
+                    {{#get "posts" filter="tag:[writing,essays,radar,five-things]" page="1" limit="100" order="published_at desc"}}
+                        {{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}
+                    {{/get}}
+                    {{#get "posts" filter="tag:[writing,essays,radar,five-things]" page="2" limit="100" order="published_at desc"}}
+                        {{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}
+                    {{/get}}
+                    {{#get "posts" filter="tag:[writing,essays,radar,five-things]" page="3" limit="100" order="published_at desc"}}
+                        {{#foreach posts}}{{> "mono-row-item"}}{{/foreach}}
+                    {{/get}}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

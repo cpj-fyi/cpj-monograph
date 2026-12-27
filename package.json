@@ -1,7 +1,7 @@
 {
   "name": "cpj-monograph",
-  "description": "Monograph: the Ghost theme for cpj.fyi, essays and books by Clay Parker Jones",
-  "version": "3.0.0",
+  "description": "Monograph: the Ghost theme for cpj.fyi, writing, works and books by Clay Parker Jones",
+  "version": "3.1.0",
   "license": "MIT",
   "author": {
     "name": "Clay Parker Jones",

@@ -2,7 +2,7 @@
 
 {{!--
     Single post template
-    Detects if post is essay or radar and adjusts layout accordingly
+    Shared across writing collections
 --}}
 
 {{#post}}
@@ -12,7 +12,7 @@
     <header class="post-header mono-band mono-band-ink mono-post-hero">
         <div class="mono-wrap mono-row">
             <div class="mono-row-label mono-post-kicker">
-                <span class="mono-label">{{#has tag="essays"}}Essay{{else}}{{#if primary_tag}}{{primary_tag.name}}{{else}}Post{{/if}}{{/has}}</span>
+                <span class="mono-label"><a href="{{@site.url}}/writing/">Writing</a></span>
                 {{#if featured}}<a class="mono-canon-flag" href="{{@site.url}}/#canon">Canon</a>{{/if}}
             </div>
             <div class="mono-row-body">
@@ -25,7 +25,7 @@
                 <dl class="mono-register">
                     <div><dt>Published</dt><dd><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time></dd></div>
                     {{#if reading_time}}<div><dt>Reading time</dt><dd data-reading-time>{{> "prose-time"}} read</dd></div>{{/if}}
-                    {{#if tags}}<div class="mono-register-topics"><dt>Filed under</dt><dd>{{#foreach tags}}{{#match slug "essays"}}{{else}}<a href="{{url}}">{{name}}</a>{{/match}}{{/foreach}}</dd></div>{{/if}}
+                    {{#if tags}}<div class="mono-register-topics"><dt>Filed under</dt><dd>{{> "writing-tags"}}</dd></div>{{/if}}
                     <div class="mono-register-patterns" hidden><dt>Patterns</dt><dd></dd></div>
                 </dl>
             </div>
@@ -62,15 +62,13 @@
         {{#if tags}}
             <nav class="post-tags mono-filed" aria-label="Filed under">
                 <span class="mono-label">Filed under</span>
-                <span class="mono-filed-links">{{#foreach tags}}<a href="{{url}}">{{name}}</a>{{/foreach}}</span>
+                <span class="mono-filed-links">{{> "writing-tags"}}</span>
             </nav>
         {{/if}}
     </div>
 
-    {{#has tag="essays"}}
-        {{> "patterns"}}
-        <script src="{{asset "js/patterns.js"}}"></script>
-    {{/has}}
+    {{> "patterns"}}
+    <script src="{{asset "js/patterns.js"}}"></script>
     {{> "comments"}}
 
     {{!-- One yellow surface per screen: gated posts already show the subscriber box. --}}
@@ -79,7 +77,7 @@
             <p class="mono-label mono-row-label">Newsletter</p>
             <div class="mono-row-body">
                 <form class="mono-subscribe" data-members-form="signup">
-                    <p class="mono-display-s">New essays by email, five to ten a year.</p>
+                    <p class="mono-display-s">New writing by email, five to ten a year.</p>
                     <div class="mono-subscribe-fields">
                         <label class="mono-label" for="mono-post-email">Email</label>
                         <input id="mono-post-email" data-members-email type="email" autocomplete="email" placeholder="you@company.com" required>

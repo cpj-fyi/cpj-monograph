@@ -45,38 +45,55 @@ test('cards and post headers share prose estimates for chart-heavy essays',()=>{
     assert.equal(time({slug:'other'}),'58 min');
 });
 
+const writing=require('../scripts/writing.json');
 const reading=JSON.parse(readFileSync('scripts/reading.json'));
 const partial=name=>hbs.compile(readFileSync('partials/'+name+'.hbs','utf8'));
 test('latest omits the ordered canon and archive collections retain all selections',()=>{
     const slugs=html=>[...html.matchAll(/href="\/essays\/([^/]+)\//g)].map(m=>m[1]);
     assert.deepEqual(slugs(partial('canon')({})),reading.canon);
     assert.deepEqual(new Set(slugs(partial('collections')({}))),new Set([...reading.selected,...reading.experiment]));
+    const all=partial('collections')({});
+    for(const w of Object.values(writing)) if(w.pick) assert.ok(all.includes(w.path),w.path);
     assert.ok(readFileSync('partials/latest.hbs','utf8').includes('slug:-['+reading.canon.join(',')+']'));
 });
 test('read on makes one query with three hand-picked destinations and no self link',()=>{
     const query=partial('read-on');
     hbs.registerHelper('get',(resource,o)=>o.hash.filter);
     for(const [slug,{read}] of Object.entries(reading.essays)){
-        assert.equal(query({slug}).trim(),'tag:essays+slug:['+read.join(',')+']');
+        assert.equal(query({slug}).trim(),'tag:[writing,essays,radar,five-things]+slug:['+read.join(',')+']');
         assert.equal(new Set(read.concat(slug)).size,4);
     }
-    assert.match(query({slug:'a-new-essay'}),/tag:essays\+slug:\[/);
+    assert.match(query({slug:'a-new-essay'}),/tag:\[writing,essays,radar,five-things\]\+slug:\[/);
 });
 test('each mapped chapter links back to the right essays and preserves the type',()=>{
     const refs=JSON.parse(readFileSync('scripts/essay-patterns.json'));
     const chapters=JSON.parse(readFileSync('scripts/fixtures/chapters.json')).slice(3);
+    for(const [slug,e] of Object.entries(writing)) if(e.patterns) refs[slug]=e.patterns;
     const back=partial('chapter-essays');
     for(const [index,c] of chapters.entries()){
         const html=back({slug:c.url.slice(1,-1)});
         const linked=Object.keys(refs).filter(s=>refs[s][index+1]);
         assert.equal(html.split('<a ').length-1,linked.length);
         for(const slug of linked){
-            assert.ok(html.includes('href="/essays/'+slug+'/"'));
+            assert.ok(html.includes('href="'+writing[slug].path+'"'));
             const ref=refs[slug][index+1];
             if(ref.kind){
                 assert.ok(html.includes(ref.kind+' · '+ref.note));
                 assert.ok(render({slug,tags:['essays']}).includes('data-kind="'+ref.kind+'"'));
             }
         }
+    }
+});
+test('all writing has access to the pattern index and both tag lists hide collection labels',()=>{
+    const post=readFileSync('post.hbs','utf8');
+    assert.equal(post.split('{{> "writing-tags"}}').length,3);
+    assert.ok(!post.includes('#has tag='));
+    hbs.registerHelper('foreach',(rows,o)=>rows.map(row=>o.fn(row)).join(''));
+    const tags=['essays','radar','five-things','writing','design'].map(slug=>({slug,name:slug,url:'/tag/'+slug+'/'}));
+    assert.equal(partial('writing-tags')({tags}),'<a href="/tag/design/">design</a>');
+    for(const [slug,entry] of Object.entries(writing)) {
+        if(!entry.patterns) continue;
+        const html=render({slug,tags:[]});
+        assert.equal(html.split('<a ').length-1,Object.keys(entry.patterns).length,slug);
     }
 });

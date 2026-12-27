@@ -64,6 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
         tail = section;
     }
     if (content.closest('.mono-about')) {
+        // Retire the unfinished Works teaser only while the placeholder exists.
+        for (const p of content.querySelectorAll('p')) {
+            if (!p.textContent.includes('Rooms, [one line on what it does]')) continue;
+            const link = document.createElement('a');
+            link.href = '/works/';
+            link.textContent = 'Explore Works';
+            p.replaceChildren('Clay makes software for teams and facilitators. His latest app, Rooms, puts a shared timer and instructions on everyone’s phone. ', link, '.');
+        }
         const before = [...content.querySelectorAll('h2')].find(h => title(h) === 'before');
         const table = before?.nextElementSibling || before?.parentElement.closest('.kg-card')?.nextElementSibling;
         if (table?.matches('table,figure:has(table),.kg-table-card')) band(before, [table], 'ground');
@@ -128,3 +136,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     if (!content.textContent.trim() && !content.querySelector('img,iframe,video,audio,hr,svg')) original.hidden = true;
 });
+
+// The index remains a complete list without JS.
+(function () {
+    const list = document.getElementById('writing-list');
+    const catalog = window.cpjWriting;
+    if (document.querySelector('.works-page')) document.title = 'Works — Clay Parker Jones';
+    if (!list || !catalog) return;
+    document.title = 'Writing — Clay Parker Jones';
+    const controls = document.querySelector('.writing-filters');
+    const topic = controls.querySelector('#writing-topic');
+    const year = controls.querySelector('#writing-year');
+    const rows = Array.from(list.children);
+    const topics = new Set(), years = new Set();
+    rows.forEach(row => {
+        const slug = row.pathname.split('/').filter(Boolean).pop();
+        const subject = catalog[slug]?.[1] || 'Other writing';
+        row.dataset.topic = subject;
+        years.add(row.dataset.year);
+        topics.add(subject);
+        const meta = document.createElement('span');
+        meta.textContent = subject;
+        row.querySelector('time').after(meta);
+        const details = document.createElement('div');
+        row.prepend(details);
+        details.append(row.querySelector('time'), meta);
+    });
+    [...topics].sort().forEach(t => topic.add(new Option(t,t)));
+    [...years].sort().reverse().forEach(y => year.add(new Option(y,y)));
+    function filter() {
+        let count = 0;
+        rows.forEach(row => {
+            row.hidden = !!((topic.value && row.dataset.topic !== topic.value) ||
+                (year.value && row.dataset.year !== year.value));
+            if (!row.hidden) count++;
+        });
+        controls.querySelector('output').textContent = count ? count + ' of ' + rows.length : 'No matches';
+    }
+    controls.addEventListener('change',filter);
+    controls.querySelector('button').onclick = () => { topic.value = year.value = ''; filter(); };
+    filter();
+    controls.hidden = false;
+})();

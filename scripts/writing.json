@@ -1,0 +1,1421 @@
+{
+  "the-open-organization-alliance-standard": {
+    "title": "The Open Organization Alliance Standard",
+    "path": "/radar/the-open-organization-alliance-standard/",
+    "date": "2026-12-15",
+    "topic": "Management & authority",
+    "patterns": {
+      "23": {
+        "anchor": "bounded context",
+        "kind": "In practice",
+        "note": "What can a unit promise to another unit?"
+      }
+    },
+    "pick": true
+  },
+  "changing-with-ai": {
+    "title": "Changing with AI",
+    "path": "/radar/changing-with-ai/",
+    "date": "2026-11-24",
+    "topic": "AI & work",
+    "patterns": {
+      "62": "changes"
+    }
+  },
+  "knowledge-factories-the-shape-of-work-and-the-shape-of-the-firm": {
+    "title": "Knowledge factories, the shape of work, and the shape of the firm",
+    "path": "/radar/knowledge-factories-the-shape-of-work-and-the-shape-of-the-firm/",
+    "date": "2026-11-23",
+    "topic": "AI & work",
+    "patterns": {
+      "63": "practices"
+    },
+    "pick": true
+  },
+  "nike-running-it-back": {
+    "title": "Nike: Running it back?",
+    "path": "/radar/nike-running-it-back/",
+    "date": "2026-11-19",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "16": {
+        "anchor": "running",
+        "kind": "In practice",
+        "note": "Nike changed which customers its product teams organized around."
+      }
+    },
+    "pick": true
+  },
+  "whats-the-deal-with-software-factories": {
+    "title": "What's the deal with Software Factories?",
+    "path": "/radar/whats-the-deal-with-software-factories/",
+    "date": "2026-11-18",
+    "topic": "AI & work",
+    "patterns": {
+      "18": "self-management",
+      "23": "domain ownership"
+    }
+  },
+  "podcast-self-organization-as-recursive-self-improvement": {
+    "title": "Podcast: Self-organization as recursive self-improvement",
+    "path": "/radar/podcast-self-organization-as-recursive-self-improvement/",
+    "date": "2026-11-17",
+    "topic": "Learning & change",
+    "patterns": {
+      "63": "Self-organization",
+      "43": "Team Charter",
+      "3": "Structural and Psychological Safety",
+      "2": "Rule of Law",
+      "35": "Demos pattern"
+    }
+  },
+  "the-radiologist-will-see-you-now": {
+    "title": "The radiologist will see you now",
+    "path": "/radar/the-radiologist-will-see-you-now/",
+    "date": "2026-11-16",
+    "topic": "AI & work",
+    "pick": true
+  },
+  "the-purpose-of-hierarchy-is-autonomy": {
+    "title": "The purpose of hierarchy is autonomy",
+    "path": "/essays/the-purpose-of-hierarchy-is-autonomy/",
+    "date": "2026-11-11",
+    "topic": "Management & authority"
+  },
+  "od-news-october-21st": {
+    "title": "OD News: October 21st",
+    "path": "/radar/od-news-october-21st/",
+    "date": "2026-10-21",
+    "topic": "Structure & strategy"
+  },
+  "podcast-creativity-thrives-on-explicit-contracts": {
+    "title": "Podcast: Creativity thrives on explicit contracts",
+    "path": "/radar/podcast-creativity-thrives-on-explicit-contracts/",
+    "date": "2026-10-08",
+    "topic": "Management & authority",
+    "patterns": {
+      "43": "agreements",
+      "23": "23. Domains, Assets & StandardsClear ownership of domains and assets reduces friction; each team knows its decisions and resources.Clay Parker JonesClay Parker Jones",
+      "40": "40. Colleague Letter of UnderstandingExplicitly document working agreements among colleagues.Clay Parker JonesClay Parker Jones",
+      "38": "38. Conflict as a ResourceTreat constructive conflict as essential and beneficial for progress.Clay Parker JonesClay Parker Jones"
+    }
+  },
+  "what-s": {
+    "title": "What’s an OS worth?",
+    "path": "/radar/what-s/",
+    "date": "2026-10-06",
+    "topic": "Structure & strategy"
+  },
+  "five-od-things-15": {
+    "title": "Five OD Things N° 15",
+    "path": "/five-things/five-od-things-15/",
+    "date": "2026-09-05",
+    "topic": "Management & authority",
+    "note": "How Valve redesigned Half-Life in meetings",
+    "patterns": {
+      "56": "meetings",
+      "35": "demos",
+      "63": "eliminate all distance between"
+    },
+    "pick": true
+  },
+  "design-briefs-2": {
+    "title": "Design Briefs N° 2",
+    "path": "/radar/design-briefs-2/",
+    "date": "2026-09-04",
+    "topic": "Design & culture"
+  },
+  "reducing-micro-teams-at-uber": {
+    "title": "Reducing micro-teams at Uber",
+    "path": "/radar/reducing-micro-teams-at-uber/",
+    "date": "2026-09-03",
+    "topic": "Management & authority",
+    "patterns": {
+      "19": {
+        "anchor": "micro-teams",
+        "kind": "Counterpoint",
+        "note": "How small can a team get before coordination gets harder?"
+      }
+    },
+    "pick": true
+  },
+  "ups-reorganizes-around-a-network": {
+    "title": "UPS reorganizes...around a network?",
+    "path": "/radar/ups-reorganizes-around-a-network/",
+    "date": "2026-09-01",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "17": {
+        "anchor": "global air network",
+        "kind": "In practice",
+        "note": "Several businesses depend on the same trucks, planes and hubs."
+      }
+    },
+    "pick": true
+  },
+  "make-room-for-maintenance": {
+    "title": "Make room for maintenance",
+    "path": "/radar/make-room-for-maintenance/",
+    "date": "2026-08-31",
+    "topic": "Learning & change",
+    "patterns": {
+      "65": {
+        "anchor": "four-week",
+        "kind": "In practice",
+        "note": "At Undercurrent we sold twelve cycles and kept the thirteenth free."
+      }
+    },
+    "pick": true
+  },
+  "project-ot-okay-transformation": {
+    "title": "Project OT: Okay, Transformation?",
+    "path": "/radar/project-ot-okay-transformation/",
+    "date": "2026-08-27",
+    "topic": "AI & work",
+    "patterns": {
+      "36": {
+        "anchor": "code changes",
+        "kind": "In practice",
+        "note": "What would count as an improvement in software output?"
+      }
+    }
+  },
+  "ai-can-redesign-a-job-without-doing-any-of-it": {
+    "title": "AI can redesign a job without doing any of it",
+    "path": "/radar/ai-can-redesign-a-job-without-doing-any-of-it/",
+    "date": "2026-08-26",
+    "topic": "AI & work"
+  },
+  "divisions-are-companies-in-waiting": {
+    "title": "Divisions Are Companies in Waiting",
+    "path": "/radar/divisions-are-companies-in-waiting/",
+    "date": "2026-08-25",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "9": "Dissolvability"
+    },
+    "pick": true
+  },
+  "the-fabricated-front": {
+    "title": "The Fabricated Front",
+    "path": "/radar/the-fabricated-front/",
+    "date": "2026-08-24",
+    "topic": "AI & work"
+  },
+  "target-reallocates-from-center-to-edge": {
+    "title": "Target reallocates from center to edge",
+    "path": "/radar/target-reallocates-from-center-to-edge/",
+    "date": "2026-08-19",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "14": "district",
+      "4": "added capacity where employees meet customers"
+    }
+  },
+  "the-first-jobs-eliminated-by-ai-might-be-empty": {
+    "title": "The first jobs eliminated by AI might be empty",
+    "path": "/radar/the-first-jobs-eliminated-by-ai-might-be-empty/",
+    "date": "2026-08-18",
+    "topic": "AI & work"
+  },
+  "openness-drives-profitability": {
+    "title": "Openness drives profitability",
+    "path": "/radar/openness-drives-profitability/",
+    "date": "2026-08-17",
+    "topic": "Learning & change",
+    "patterns": {
+      "50": "open source"
+    }
+  },
+  "two-camps": {
+    "title": "Two Camps",
+    "path": "/essays/two-camps/",
+    "date": "2026-08-16",
+    "topic": "Structure & strategy"
+  },
+  "five-od-things-14": {
+    "title": "Five OD Things N° 14",
+    "path": "/five-things/five-od-things-14/",
+    "date": "2026-08-15",
+    "topic": "AI & work",
+    "note": "What counts as code?",
+    "patterns": {
+      "57": "Logbook"
+    }
+  },
+  "37signals-writes-the-manual-for-having-fewer-managers": {
+    "title": "37signals writes the manual for having fewer managers",
+    "path": "/radar/37signals-writes-the-manual-for-having-fewer-managers/",
+    "date": "2026-08-14",
+    "topic": "Management & authority",
+    "patterns": {
+      "14": "Distributed Management",
+      "67": "removed"
+    },
+    "pick": true
+  },
+  "why-cant-we-have-nice-things": {
+    "title": "Why can't we have nice things?",
+    "path": "/radar/why-cant-we-have-nice-things/",
+    "date": "2026-08-13",
+    "topic": "Design & culture"
+  },
+  "ai-transformation-is-a-workflow-problem": {
+    "title": "AI transformation is a workflow problem",
+    "path": "/radar/ai-transformation-is-a-workflow-problem/",
+    "date": "2026-08-12",
+    "topic": "AI & work",
+    "patterns": {
+      "63": "workflow",
+      "14": "decision rights",
+      "13": "network of teams",
+      "57": "logbook"
+    }
+  },
+  "from-hierarchy-to-intelligence-round-1": {
+    "title": "From Hierarchy to Intelligence: Round 1",
+    "path": "/radar/from-hierarchy-to-intelligence-round-1/",
+    "date": "2026-08-11",
+    "topic": "AI & work"
+  },
+  "cursor-treats-every-hire-like-an-executive-search": {
+    "title": "Cursor treats every hire like an executive search",
+    "path": "/radar/cursor-treats-every-hire-like-an-executive-search/",
+    "date": "2026-08-10",
+    "topic": "Management & authority"
+  },
+  "conditions-for-good-design": {
+    "title": "Conditions for Good Design",
+    "path": "/radar/conditions-for-good-design/",
+    "date": "2026-08-07",
+    "topic": "Management & authority",
+    "patterns": {
+      "23": {
+        "anchor": "design judgment",
+        "kind": "In practice",
+        "note": "Who gets to decide what looks good?"
+      }
+    },
+    "pick": true
+  },
+  "google-separates-the-scientist-from-the-operator": {
+    "title": "Google separates the scientist from the operator",
+    "path": "/radar/google-separates-the-scientist-from-the-operator/",
+    "date": "2026-08-06",
+    "topic": "Management & authority",
+    "patterns": {
+      "11": "These activities run at different speeds and respond to different incentives."
+    }
+  },
+  "when-everyone-delayers-at-once": {
+    "title": "When Everyone Delayers at Once",
+    "path": "/radar/when-everyone-delayers-at-once/",
+    "date": "2026-08-05",
+    "topic": "Management & authority",
+    "patterns": {
+      "14": "managers"
+    }
+  },
+  "the-pushback-clock": {
+    "title": "The Pushback Clock",
+    "path": "/radar/the-pushback-clock/",
+    "date": "2026-08-04",
+    "topic": "Management & authority",
+    "patterns": {
+      "8": "roles",
+      "67": {
+        "anchor": "flight attendant",
+        "kind": "In practice",
+        "note": "Where does paid work begin?"
+      }
+    }
+  },
+  "learning-to-branch": {
+    "title": "Learning to Branch",
+    "path": "/radar/learning-to-branch/",
+    "date": "2026-08-03",
+    "topic": "Structure & strategy"
+  },
+  "the-end-of-role-clarity": {
+    "title": "The End of Role Clarity",
+    "path": "/essays/the-end-of-role-clarity/",
+    "date": "2026-02-22",
+    "topic": "Management & authority"
+  },
+  "good-design-is-good-will": {
+    "title": "Good Design is Good Will",
+    "path": "/radar/good-design-is-good-will/",
+    "date": "2026-02-20",
+    "topic": "Design & culture",
+    "patterns": {
+      "61": "produce good work",
+      "4": "Expanded Available Power",
+      "58": "Emergent Leadership",
+      "21": "Guilds"
+    }
+  },
+  "nestle-is-eating-itself-on-purpose": {
+    "title": "Nestlé Is Eating Itself (On Purpose)",
+    "path": "/radar/nestle-is-eating-itself-on-purpose/",
+    "date": "2026-02-19",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "9": "Dissolvability",
+      "23": "Domains, Assets & Standards",
+      "2": "Rule of Law",
+      "11": "Pace Layers"
+    }
+  },
+  "five-od-things-13": {
+    "title": "Five OD Things N° 13",
+    "path": "/five-things/five-od-things-13/",
+    "date": "2026-02-18",
+    "topic": "AI & work",
+    "note": "How AI changes who talks to whom",
+    "patterns": {
+      "32": "Transparency",
+      "2": "Rule of Law",
+      "57": "Logbook",
+      "29": "care even at the cost of efficiency",
+      "3": "Probably office hours with no agenda, Slack channels where \"I don't know\" is a normal answer, documentation maintained as a commons.",
+      "21": "Guilds",
+      "4": "Expanded Available Power"
+    },
+    "pick": true
+  },
+  "company-as-code": {
+    "title": "Company as Code",
+    "path": "/radar/company-as-code/",
+    "date": "2026-02-12",
+    "topic": "Management & authority",
+    "patterns": {
+      "2": "Rule of Law",
+      "32": "Transparency"
+    }
+  },
+  "survey-on-hidden-patterns": {
+    "title": "Survey on Hidden Patterns",
+    "path": "/radar/survey-on-hidden-patterns/",
+    "date": "2026-02-10",
+    "topic": "Learning & change",
+    "patterns": {
+      "59": "survey",
+      "62": "Experimentation",
+      "61": "Flow State Work",
+      "64": "Length Limit",
+      "15": "Elections",
+      "55": "Kanban",
+      "3": "Structural & Psychological Safety",
+      "6": "Do No Harm",
+      "44": "Check In & Out"
+    }
+  },
+  "design-feeling": {
+    "title": "Design Feeling",
+    "path": "/radar/design-feeling/",
+    "date": "2026-02-09",
+    "topic": "Design & culture",
+    "patterns": {
+      "7": "Wholeness",
+      "44": "Check In & Out",
+      "3": "Psychological Safety"
+    },
+    "pick": true
+  },
+  "when-it-starts-feeling-like-a-video-game": {
+    "title": "When It Starts Feeling Like a Video Game",
+    "path": "/essays/when-it-starts-feeling-like-a-video-game/",
+    "date": "2026-02-08",
+    "topic": "AI & work"
+  },
+  "the-new-five-forces": {
+    "title": "The New Five Forces",
+    "path": "/radar/the-new-five-forces/",
+    "date": "2026-02-05",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "27": "annual planning",
+      "26": "Do the Right Thing",
+      "13": "Network of Teams"
+    }
+  },
+  "a-city-is-not-a-computer-other-urban-intelligences": {
+    "title": "A City Is Not a Computer: Other Urban Intelligences",
+    "path": "/radar/a-city-is-not-a-computer-other-urban-intelligences/",
+    "date": "2026-02-04",
+    "topic": "Design & culture"
+  },
+  "insead-ai-changes-the-org-chart": {
+    "title": "INSEAD: AI Changes the Org Chart",
+    "path": "/radar/insead-ai-changes-the-org-chart/",
+    "date": "2026-02-03",
+    "topic": "AI & work",
+    "patterns": {
+      "19": "smaller teams",
+      "4": "Expanded Available Power",
+      "21": "Guilds",
+      "13": "Network of Teams"
+    }
+  },
+  "the-decision-bottleneck": {
+    "title": "The Decision Bottleneck",
+    "path": "/radar/the-decision-bottleneck/",
+    "date": "2026-02-02",
+    "topic": "Management & authority",
+    "patterns": {
+      "30": "Structured Decision-Making",
+      "27": "Active Steering",
+      "4": "Expanded Available Power"
+    }
+  },
+  "structure-is-not-organization": {
+    "title": "Structure Is Not Organization",
+    "path": "/radar/structure-is-not-organization/",
+    "date": "2026-01-29",
+    "topic": "Structure & strategy"
+  },
+  "divisions-as-differentiators": {
+    "title": "Divisions as Differentiators",
+    "path": "/radar/divisions-as-differentiators/",
+    "date": "2026-01-27",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "16": "segments",
+      "23": "Domains, Assets & Standards",
+      "19": "Lean Teams"
+    }
+  },
+  "the-unbundling-of-the-cfo-at-coke": {
+    "title": "The Unbundling of the CFO at Coke",
+    "path": "/radar/the-unbundling-of-the-cfo-at-coke/",
+    "date": "2026-01-26",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "8": "CFO",
+      "23": "domain",
+      "11": "Pace Layers",
+      "58": "Emergent Leadership"
+    }
+  },
+  "great-leaders-are-great-followers": {
+    "title": "Great Leaders are Great Followers",
+    "path": "/radar/great-leaders-are-great-followers/",
+    "date": "2026-01-23",
+    "topic": "Management & authority",
+    "patterns": {
+      "14": "Distributed Management",
+      "24": "Upward Representation",
+      "30": "Structured Decision-Making",
+      "15": "Elections"
+    }
+  },
+  "anthropics-ai-constitution-is-an-exercise-in-rule-of-law-governance": {
+    "title": "Anthropic’s AI constitution is an exercise in rule-of-law governance",
+    "path": "/radar/anthropics-ai-constitution-is-an-exercise-in-rule-of-law-governance/",
+    "date": "2026-01-22",
+    "topic": "Management & authority",
+    "patterns": {
+      "2": "Rule of Law",
+      "29": "even over"
+    }
+  },
+  "enterprise-ai-is-getting-stuck-on-people": {
+    "title": "Enterprise AI is getting stuck on people",
+    "path": "/radar/enterprise-ai-is-getting-stuck-on-people/",
+    "date": "2026-01-21",
+    "topic": "AI & work"
+  },
+  "ai-and-obsolescence-anthropic-research": {
+    "title": "AI and Obsolescence: Anthropic Research",
+    "path": "/radar/ai-and-obsolescence-anthropic-research/",
+    "date": "2026-01-20",
+    "topic": "AI & work",
+    "patterns": {
+      "13": "13. Network of Teams"
+    }
+  },
+  "introducing-ccccharter": {
+    "title": "Introducing ccccharter",
+    "path": "/radar/introducing-ccccharter/",
+    "date": "2026-01-05",
+    "topic": "Running the Experiment",
+    "patterns": {
+      "43": "charter",
+      "65": "cadence (65)",
+      "2": "rule of law (2)",
+      "57": "logbook (57)"
+    },
+    "pick": true
+  },
+  "five-od-things-12": {
+    "title": "Five OD Things N° 12",
+    "path": "/five-things/five-od-things-12/",
+    "date": "2025-08-07",
+    "topic": "Management & authority",
+    "note": "Superintelligence and the teams building it"
+  },
+  "five-od-things-11": {
+    "title": "Five OD Things Nº 11",
+    "path": "/five-things/five-od-things-11/",
+    "date": "2025-07-25",
+    "topic": "Design & culture",
+    "note": "Krugman on platform decay"
+  },
+  "super-performance": {
+    "title": "Super Performance",
+    "path": "/essays/super-performance/",
+    "date": "2025-07-16",
+    "topic": "Management & authority"
+  },
+  "the-changemakers-skills-maturity-matrix-2": {
+    "title": "The Changemaker's Skills Maturity Matrix",
+    "path": "/radar/the-changemakers-skills-maturity-matrix-2/",
+    "date": "2024-10-17",
+    "topic": "Learning & change"
+  },
+  "five-org-design-things-10": {
+    "title": "Five Org Design Things N° 10",
+    "path": "/five-things/five-org-design-things-10/",
+    "date": "2024-05-19",
+    "topic": "Learning & change",
+    "note": "A digital edition of A Pattern Language"
+  },
+  "five-creativity-things": {
+    "title": "Five Creativity Things",
+    "path": "/five-things/five-creativity-things/",
+    "date": "2024-05-13",
+    "topic": "Design & culture",
+    "note": "Why creativity is unreliable"
+  },
+  "five-org-design-things-9": {
+    "title": "Five Org Design Things N° 9",
+    "path": "/five-things/five-org-design-things-9/",
+    "date": "2024-05-05",
+    "topic": "Learning & change",
+    "note": "Organizational health and performance",
+    "patterns": {
+      "59": "health"
+    }
+  },
+  "high-quality-mission-necessary-but-not-sufficient": {
+    "title": "High-quality mission: necessary but not sufficient",
+    "path": "/essays/high-quality-mission-necessary-but-not-sufficient/",
+    "date": "2024-04-16",
+    "topic": "Structure & strategy"
+  },
+  "why-nothing-gets-done-around-here": {
+    "title": "Why Nothing Gets Done Around Here",
+    "path": "/essays/why-nothing-gets-done-around-here/",
+    "date": "2023-11-26",
+    "topic": "Management & authority"
+  },
+  "the-matrix-design-canvas": {
+    "title": "The Matrix Design Canvas",
+    "path": "/radar/the-matrix-design-canvas/",
+    "date": "2023-11-12",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "23": "roles"
+    }
+  },
+  "five-org-design-things-8": {
+    "title": "Five Org Design Things N° 8",
+    "path": "/five-things/five-org-design-things-8/",
+    "date": "2023-09-27",
+    "topic": "Structure & strategy",
+    "note": "Technology and the boundaries of the firm"
+  },
+  "reimagining-the-marketing-organization-in-the-age-of-generative-ai": {
+    "title": "Reimagining the marketing organization in the age of generative AI",
+    "path": "/essays/reimagining-the-marketing-organization-in-the-age-of-generative-ai/",
+    "date": "2023-08-02",
+    "topic": "AI & work"
+  },
+  "how-your-org-structure-is-leaving-millions-on-the-table": {
+    "title": "How your org structure is leaving millions on the table",
+    "path": "/essays/how-your-org-structure-is-leaving-millions-on-the-table/",
+    "date": "2023-04-20",
+    "topic": "Structure & strategy"
+  },
+  "emergent-learning-development-guide-to-how-and-why": {
+    "title": "Emergent Learning & Development: Guide to How and Why",
+    "path": "/essays/emergent-learning-development-guide-to-how-and-why/",
+    "date": "2023-02-23",
+    "topic": "Learning & change"
+  },
+  "netflix-democracy-and-operational-excellence": {
+    "title": "Netflix, Democracy, and ~Operational Excellence",
+    "path": "/radar/netflix-democracy-and-operational-excellence/",
+    "date": "2023-01-24",
+    "topic": "Management & authority"
+  },
+  "five-org-design-things-7": {
+    "title": "Five Org Design Things N° 7",
+    "path": "/five-things/five-org-design-things-7/",
+    "date": "2023-01-22",
+    "topic": "Structure & strategy",
+    "note": "Internal capabilities and activist investors"
+  },
+  "how-internal-capabilities-evolve": {
+    "title": "How Internal Capabilities Evolve",
+    "path": "/radar/how-internal-capabilities-evolve/",
+    "date": "2023-01-20",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "17": "capabilities"
+    }
+  },
+  "activist-presentations-corporate-structure": {
+    "title": "Activist Presentations & Corporate Structure",
+    "path": "/radar/activist-presentations-corporate-structure/",
+    "date": "2023-01-19",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "9": "Standalone"
+    }
+  },
+  "undercurrent-story-forms": {
+    "title": "Undercurrent Story Forms",
+    "path": "/essays/undercurrent-story-forms/",
+    "date": "2023-01-18",
+    "topic": "Design & culture"
+  },
+  "why-does-darpa-work": {
+    "title": "Why Does DARPA Work?",
+    "path": "/essays/why-does-darpa-work/",
+    "date": "2023-01-17",
+    "topic": "Structure & strategy"
+  },
+  "five-org-design-things-6": {
+    "title": "Five Org Design Things N° 6",
+    "path": "/five-things/five-org-design-things-6/",
+    "date": "2023-01-15",
+    "topic": "Management & authority",
+    "note": "Practicing real work",
+    "patterns": {
+      "30": "decision"
+    }
+  },
+  "org-structure-predicts-code-quality": {
+    "title": "Org Structure predicts Code Quality",
+    "path": "/radar/org-structure-predicts-code-quality/",
+    "date": "2023-01-10",
+    "topic": "Structure & strategy"
+  },
+  "shopify-meeting-diet": {
+    "title": "Shopify's Meeting Diet",
+    "path": "/radar/shopify-meeting-diet/",
+    "date": "2023-01-09",
+    "topic": "Management & authority",
+    "patterns": {
+      "61": {
+        "anchor": "recurring meetings",
+        "kind": "In practice",
+        "note": "Shopify cleared calendars to make room for uninterrupted work."
+      }
+    }
+  },
+  "five-org-design-things-5": {
+    "title": "Five Org Design Things N° 5",
+    "path": "/five-things/five-org-design-things-5/",
+    "date": "2023-01-08",
+    "topic": "Management & authority",
+    "note": "The cost of excess management",
+    "patterns": {
+      "14": "managers"
+    }
+  },
+  "the-great-managerial-transfer": {
+    "title": "The Great Managerial Transfer",
+    "path": "/radar/the-great-managerial-transfer/",
+    "date": "2023-01-06",
+    "topic": "Management & authority",
+    "patterns": {
+      "13": "teams"
+    }
+  },
+  "disruption-is-on-decline": {
+    "title": "Disruption is on Decline",
+    "path": "/essays/disruption-is-on-decline/",
+    "date": "2023-01-05",
+    "topic": "Structure & strategy"
+  },
+  "state-of-teaming-most-are-bad-some-are-really-really-good": {
+    "title": "The State of Teaming: Most are bad. Some are really, really good",
+    "path": "/essays/state-of-teaming-most-are-bad-some-are-really-really-good/",
+    "date": "2023-01-04",
+    "topic": "Management & authority"
+  },
+  "are-nas-about-page": {
+    "title": "Are.na's About Page",
+    "path": "/radar/are-nas-about-page/",
+    "date": "2023-01-03",
+    "topic": "Design & culture",
+    "patterns": {
+      "50": "building in public"
+    },
+    "pick": true
+  },
+  "skills-maturity-matrix-organizational-pace-layers": {
+    "title": "Skills Maturity Matrix + Organizational Pace Layers",
+    "path": "/radar/skills-maturity-matrix-organizational-pace-layers/",
+    "date": "2022-12-06",
+    "topic": "Learning & change",
+    "patterns": {
+      "11": "Pace"
+    }
+  },
+  "centralization-for-marketers": {
+    "title": "Centralization (For Marketers)",
+    "path": "/essays/centralization-for-marketers/",
+    "date": "2022-11-30",
+    "topic": "Structure & strategy"
+  },
+  "pace-layers-for-organization": {
+    "title": "Pace Layers for Organization",
+    "path": "/essays/pace-layers-for-organization/",
+    "date": "2022-04-26",
+    "topic": "Structure & strategy"
+  },
+  "use-dice-instead-of-raci": {
+    "title": "Use DICE instead of RACI",
+    "path": "/radar/use-dice-instead-of-raci/",
+    "date": "2022-02-11",
+    "topic": "Management & authority",
+    "patterns": {
+      "30": "decisions"
+    }
+  },
+  "scheduling-at-black-glass": {
+    "title": "Scheduling at Black Glass",
+    "path": "/radar/scheduling-at-black-glass/",
+    "date": "2022-01-14",
+    "topic": "Running the Experiment",
+    "patterns": {
+      "65": {
+        "anchor": "shared calendar",
+        "kind": "In practice",
+        "note": "We put time off on the company calendar."
+      }
+    },
+    "pick": true
+  },
+  "role-based-team-structure": {
+    "title": "Role-Based Team Structure",
+    "path": "/essays/role-based-team-structure/",
+    "date": "2021-01-06",
+    "topic": "Management & authority"
+  },
+  "software-for-scaled-organizing": {
+    "title": "Software for Scaled Organizing",
+    "path": "/radar/software-for-scaled-organizing/",
+    "date": "2020-06-25",
+    "topic": "Management & authority",
+    "patterns": {
+      "32": "information"
+    }
+  },
+  "the-trouble-with-hierarchy": {
+    "title": "The Trouble With Hierarchy",
+    "path": "/radar/the-trouble-with-hierarchy/",
+    "date": "2020-06-18",
+    "topic": "Management & authority",
+    "patterns": {
+      "13": "network of teams"
+    }
+  },
+  "john-collison-on-stripes-org-design": {
+    "title": "John Collison on Stripe's Org Design",
+    "path": "/radar/john-collison-on-stripes-org-design/",
+    "date": "2020-06-17",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "27": "capital allocation"
+    }
+  },
+  "less-strategy-more-structure": {
+    "title": "Less Strategy, More Structure",
+    "path": "/essays/less-strategy-more-structure/",
+    "date": "2020-02-25",
+    "topic": "Structure & strategy"
+  },
+  "five-org-design-things-4": {
+    "title": "Five Org Design Things N° 4",
+    "path": "/five-things/five-org-design-things-4/",
+    "date": "2020-02-17",
+    "topic": "Structure & strategy",
+    "note": "Vertical integration at Tesla"
+  },
+  "decentralized-orgs-justice": {
+    "title": "Aragon Court & Decentralizing Justice",
+    "path": "/radar/decentralized-orgs-justice/",
+    "date": "2020-02-11",
+    "topic": "Management & authority",
+    "patterns": {
+      "39": "dispute"
+    }
+  },
+  "rethinking-dynamism": {
+    "title": "Rethinking Dynamism",
+    "path": "/essays/rethinking-dynamism/",
+    "date": "2020-01-02",
+    "topic": "Structure & strategy"
+  },
+  "onward": {
+    "title": "Onward!",
+    "path": "/essays/onward/",
+    "date": "2019-08-29",
+    "topic": "Design & culture"
+  },
+  "competitive-intensity-business-models-and-distributed-authority": {
+    "title": "Competitive Intensity, Business Models, and Distributed Authority",
+    "path": "/essays/competitive-intensity-business-models-and-distributed-authority/",
+    "date": "2019-04-02",
+    "topic": "Structure & strategy"
+  },
+  "marvin-weisbord-responsive-org": {
+    "title": "Assessing Performance in Responsive Orgs",
+    "path": "/essays/marvin-weisbord-responsive-org/",
+    "date": "2019-02-21",
+    "topic": "Management & authority"
+  },
+  "the-trouble-with-innovation": {
+    "title": "The Trouble With Innovation",
+    "path": "/essays/the-trouble-with-innovation/",
+    "date": "2018-11-27",
+    "topic": "Learning & change"
+  },
+  "cooperation-discord": {
+    "title": "Cooperation & Discord",
+    "path": "/essays/cooperation-discord/",
+    "date": "2017-06-06",
+    "topic": "Management & authority"
+  },
+  "small-experiments-with-radical-intent": {
+    "title": "Small Experiments With Radical Intent",
+    "path": "/essays/small-experiments-with-radical-intent/",
+    "date": "2017-03-27",
+    "topic": "Learning & change"
+  },
+  "change-activism": {
+    "title": "Change Activism",
+    "path": "/essays/change-activism/",
+    "date": "2017-03-21",
+    "topic": "Learning & change"
+  },
+  "peeling-carrots": {
+    "title": "Peeling Carrots",
+    "path": "/essays/peeling-carrots/",
+    "date": "2017-03-15",
+    "topic": "Learning & change"
+  },
+  "managing-augusts-finances": {
+    "title": "Managing August’s Finances",
+    "path": "/essays/managing-augusts-finances/",
+    "date": "2017-02-16",
+    "topic": "Running the Experiment"
+  },
+  "bonuses-at-august": {
+    "title": "Bonuses At August",
+    "path": "/essays/bonuses-at-august/",
+    "date": "2017-02-01",
+    "topic": "Running the Experiment"
+  },
+  "ownership-symmetry": {
+    "title": "Ownership & Symmetry",
+    "path": "/essays/ownership-symmetry/",
+    "date": "2017-01-11",
+    "topic": "Management & authority"
+  },
+  "augusts-starter-governance-kernel": {
+    "title": "August's Starter Governance Kernel",
+    "path": "/essays/augusts-starter-governance-kernel/",
+    "date": "2016-04-21",
+    "topic": "Running the Experiment"
+  },
+  "type-2-organizations": {
+    "title": "Type 2 Organizations",
+    "path": "/essays/type-2-organizations/",
+    "date": "2016-04-14",
+    "topic": "Structure & strategy"
+  },
+  "augusts-specific-public-benefit": {
+    "title": "August’s Specific Public Benefit",
+    "path": "/essays/augusts-specific-public-benefit/",
+    "date": "2016-04-12",
+    "topic": "Running the Experiment"
+  },
+  "the-new-model-for-scaling-a-company": {
+    "title": "The New Model for Scaling a Company",
+    "path": "/essays/the-new-model-for-scaling-a-company/",
+    "date": "2015-10-08",
+    "topic": "Structure & strategy"
+  },
+  "amazon-achievement": {
+    "title": "Amazon & Achievement",
+    "path": "/essays/amazon-achievement/",
+    "date": "2015-09-30",
+    "topic": "Structure & strategy"
+  },
+  "the-main-objective-legitimacy": {
+    "title": "The Main Objective: Legitimacy",
+    "path": "/essays/the-main-objective-legitimacy/",
+    "date": "2015-09-26",
+    "topic": "Management & authority"
+  },
+  "open-undercurrent": {
+    "title": "Open Undercurrent",
+    "path": "/essays/open-undercurrent/",
+    "date": "2015-06-12",
+    "topic": "Running the Experiment"
+  },
+  "the-organization-is-broken": {
+    "title": "The Organization Is Broken",
+    "path": "/essays/the-organization-is-broken/",
+    "date": "2015-05-19",
+    "topic": "Structure & strategy"
+  },
+  "clarity-hurts": {
+    "title": "Clarity Hurts",
+    "path": "/essays/clarity-hurts/",
+    "date": "2015-02-23",
+    "topic": "Management & authority"
+  },
+  "show-up-whole": {
+    "title": "Show Up Whole",
+    "path": "/essays/show-up-whole/",
+    "date": "2015-02-05",
+    "topic": "Design & culture"
+  },
+  "scheduling-at-undercurrent": {
+    "title": "Scheduling at Undercurrent",
+    "path": "/essays/scheduling-at-undercurrent/",
+    "date": "2015-02-04",
+    "topic": "Running the Experiment"
+  },
+  "organizing-even-over-org-design": {
+    "title": "Organizing Even Over Org Design",
+    "path": "/essays/organizing-even-over-org-design/",
+    "date": "2014-12-04",
+    "topic": "Structure & strategy"
+  },
+  "21-rules-for-lab-development": {
+    "title": "21 Rules for Lab Development",
+    "path": "/essays/21-rules-for-lab-development/",
+    "date": "2014-11-09",
+    "topic": "Learning & change"
+  },
+  "five-strategy-things-5": {
+    "title": "Five Strategy Things N° 5",
+    "path": "/five-things/five-strategy-things-5/",
+    "date": "2014-11-03",
+    "topic": "Structure & strategy",
+    "note": "Changing the recipe at Chick-fil-A"
+  },
+  "flattening": {
+    "title": "Flattening",
+    "path": "/essays/flattening/",
+    "date": "2014-11-02",
+    "topic": "Management & authority"
+  },
+  "five-org-design-things-3": {
+    "title": "Five Org Design Things N° 3",
+    "path": "/five-things/five-org-design-things-3/",
+    "date": "2014-10-28",
+    "topic": "Management & authority",
+    "note": "What makes a team real?",
+    "patterns": {
+      "67": "boundaries"
+    }
+  },
+  "nine-to-one": {
+    "title": "Nine to One",
+    "path": "/essays/nine-to-one/",
+    "date": "2014-10-20",
+    "topic": "Management & authority"
+  },
+  "new-governance-models": {
+    "title": "New Governance Models",
+    "path": "/essays/new-governance-models/",
+    "date": "2014-08-29",
+    "topic": "Management & authority"
+  },
+  "five-finance-things-1": {
+    "title": "Five Finance Things N° 1",
+    "path": "/five-things/five-finance-things-1/",
+    "date": "2014-08-28",
+    "topic": "Management & authority",
+    "note": "Branch autonomy at Handelsbanken",
+    "patterns": {
+      "14": {
+        "anchor": "autonomy",
+        "kind": "In practice",
+        "note": "Handelsbanken moved decisions closer to customers."
+      }
+    },
+    "pick": true
+  },
+  "five-org-design-things-2": {
+    "title": "Five Org Design Things N° 2",
+    "path": "/five-things/five-org-design-things-2/",
+    "date": "2014-06-20",
+    "topic": "Management & authority",
+    "note": "Communication costs on distributed teams",
+    "patterns": {
+      "67": "distributed teams"
+    }
+  },
+  "accountants-retail-employees-look-out": {
+    "title": "Accountants & Retail Employees: Look Out",
+    "path": "/essays/accountants-retail-employees-look-out/",
+    "date": "2014-03-31",
+    "topic": "AI & work"
+  },
+  "join-the-revolution": {
+    "title": "Join the Revolution",
+    "path": "/essays/join-the-revolution/",
+    "date": "2014-03-28",
+    "topic": "Learning & change"
+  },
+  "four-holacracy-misses": {
+    "title": "Four Holacracy Misses",
+    "path": "/essays/four-holacracy-misses/",
+    "date": "2014-03-27",
+    "topic": "Management & authority"
+  },
+  "five-technology-things-1": {
+    "title": "Five Technology Things N° 1",
+    "path": "/five-things/five-technology-things-1/",
+    "date": "2014-03-26",
+    "topic": "Structure & strategy",
+    "note": "Lessons from spacecraft design"
+  },
+  "four-holacracy-keepers": {
+    "title": "Four Holacracy Keepers",
+    "path": "/essays/four-holacracy-keepers/",
+    "date": "2014-03-25",
+    "topic": "Management & authority"
+  },
+  "core-protocols": {
+    "title": "Core Protocols",
+    "path": "/essays/core-protocols/",
+    "date": "2014-02-17",
+    "topic": "Management & authority"
+  },
+  "five-org-design-things-1": {
+    "title": "Five Org Design Things N° 1",
+    "path": "/five-things/five-org-design-things-1/",
+    "date": "2014-02-15",
+    "topic": "Learning & change",
+    "note": "Barriers to digital change"
+  },
+  "worse-is-better": {
+    "title": "Worse Is Better",
+    "path": "/essays/worse-is-better/",
+    "date": "2014-02-08",
+    "topic": "Learning & change"
+  },
+  "five-practical-things": {
+    "title": "Five Practical Things N° 1",
+    "path": "/five-things/five-practical-things/",
+    "date": "2014-01-19",
+    "topic": "Learning & change",
+    "note": "Daniel Dennett on giving criticism",
+    "patterns": {
+      "38": "Critique"
+    },
+    "pick": true
+  },
+  "five-strategy-things-4": {
+    "title": "Five Strategy Things N° 4",
+    "path": "/five-things/five-strategy-things-4/",
+    "date": "2014-01-02",
+    "topic": "Structure & strategy",
+    "note": "What else could you buy with a Super Bowl budget?"
+  },
+  "the-undercurrent-skills-maturity-matrix": {
+    "title": "The Undercurrent Skills Maturity Matrix",
+    "path": "/essays/the-undercurrent-skills-maturity-matrix/",
+    "date": "2013-11-12",
+    "topic": "Learning & change"
+  },
+  "complex-brands-and-businesses": {
+    "title": "Complex Good",
+    "path": "/essays/complex-brands-and-businesses/",
+    "date": "2013-08-31",
+    "topic": "Structure & strategy"
+  },
+  "forty-business-tips": {
+    "title": "Forty Business Tips",
+    "path": "/essays/forty-business-tips/",
+    "date": "2013-08-19",
+    "topic": "Learning & change"
+  },
+  "objection-criteria-strategy-reviews": {
+    "title": "Objection Criteria & Strategy Reviews",
+    "path": "/essays/objection-criteria-strategy-reviews/",
+    "date": "2013-06-27",
+    "topic": "Management & authority"
+  },
+  "communicating-intent": {
+    "title": "Communicating Intent",
+    "path": "/essays/communicating-intent/",
+    "date": "2013-06-21",
+    "topic": "Management & authority"
+  },
+  "on-advertising": {
+    "title": "On Advertising",
+    "path": "/radar/on-advertising/",
+    "date": "2013-03-25",
+    "topic": "Design & culture"
+  },
+  "on-resolution-and-parameterization": {
+    "title": "On Resolution & Parameterization",
+    "path": "/essays/on-resolution-and-parameterization/",
+    "date": "2013-03-25",
+    "topic": "Structure & strategy"
+  },
+  "airlines-got-it-bad": {
+    "title": "Aviation: Not Easy",
+    "path": "/essays/airlines-got-it-bad/",
+    "date": "2013-03-05",
+    "topic": "Structure & strategy"
+  },
+  "the-awesome-science-of-cheetos": {
+    "title": "The Awesome Science of Cheetos",
+    "path": "/essays/the-awesome-science-of-cheetos/",
+    "date": "2013-02-23",
+    "topic": "Design & culture"
+  },
+  "five-strategy-things-3": {
+    "title": "Five Strategy Things N° 3",
+    "path": "/five-things/five-strategy-things-3/",
+    "date": "2013-02-17",
+    "topic": "Structure & strategy",
+    "note": "A mystery diagram and a coffee wager"
+  },
+  "commanders-intent": {
+    "title": "Commander's Intent",
+    "path": "/essays/commanders-intent/",
+    "date": "2013-02-13",
+    "topic": "Structure & strategy"
+  },
+  "the-cooks-economist-functional-publishing-models": {
+    "title": "The Cook’s Economist: Functional Publishing Models",
+    "path": "/essays/the-cooks-economist-functional-publishing-models/",
+    "date": "2012-04-27",
+    "topic": "Structure & strategy"
+  },
+  "boris-cube": {
+    "title": "Boris Cube",
+    "path": "/radar/boris-cube/",
+    "date": "2012-04-23",
+    "topic": "Structure & strategy"
+  },
+  "connectedness": {
+    "title": "Connectedness",
+    "path": "/radar/connectedness/",
+    "date": "2012-04-19",
+    "topic": "Structure & strategy"
+  },
+  "redefining-the-competitive-set": {
+    "title": "Redefining the Competitive Set",
+    "path": "/essays/redefining-the-competitive-set/",
+    "date": "2011-11-30",
+    "topic": "Structure & strategy"
+  },
+  "strategy-and-systems": {
+    "title": "On Systems & Strategy",
+    "path": "/essays/strategy-and-systems/",
+    "date": "2011-11-22",
+    "topic": "Structure & strategy"
+  },
+  "integrating-loyalty": {
+    "title": "Integrating Loyalty",
+    "path": "/essays/integrating-loyalty/",
+    "date": "2011-08-29",
+    "topic": "Structure & strategy"
+  },
+  "building-people": {
+    "title": "Building People",
+    "path": "/essays/building-people/",
+    "date": "2011-07-14",
+    "topic": "Learning & change"
+  },
+  "skunkworks": {
+    "title": "Skunkworks",
+    "path": "/radar/skunkworks/",
+    "date": "2011-05-20",
+    "topic": "Structure & strategy",
+    "patterns": {
+      "19": "small"
+    }
+  },
+  "principles-for-pattern-implementation": {
+    "title": "Principles for Pattern Implementation",
+    "path": "/radar/principles-for-pattern-implementation/",
+    "date": "2011-05-11",
+    "topic": "Learning & change",
+    "patterns": {
+      "14": "decisions"
+    }
+  },
+  "issue-trees": {
+    "title": "Write Issue Trees",
+    "path": "/essays/issue-trees/",
+    "date": "2011-02-14",
+    "topic": "Structure & strategy"
+  },
+  "krakatoa-and-institutional-anxiety": {
+    "title": "Krakatoa and Institutional Anxiety",
+    "path": "/essays/krakatoa-and-institutional-anxiety/",
+    "date": "2010-11-08",
+    "topic": "Learning & change"
+  },
+  "make-things-for-people": {
+    "title": "Make Things for People",
+    "path": "/radar/make-things-for-people/",
+    "date": "2010-11-02",
+    "topic": "Design & culture"
+  },
+  "five-strategy-things-2": {
+    "title": "Five Strategy Things N° 2",
+    "path": "/five-things/five-strategy-things-2/",
+    "date": "2010-08-12",
+    "topic": "Structure & strategy",
+    "note": "When innovation prizes work"
+  },
+  "five-strategy-things-1": {
+    "title": "Five Strategy Things N° 1",
+    "path": "/five-things/five-strategy-things-1/",
+    "date": "2010-08-07",
+    "topic": "Structure & strategy",
+    "note": "The price of privacy"
+  },
+  "some-thoughts-on-social-stuff-and-b2b-marketing": {
+    "title": "The Social Web and B2B Marketing",
+    "path": "/essays/some-thoughts-on-social-stuff-and-b2b-marketing/",
+    "date": "2009-03-13",
+    "topic": "Design & culture"
+  },
+  "on-super-users-and-self-selecting-networks": {
+    "title": "On Super-Users and Self-Selecting Networks",
+    "path": "/essays/on-super-users-and-self-selecting-networks/",
+    "date": "2009-03-12",
+    "topic": "Structure & strategy"
+  },
+  "narrative-suspense-and-your-boring-site": {
+    "title": "Narrative Suspense and Your Boring Site",
+    "path": "/essays/narrative-suspense-and-your-boring-site/",
+    "date": "2009-03-03",
+    "topic": "Design & culture"
+  },
+  "enough-brand-jabber-already": {
+    "title": "Enough Brand-Jabber Already",
+    "path": "/essays/enough-brand-jabber-already/",
+    "date": "2008-08-26",
+    "topic": "Design & culture"
+  },
+  "knowing-the-tools": {
+    "title": "Knowing the Tools",
+    "path": "/essays/knowing-the-tools/",
+    "date": "2008-04-25",
+    "topic": "Learning & change"
+  },
+  "living-your-life-online": {
+    "title": "Living Your Life Online",
+    "path": "/essays/living-your-life-online/",
+    "date": "2008-04-18",
+    "topic": "Design & culture"
+  },
+  "on-interfaces": {
+    "title": "On Interfaces",
+    "path": "/essays/on-interfaces/",
+    "date": "2008-03-31",
+    "topic": "Design & culture"
+  },
+  "on-doing-digital": {
+    "title": "On doing digital",
+    "path": "/essays/on-doing-digital/",
+    "date": "2008-02-01",
+    "topic": "Design & culture"
+  },
+  "on-stickiness": {
+    "title": "On Stickiness",
+    "path": "/essays/on-stickiness/",
+    "date": "2007-07-31",
+    "topic": "Design & culture"
+  },
+  "finding-and-distributing-meaning": {
+    "title": "Finding and distributing meaning",
+    "path": "/essays/finding-and-distributing-meaning/",
+    "date": "2007-06-27",
+    "topic": "Design & culture"
+  },
+  "the-success-of-the-nike-brand-a-history": {
+    "title": "The Success of the Nike Brand, a History",
+    "path": "/essays/the-success-of-the-nike-brand-a-history/",
+    "date": "2006-12-18",
+    "topic": "Design & culture"
+  },
+  "uniqlo": {
+    "title": "UNIQLO",
+    "path": "/essays/uniqlo/",
+    "date": "2006-12-04",
+    "topic": "Design & culture"
+  },
+  "facebook-or-life-on-the-web": {
+    "title": "Facebook, or, Life on the Web",
+    "path": "/radar/facebook-or-life-on-the-web/",
+    "date": "2006-09-07",
+    "topic": "Design & culture"
+  },
+  "identity-brands-and-marketing-30": {
+    "title": "Identity, Brands and the Next Generation",
+    "path": "/essays/identity-brands-and-marketing-30/",
+    "date": "2006-07-24",
+    "topic": "Design & culture"
+  },
+  "collaboration-engagement": {
+    "title": "Collaboration & Engagement",
+    "path": "/essays/collaboration-engagement/",
+    "date": "2006-07-20",
+    "topic": "Design & culture"
+  },
+  "36": {
+    "title": "Creating power",
+    "path": "/essays/36/",
+    "date": "2006-07-18",
+    "topic": "Design & culture"
+  },
+  "initially-on-identity": {
+    "title": "Initially, on identity",
+    "path": "/essays/initially-on-identity/",
+    "date": "2006-07-01",
+    "topic": "Design & culture"
+  },
+  "this-is-not-an-ad": {
+    "title": "This is not an ad",
+    "path": "/essays/this-is-not-an-ad/",
+    "date": "2006-07-01",
+    "topic": "Design & culture"
+  },
+  "seduction-power-and-cool-2": {
+    "title": "Seduction, Power, and \"Cool\"",
+    "path": "/essays/seduction-power-and-cool-2/",
+    "date": "2006-06-30",
+    "topic": "Design & culture"
+  },
+  "seduction-power-and-cool": {
+    "title": "Seduction, Power, and \"Cool\"",
+    "path": "/essays/seduction-power-and-cool/",
+    "date": "2006-06-30",
+    "topic": "Design & culture"
+  },
+  "first-post": {
+    "title": "First Post",
+    "path": "/essays/first-post/",
+    "date": "2006-06-26",
+    "topic": "Design & culture"
+  }
+}

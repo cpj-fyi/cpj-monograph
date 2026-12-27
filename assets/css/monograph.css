@@ -1130,3 +1130,24 @@ blockquote.kg-blockquote-alt {
     .mono-topic-index { grid-template-columns: 1fr; }
     .mono-topic-index .mono-topic { grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+/* Writing and Works */
+body:has(.works-page) .nav-work, body:has(.writing-page) .nav-essays { color:var(--ink); text-decoration:underline; text-underline-offset:4px }
+.writing-filters:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:16px; padding-bottom:24px; border-bottom:1px solid var(--rule); font: 14px/1.4 var(--font-ui) }
+.writing-filters select { display:block; font:inherit; padding:8px; color:inherit; background:white; border:1px solid var(--rule); margin-top:5px; border-radius:0 }
+.writing-filters button { font:inherit; background:none; text-decoration:underline; cursor:pointer; color:inherit; border:0; padding:8px 0 }
+.writing-filters output { margin-left:auto; padding:8px 0; font-variant-numeric:tabular-nums }
+#writing-list [hidden] { display:none }
+#writing-list time + span { display:block; font:12px/1.5 var(--font-ui); color:var(--muted) }
+.work-spread { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(28px,5vw,88px); align-items:start }
+.work-spread p:not(.mono-label), .work-links a { font:400 19px/1.45 var(--font-text); margin:16px 0 0 }
+.work-spread a { text-decoration:underline; text-underline-offset:4px }
+.work-example { margin:0; background:var(--yellow,#ffd400); padding:clamp(24px,3vw,44px); color:#111 }
+.work-example strong { display:block; font:500 clamp(52px,6.4vw,90px)/1 var(--font-ui); letter-spacing:-.06em; margin:36px 0 10px }
+#particulars .work-example { background:white }
+.work-example del { color:#666 }
+.work-links a { display:block; padding-top:14px; border-top:1px solid currentColor; text-decoration:none }
+.work-links a:hover { text-decoration:underline }
+@media(max-width:900px){.work-spread{grid-template-columns:1fr}.writing-filters select{max-width:100%}}
+@media(max-width:640px){#writing-list time + span{display:inline;margin-left:12px}}
+.post:not(.chapter-page) .post-tags.mono-filed:has(.mono-filed-links:empty) { display:none }

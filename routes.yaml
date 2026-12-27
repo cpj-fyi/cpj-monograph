@@ -3,6 +3,8 @@
 
 routes:
   /: home
+  /writing/: writing
+  /works/: works
   /everything/: everything
   /tags/: tags
   /rss/:
