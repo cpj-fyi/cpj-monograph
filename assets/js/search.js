@@ -24,7 +24,7 @@
 
     var FAMILIES = [[1, 12, 'foundations'], [13, 25, 'structuring'], [26, 43, 'direction'],
         [44, 56, 'practice'], [57, 67, 'learning'], [68, 75, 'space']];
-    var EMPTY = 'Find an essay, or any of the 75 patterns in Hidden Patterns.';
+    var EMPTY = 'Search the writing archive or any of the 75 patterns in Hidden Patterns.';
     var SUGGESTIONS = ['Hierarchy', 'Autonomy', 'Meetings', 'Network of Teams', 'Decision rights', 'Pace layers'];
 
     function family(n) {
@@ -71,15 +71,17 @@
                 date: item.meta && item.meta.date || '',
                 // Pagefind provides marked HTML. Turn it into plain text before
                 // escaping so both result sources have the same safe rendering.
-                excerpt: cleanExcerpt((item.excerpt || '').replace(/<[^>]*>/g, '')), kind: 'Essays & pages' };
+                excerpt: cleanExcerpt((item.excerpt || '').replace(/<[^>]*>/g, '')), kind: 'Writing & pages' };
         }).concat(books.map(function(item) {
             return { url: item.url, title: item.title, excerpt: cleanExcerpt(item.excerpt), kind: 'Hidden Patterns' };
         })).filter(function(item) {
             item.url = resultUrl(item.url);
             if (!item.url) return false;
-            if (item.kind === 'Essays & pages') {
-                var match = new URL(item.url).pathname.match(/^\/(?:(?:posts|essays)\/)?([^/]+)\/?$/);
-                if (match && essaysBySlug.has(match[1])) item.url = SITE_ORIGIN + '/essays/' + match[1] + '/';
+            if (item.kind === 'Writing & pages') {
+                var match = new URL(item.url).pathname.match(/^\/(?:(?:posts|essays|radar|five-things|writing)\/)?([^/]+)\/?$/);
+                var path = match && typeof window !== "undefined" && window.cpjWriting?.[match[1]]?.[0];
+                if (path && typeof path === "string") item.url = SITE_ORIGIN + path;
+                else if (match && essaysBySlug.has(match[1])) item.url = SITE_ORIGIN + '/essays/' + match[1] + '/';
             }
             if (seen.has(item.url)) return false;
             if (item.kind !== 'Hidden Patterns' && isPattern(item.url)) {
@@ -90,8 +92,8 @@
             return true;
         });
         // Essays lead (most visits are looking for one); the book follows.
-        var essays = items.filter(function(i) { return i.kind === 'Essays & pages'; }).slice(0, 6);
-        var patterns = items.filter(function(i) { return i.kind !== 'Essays & pages'; }).slice(0, 7);
+        var essays = items.filter(function(i) { return i.kind === 'Writing & pages'; }).slice(0, 6);
+        var patterns = items.filter(function(i) { return i.kind !== 'Writing & pages'; }).slice(0, 7);
         return essays.concat(patterns);
     }
 
@@ -173,7 +175,7 @@
             if (pending) html += '<p class="search-modal-loading">Searching the book…</p>';
             else if (!items.length) html = '<div class="search-modal-no-results"><p>' +
                 (booksOk || postsOk ? 'Nothing matches “' + escapeHtml(query) + '”.' : 'Search is temporarily unavailable.') +
-                '</p><p class="search-modal-empty">Try a single word, or browse <a href="' + SITE_ORIGIN + '/essays/">all essays</a> and <a href="' + SITE_ORIGIN + '/tag/start-end/">the book</a>.</p></div>';
+                '</p><p class="search-modal-empty">Try a single word, or browse <a href="' + SITE_ORIGIN + '/writing/">all writing</a> and <a href="' + SITE_ORIGIN + '/tag/start-end/">the book</a>.</p></div>';
             if (!pending && (!booksOk || !postsOk)) html += '<p class="search-modal-empty">' +
                 (!booksOk ? 'Book search' : 'Post search') + ' is temporarily unavailable. Try again shortly.</p>';
             results.innerHTML = html;
@@ -202,7 +204,7 @@
             // Pagefind answers first; show essays while the book service finishes.
             posts.then(function(value) {
                 if (requestId !== generation || modal.hasAttribute('hidden') || bookDone) return;
-                render(mergeResults([], value, false, essaySlugs).filter(function(i) { return i.kind === 'Essays & pages'; }), true, true, true);
+                render(mergeResults([], value, false, essaySlugs).filter(function(i) { return i.kind === 'Writing & pages'; }), true, true, true);
             }, function() {});
             var bookDone = false;
             books.then(function() { bookDone = true; }, function() { bookDone = true; });

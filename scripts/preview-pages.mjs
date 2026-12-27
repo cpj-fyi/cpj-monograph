@@ -72,6 +72,10 @@ hbs.registerHelper('get', function (resource, o) {
     if (f === 'slug:press') return o.fn({pages:[{url:'/press/'}]});
     if (resource === 'tags') return o.fn({tags:[['Organization Design',61],['Culture',52],['Brand Strategy',39],['Economics',29],['Artificial Intelligence',25],['Five Things',24],['Decision Making',15],['Bicycles',6],['Change Management',4]]
         .slice(0, o.hash.limit === '6' ? 6 : 99).map(([name, n]) => ({ name, url: '/tag/' + name.toLowerCase().replace(/ /g, '-') + '/', count: { posts: n } }))});
+    if(f.startsWith('tag:[writing,') && o.hash.page) {
+        const posts = Object.entries(JSON.parse(read('scripts/writing.json'))).map(([slug,w])=>({...w,slug,url:w.path,published_at:w.date})).sort((a,b)=>b.date.localeCompare(a.date));
+        return o.fn({posts:posts.slice((o.hash.page-1)*100,o.hash.page*100)});
+    }
     if (o.hash.page > 1) return o.inverse(this);
     if (resource === 'pages') {
         const chapters = ['Shared purpose', 'Clear decision rights', 'Small teams', 'Explicit roles'].map((title, i) => ({ title, url: `/0${i + 1}-chapter/`, custom_excerpt: i % 2 ? '' : 'Why a group needs a reason it can say out loud.' }));
@@ -108,6 +112,8 @@ export function renderPage(url, origin) {
     }
     switch (url.pathname) {
         case '/': return page('home.hbs', { bodyClass: 'home-template', metaTitle: 'Clay Parker Jones' }, data);
+        case '/works/': return page('works.hbs',{metaTitle:'Works'},data);
+        case '/writing/':
         case '/essays/': return page('tag-essays.hbs', { bodyClass: 'tag-template tag-essays', metaTitle: 'Essays', tag: {} }, data);
         case '/about/': return page('custom-about.hbs', { bodyClass: 'page-template page-template-custom-about', metaTitle: 'About', title: 'Clay Parker Jones designs organizations.', custom_excerpt: 'Author of Hidden Patterns.', html: '<p>Clay writes about how organizations work.</p><h2>Before</h2><table><thead><tr><th>Years</th><th>Role</th><th>Organization</th></tr></thead><tbody><tr><td>2018–2020</td><td>Design Director</td><td>Example Studio</td></tr></tbody></table>', tags: [] }, data);
         case '/tag/foundations/': return page('tag-foundations.hbs', { bodyClass: 'tag-template tag-foundations', metaTitle: 'Foundations', tag: { slug: 'foundations', name: 'Foundations', description: 'The patterns every organization rests on, whether it names them or not.' } }, data);
@@ -121,7 +127,7 @@ export function renderPage(url, origin) {
     }
 }
 
-const pages = [...Object.keys(fixtures),'/', '/essays/', '/about/', '/members-post/', '/tag/foundations/', '/buy/', '/tag/radar/'];
+const pages = [...Object.keys(fixtures),'/', '/essays/', '/writing/', '/works/', '/about/', '/members-post/', '/tag/foundations/', '/buy/', '/tag/radar/'];
 export function createPagesServer() {
     return http.createServer((req, res) => {
         const origin = 'http://' + req.headers.host;

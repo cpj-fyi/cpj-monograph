@@ -442,7 +442,7 @@
 
     /**
      * The essay header's register lists the patterns the essay uses, read
-     * from the "Patterns in this essay" band so there is one source of truth.
+     * from the "Related patterns" band so there is one source of truth.
      * With more than six, the names drop and only the numbered shapes show.
      */
     function initRegister() {
@@ -490,7 +490,7 @@
         if (dd.children.length) row.hidden = false;
     }
 
-    // Mark each row of the "Patterns in this essay" band with its family.
+    // Mark each row of the "Related patterns" band with its family.
     function markPatternBand(section) {
         section?.querySelectorAll('.mono-list-item').forEach(row => {
             const label = row.querySelector('.mono-label');
@@ -533,7 +533,7 @@
         if (anchors.size && !band) {
             const section = document.createElement('section');
             section.className = 'mono-band mono-band-ground mono-patterns';
-            section.innerHTML = '<div class="mono-wrap mono-row"><h2 class="mono-label mono-row-label">Patterns in this essay</h2><div class="mono-row-body mono-list"></div></div>';
+            section.innerHTML = '<div class="mono-wrap mono-row"><h2 class="mono-label mono-row-label">Related patterns</h2><div class="mono-row-body mono-list"></div></div>';
             for (const n of [...anchors.keys()].sort((a,b) => a-b)) {
                 const link = document.createElement('a');
                 link.className = 'mono-list-item';

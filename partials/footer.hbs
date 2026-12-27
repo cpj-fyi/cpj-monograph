@@ -44,7 +44,7 @@
             <div class="mono-index">
                 <nav class="mono-index-col" aria-label="Read">
                     <p class="mono-label">Read</p>
-                    <a href="{{@site.url}}/essays/">Essays</a>
+                    <a href="{{@site.url}}/writing/">Writing</a>
                     <a href="{{@site.url}}/#canon">The canon</a>
                     <a href="{{@site.url}}/rss/">RSS</a>
                 </nav>
@@ -61,9 +61,7 @@
                 </nav>
                 <nav class="mono-index-col" aria-label="Work">
                     <p class="mono-label">Work</p>
-                    {{#get "pages" filter="slug:work" limit="1"}}
-                        {{#if pages}}<a href="{{@site.url}}/work/">Rooms</a>{{/if}}
-                    {{/get}}
+                    <a href="{{@site.url}}/works/">Works</a>
                     <a href="{{@site.url}}/talks/">Talks</a>
                     <a href="{{@site.url}}/about/">About</a>
                     <a href="{{@site.url}}/contact/">Contact</a>
@@ -79,7 +77,7 @@
                         <label class="mono-label" for="mono-footer-email">Newsletter</label>
                         <input id="mono-footer-email" data-members-email type="email" autocomplete="email" placeholder="you@company.com" required>
                         <button type="submit" class="mono-btn mono-btn-yellow">Subscribe</button>
-                        <p class="mono-newsletter-note mono-form-idle">Five to ten essays a year.</p>
+                        <p class="mono-newsletter-note mono-form-idle">Five to ten emails a year.</p>
                         <p class="mono-newsletter-note mono-form-success">Check your inbox to confirm.</p>
                         <p class="mono-newsletter-note mono-form-error">That didn't work. Try again?</p>
                     </form>
