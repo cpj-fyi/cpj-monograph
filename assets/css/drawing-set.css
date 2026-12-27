@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Drawing set (3.0)
+   --------------------------------------------------------------------------
+   Type: ABC Diatype and Diatype Mono, shared with Particulars. Alt t (ss03)
+   everywhere; tabular figures only on digit runs, which main.js wraps in
+   .dnum (Diatype's tnum also swaps spaces and punctuation, so it can't be
+   set on whole blocks).
+
+   Texture: cpj.fyi reads like a set of architectural drawings. Each texture
+   means one thing, and a surface carries at most one:
+     hatching    the edge of an ink band; denser hatch = slower pace
+     plan grid   drafting paper under figures and ground bands
+     hairlines   the essay register, ruled like a title block
+     mono labels callouts on a drawing (Diatype Mono, caps)
+
+   The WOFF2s are licensed and are not in git (the repo is public). They live
+   in assets/fonts/diatype/ locally and are added to the zip by
+   npm run package. Without them the stacks fall back to Public Sans.
+   Loaded after monograph.css and essay-figures.css.
+   ========================================================================== */
+
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-Light.woff2) format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-LightItalic.woff2) format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-Regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-RegularItalic.woff2) format('woff2'); font-weight: 400 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-Medium.woff2) format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ABC Diatype'; src: url(../fonts/diatype/ABCDiatype-Bold.woff2) format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ABC Diatype Mono'; src: url(../fonts/diatype/ABCDiatypeMono-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'ABC Diatype Mono'; src: url(../fonts/diatype/ABCDiatypeMono-Medium.woff2) format('woff2'); font-weight: 500 700; font-display: swap; }
+
+:root {
+    --font-dia: 'ABC Diatype', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-dia-mono: 'ABC Diatype Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-display: var(--font-dia);
+    --font-text: var(--font-dia);
+    --font-ui: var(--font-dia);
+    --font-serif: var(--font-dia);
+    --font-sans: var(--font-dia);
+    --font-pixel: var(--font-dia);
+    --font-mono: var(--font-dia-mono);
+    --bp-font-serif: var(--font-dia);
+    --hairline: #6A6A6A;
+    --hatch: 16px;
+}
+
+/* ── Type ── */
+/* !important because the font shorthand, used across the older sheets,
+   resets font-feature-settings on every element that sets it. */
+*, *::before, *::after { font-feature-settings: "ss03" 1 !important; }
+.dnum, .dnum * { font-feature-settings: "ss03" 1, "tnum" 1 !important; }
+.site-wordmark, .mono-footer-wordmark { font-family: var(--font-dia); font-weight: 500; letter-spacing: -.03em; }
+.mono-display-xl, .mono-display-l, .mono-display-m, .post-title { font-weight: 400; letter-spacing: -.035em; }
+.mono-display-xl, .mono-display-l, .mono-post-hero .post-title { line-height: .98; }
+.mono-dek, .mono-lede { font-style: normal; font-weight: 300; letter-spacing: -.01em; }
+.post:not(.chapter-page) .content { font-size: 19px; line-height: 1.6; }
+.post:not(.chapter-page) .content-wrapper { max-width: 640px; }
+
+/* ── Mono labels: callouts on a drawing ── */
+.mono-label, .mono-register dt, .search-result-group, .mono-canon-flag, .mono-pn-meta,
+.mono-latest time, .mono-card time {
+    font-family: var(--font-dia-mono);
+    font-weight: 500;
+    letter-spacing: .02em;
+}
+.mono-label, .mono-register dt, .search-result-group, .mono-canon-flag, .mono-pn-meta { text-transform: uppercase; }
+.mono-label { font-size: 11.5px; }
+
+/* ── Hatching: the cut edge of every ink band. Density is pace:
+      the homepage (twenty years) is densest, essays are open. ── */
+.mono-band-ink { position: relative; padding-bottom: 78px; }
+.mono-home-hero { --hatch: 10px; }
+.post .post-header.mono-post-hero { padding-bottom: 72px; }
+.mono-band-ink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .28) 0 1px, transparent 1px var(--hatch));
+    pointer-events: none;
+}
+
+/* ── Plan grid: figures and ground bands become drafting paper ── */
+.mono-band-ground,
+.content .cpj-no-count:is(.mono-fig, :has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare))) {
+    background-color: var(--ground);
+    background-image:
+        linear-gradient(rgba(17, 17, 17, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, .055) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, .035) 1px, transparent 1px);
+    background-size: 48px 48px, 48px 48px, 8px 8px, 8px 8px;
+}
+
+/* Figure label: "Fig. 1 · Title", the title taken from the card's own
+   heading or caption by main.js (data-fig-title). */
+.content .cpj-no-count:is(.mono-fig, :has(> :is(.cpj-orgchart, .cpj-mgr, .cpj-doer, .cpj-multi, .cpj-cal, .cpj-calt, .cpj-stats, .cpj-network, .cpj-time, .cpj-pv, .cpj-mc, .cpj-compare)))::before {
+    font: 500 11px/1.3 var(--font-dia-mono);
+    letter-spacing: .02em;
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.content .cpj-no-count[data-fig-title]::before { content: "Fig. " counter(essay-fig) " \00B7  " attr(data-fig-title); }
+
+/* ── Register: the ruled grid under the essay title, in hairlines ── */
+.mono-register { border-top: .5px solid var(--hairline); }
+.mono-register > div + div { border-left: .5px solid var(--hairline); }
+.mono-register > .mono-register-patterns { border-left: 0; border-top: .5px solid var(--hairline); }
+
+@media (max-width: 640px) {
+    .mono-band-ink { padding-bottom: 64px; }
+    .post .post-header.mono-post-hero { padding-bottom: 56px; }
+    .mono-band-ink::after { height: 16px; }
+}
